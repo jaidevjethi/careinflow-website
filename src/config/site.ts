@@ -35,6 +35,12 @@ export const IS_CANONICAL_HOST = import.meta.env.SITE === CANONICAL_HOST;
 export const BUSINESS = {
   name: 'CareInflow',
   legalName: 'CareInflow',
+  /**
+   * The same name as people type and hear it, for the structured data only.
+   * On 2026-12-24 Google "corrected" a search for CareInflow to Careerflow, a
+   * different company, and showed careinflow.com where the site's name goes.
+   */
+  otherNames: ['Care Inflow'],
   tagline: 'Website design, content and Google profiles for doctors, clinics and hospitals',
   founder: 'Jaidev Jethi',
   /**

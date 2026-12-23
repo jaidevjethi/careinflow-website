@@ -22,6 +22,7 @@ export function organizationSchema() {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG_ID,
     name: BUSINESS.name,
+    alternateName: BUSINESS.otherNames,
     description:
       'A healthcare website design studio in Mehsana, Gujarat. Website design and development, reels and posts, Google Business Profiles and local SEO for doctors, clinics and hospitals across Gujarat, the rest of India and abroad.',
     url: `${CANONICAL_HOST}/`,
@@ -140,6 +141,9 @@ export function webSiteSchema() {
     '@id': SITE_ID,
     url: `${CANONICAL_HOST}/`,
     name: BUSINESS.name,
+    // In order of preference. Google's advice is to end with the bare domain,
+    // which it falls back to when it is not sure of the others.
+    alternateName: [...BUSINESS.otherNames, CANONICAL_HOST.replace(/^https:\/\/(www\.)?/, '')],
     publisher: { '@id': ORG_ID },
     inLanguage: 'en-IN',
   };
