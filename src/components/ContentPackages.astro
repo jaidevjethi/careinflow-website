@@ -1,152 +1,115 @@
 ---
 /**
- * The three monthly content packages, read straight from `pricing.ts`.
+ * The three monthly content packages, for /pricing and the content page.
  *
- * Used on the healthcare content page and in the #content section of
- * /pricing, so the figures, the counts and the introductory rates can only
- * ever be written once.
- *
- * Each card's title is what the package literally contains — "8 Reels + 6
- * Posts + 1 Carousel" — with its name above it as a label, because "Content
- * Growth" on its own tells a doctor nothing about what they are buying. The
- * counts then get the site's one ornament, a large tight numeral in the
- * accent.
- *
- * The regular price is the card's figure. The introductory rate has a panel
- * of its own underneath, the "3-Month Introductory Partnership", as the
- * redesign brief asked: a low-risk way to start, stated as a rule with both
- * figures in every row, never as a saving and never on its own.
- *
- * Inside MDX this would render under `.prose-ci`, whose element rules live in
- * the components layer; every element here sets what prose would touch with a
- * utility, which wins from the utilities layer, and there are no lists.
+ * A month drawn as the pieces in it (Pieces.astro), then the regular price,
+ * which is always the headline figure, with the first three months' rate
+ * beside it. The introductory rate is stated as a rule and never as a saving
+ * (CLAUDE.md, "No discounts").
  */
+import Pieces from '@/components/Pieces.astro';
 import {
   CONTENT_BATCH_REASON,
-  CONTENT_INTRO_LEDE,
-  CONTENT_INTRO_NAME,
+  CONTENT_INTRO_MONTHS,
+  CONTENT_INTRO_RULE,
   CONTENT_PACKAGES,
   packageLabel,
   rupees,
   type ContentPackage,
 } from '@/config/pricing';
 import { whatsappWithMessage } from '@/config/site';
-import { ACCENTS } from '@/lib/accents';
 
 interface Props {
-  /** h3 inside a section that already has its h2; h2 if it ever stands alone. */
-  headingLevel?: 'h2' | 'h3';
   class?: string;
 }
-const { headingLevel = 'h3', class: className } = Astro.props;
-const Heading = headingLevel;
-const a = ACCENTS.social;
+const { class: className } = Astro.props;
 
-/** The opening names the package, so nobody has to explain which one. */
-const askAbout = (p: ContentPackage) =>
-  whatsappWithMessage(
-    `Hi CareInflow. I am looking at ${p.name} (${packageLabel(p)}) for my practice and would like to talk it through. Clinic name: `,
-  );
-
-const counts = (p: ContentPackage) =>
+const pieces = (p: ContentPackage) =>
   [
-    { n: p.reels, one: 'reel', many: 'reels' },
-    { n: p.posts, one: 'post', many: 'posts' },
-    { n: p.carousels, one: 'carousel', many: 'carousels' },
-  ]
-    .filter((c) => c.n > 0)
-    .map((c) => ({ n: c.n, label: c.n === 1 ? c.one : c.many }));
+    { kind: 'reel' as const, n: p.reels, label: p.reels === 1 ? 'reel' : 'reels' },
+    { kind: 'post' as const, n: p.posts, label: p.posts === 1 ? 'post' : 'posts' },
+    { kind: 'carousel' as const, n: p.carousels, label: p.carousels === 1 ? 'carousel' : 'carousels' },
+  ];
+
+const ask = (p: ContentPackage) =>
+  whatsappWithMessage(`Hi CareInflow. I'd like to start ${p.name} (${packageLabel(p)} a month). Clinic name and city: `);
 ---
 
-<div class:list={['not-prose', className]}>
-  {/* Three across from lg only. At tablet width two columns would strand the
-      third package alone on a row. Three into three divides evenly. */}
-  <div class="grid items-stretch gap-5 lg:grid-cols-3">
+<div class={className}>
+  <ul class="grid gap-3 lg:grid-cols-3">
     {CONTENT_PACKAGES.map((p) => (
-      <article
-        class:list={[
-          'card-hover flex h-full flex-col overflow-clip rounded-3xl border bg-surface',
-          p.recommended ? 'border-surgical shadow-card' : 'border-line',
-        ]}
-      >
-        <span class:list={['accent-bar block h-1 w-full', a.bar]} aria-hidden="true"></span>
-        <div class="flex h-full flex-col p-6">
-          <p class="mb-0 flex min-h-[26px] flex-wrap items-center gap-2">
-            <span class:list={['font-mono text-[11px] font-semibold uppercase tracking-[0.12em]', a.text]}>{p.name}</span>
-            {p.recommended && (
-              <span class="chip bg-surgical-tint text-surgical">Our recommendation</span>
-            )}
+      <li class:list={['cp', p.recommended && 'cp-pick']}>
+        <h3 class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[21px] font-extrabold leading-[1.25] tracking-[-0.028em] text-ink">
+          {p.name}
+          {p.recommended && <span class="chip bg-vivid text-ink">Our recommendation</span>}
+        </h3>
+        <p class="mt-1.5 text-[16px] leading-[1.5] text-body lg:min-h-[48px]">{p.suits}</p>
+        <dl class="mt-5 grid gap-4">
+          {pieces(p).map((c) => (
+            <div class:list={['cp-row', c.n === 0 && 'cp-none']}>
+              <dt class="order-2">
+                <span class="text-[24px] font-extrabold tabular-nums tracking-[-0.03em] text-ink">{c.n}</span>
+                <span class="ml-1 text-[16px] text-body-deep">{c.label}</span>
+              </dt>
+              <dd class="order-1"><Pieces kind={c.kind} n={c.n} /></dd>
+            </div>
+          ))}
+        </dl>
+        <div class="mt-6 border-t border-line pt-5">
+          <p>
+            <span class="text-[clamp(30px,2.6vw,38px)] font-extrabold tabular-nums leading-[1.1] tracking-[-0.045em] text-ink">{rupees(p.monthly)}</span>
+            <span class="ml-1 text-[16px] text-muted">a month</span>
           </p>
-          <Heading class="mb-0 mt-2 text-[20px] font-extrabold leading-[1.25] tracking-[-0.025em] text-ink lg:min-h-[50px]">
-            {packageLabel(p)}
-          </Heading>
-
-          {/* The month, as counts, on a three-cell grid so the numbers line up
-              across the row even where a package has no carousel. */}
-          <div class="mt-4 grid grid-cols-3 gap-2 border-t border-hairline pt-4">
-            {counts(p).map((c) => (
-              <p class="mb-0">
-                <span class:list={['numeral block text-[34px] leading-none', a.text]}>{c.n}</span>
-                <span class="mt-1.5 block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
-                  {c.label}
-                </span>
-              </p>
-            ))}
-          </div>
-
-          <p class="mb-0 mt-5 flex items-baseline gap-2 border-t border-hairline pt-4">
-            <span class="settle numeral text-[clamp(28px,2.6vw,34px)] text-ink">{rupees(p.monthly)}</span>
-            <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-faint">/ month</span>
-          </p>
-          <p class="mb-0 mt-2 grow text-[14px] leading-[1.55] text-muted">{p.suits}</p>
-
-          <a
-            href={askAbout(p)}
-            rel="noopener"
-            class:list={[
-              'mt-5 w-full justify-center px-5 py-3 text-[15px] no-underline hover:no-underline',
-              p.recommended ? 'btn-primary text-surface' : 'btn-secondary text-ink',
-            ]}
-          >
-            Start with this
+          <p class="mt-1.5 text-[16px] leading-[1.5] text-body-deep">{rupees(p.intro)} a month for your first {CONTENT_INTRO_MONTHS} billed months</p>
+          <a href={ask(p)} rel="noopener" aria-label={`Ask about ${p.name}`} class:list={['mt-5 w-full justify-center px-5 py-3 text-[16px]', p.recommended ? 'btn-primary' : 'btn-secondary']}>
+            Ask about this
           </a>
         </div>
-      </article>
+      </li>
     ))}
-  </div>
-
-  {/* THE INTRODUCTORY RATE, ON ITS OWN PANEL. Every row carries both figures,
-      so the reduced one can never be read as the price. No percentage, no
-      "save", no deadline: it applies to every new client, whenever they
-      start, and the panel says so. */}
-  <section
-    class="mt-6 grid gap-6 rounded-3xl border border-line bg-canvas p-6 sm:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-10"
-    aria-label={CONTENT_INTRO_NAME}
-  >
-    <div>
-      <p class:list={['mb-0 font-mono text-[11px] font-semibold uppercase tracking-[0.12em]', a.text]}>
-        A low-risk way to start
-      </p>
-      <p class="mb-0 mt-2 text-[20px] font-extrabold leading-[1.25] tracking-[-0.025em] text-ink">{CONTENT_INTRO_NAME}</p>
-      <p class="mb-0 mt-2.5 text-[15px] leading-[1.6] text-body">{CONTENT_INTRO_LEDE}</p>
-    </div>
-    <div class="grid content-start">
-      {CONTENT_PACKAGES.map((p, i) => (
-        <div
-          class:list={[
-            'flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3',
-            i > 0 && 'border-t border-hairline',
-          ]}
-        >
-          <span class="text-[15px] font-semibold text-ink">{packageLabel(p)}</span>
-          <span class="text-[14px] leading-[1.5] text-body">
-            <span class="font-mono font-semibold text-ink">{rupees(p.intro)}</span>/mo for months 1–3,
-            then <span class="font-mono font-semibold text-ink">{rupees(p.monthly)}</span>
-          </span>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <p class="mb-0 mt-5 max-w-[760px] text-[15px] leading-[1.6] text-muted">{CONTENT_BATCH_REASON}</p>
+  </ul>
+  <p class="mt-5 max-w-[860px] text-[16px] leading-[1.6] text-body">{CONTENT_INTRO_RULE} {CONTENT_BATCH_REASON}</p>
 </div>
+
+<style>
+  .cp {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 22px;
+    border-radius: 16px;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  .cp-pick {
+    box-shadow: inset 0 0 0 2px var(--color-vivid);
+  }
+  .cp-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 34px;
+  }
+  .cp-row dt {
+    white-space: nowrap;
+  }
+  /* A package with no carousel keeps the row empty beside its neighbours, so
+     the prices line up, and drops it where the packages are stacked. */
+  .cp-none {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .cp-none {
+      display: flex;
+      visibility: hidden;
+    }
+  }
+  .cp > :last-child {
+    margin-top: auto;
+  }
+  @media (min-width: 48rem) {
+    .cp {
+      padding: 30px 30px 28px;
+    }
+  }
+</style>

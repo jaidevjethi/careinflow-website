@@ -1,14 +1,12 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Image, getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
-import CtaStrip from '@/components/CtaStrip.astro';
+import ArticleArt from '@/components/ArticleArt.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import { resolveFaqs } from '@/lib/faqs';
-import { CANONICAL_HOST } from '@/config/site';
-import { topicAccent } from '@/lib/accents';
+import { BUSINESS, CANONICAL_HOST } from '@/config/site';
 import { href } from '@/lib/url';
 import {
   graph,
@@ -30,37 +28,19 @@ export async function getStaticPaths() {
 }
 
 const { resource } = Astro.props;
-const { Content } = await render(resource);
+const { Content, headings } = await render(resource);
+const toc = headings.filter((h) => h.depth === 2);
 
 const path = `/resources/${resource.id}`;
 const title = `${resource.data.seoTitle ?? resource.data.title} | CareInflow`;
 const description = resource.data.description;
 
-/**
- * The article's own lead image doubles as its share card and its Article
- * image, the way a case study's screenshot already did. Every guide has one;
- * the studio card only stands in if a future one ships without.
- */
-const cover = resource.data.image
-  ? await getImage({ src: resource.data.image, width: 1200, format: 'jpg' })
-  : null;
-const shareImage = cover
-  ? {
-      url: new URL(cover.src, CANONICAL_HOST).href,
-      width: Number(cover.attributes.width ?? 1200),
-      height: Number(cover.attributes.height ?? 630),
-      alt: resource.data.imageAlt,
-    }
-  : { url: `${CANONICAL_HOST}/og-default.png`, width: 2500, height: 1313, alt: undefined };
+/** The studio card stands in for every guide: a drawing or a chart does not crop to a share card. */
+const shareImage = { url: `${CANONICAL_HOST}/og-default.png`, width: 1200, height: 630, alt: undefined };
 
 const faqs = resource.data.faqs ? resolveFaqs(resource.data.faqs) : [];
 
-/*
- * A guide about healthcare content is read by a doctor with footage on their
- * phone, so its mid-page ask is the sample-video offer and the sticky bar
- * opens a content conversation (careinflow-funnel). Every other guide asks
- * for the free review. The closing panel stays the review everywhere.
- */
+/* A guide about content closes on the sample clip. Every other one on the free review. */
 const isContent = resource.data.topic === 'content';
 
 const schema = graph(
@@ -87,6 +67,12 @@ const schema = graph(
   ...(faqs.length ? [faqSchema(faqs)] : []),
 );
 
+/** Three others, the ones on the same subject first, in the order of the index. */
+const next = (await getCollection('resources'))
+  .filter((r) => r.id !== resource.id)
+  .sort((a, b) => Number(b.data.topic === resource.data.topic) - Number(a.data.topic === resource.data.topic) || a.data.order - b.data.order)
+  .slice(0, 3);
+
 const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
@@ -104,73 +90,55 @@ const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long'
   imageHeight={shareImage.height}
   progress
   prefill={isContent ? 'content' : 'default'}
-  offer={isContent ? 'content' : 'review'}
+  offer={isContent ? 'content' : 'quote'}
 >
   <article>
     <PageHero
-      compact
-      breadcrumb={{ label: 'All resources', href: href('/resources') }}
-      label="Guide for clinic owners"
+      breadcrumb={{ label: 'All guides', href: href('/resources') }}
       title={resource.data.title}
       lede={resource.data.description}
     >
-      <p class="mt-7 font-mono text-[11px] uppercase tracking-[0.1em] text-panel-text-faint">
-        {dateFmt.format(resource.data.publishDate)} · {resource.data.minutesRead} min read · CareInflow
+      <p class="mt-7 text-[15.5px] leading-[1.6] text-panel-text-dim">
+        By <a href={href('/about')} class="font-semibold text-panel-text hover:text-surface">{BUSINESS.founder}</a>,
+        {' '}{resource.data.updatedDate ? `updated ${dateFmt.format(resource.data.updatedDate)}` : dateFmt.format(resource.data.publishDate)},
+        {' '}{resource.data.minutesRead} minutes
       </p>
-      {resource.data.image && (
-        <Image
-          slot="aside"
-          src={resource.data.image}
-          alt={resource.data.imageAlt ?? ''}
-          widths={[400, 600, 800]}
-          sizes="(min-width: 1024px) 400px, 92vw"
-          loading="eager"
-          fetchpriority="high"
-          class="aspect-[3/2] w-full rounded-3xl border border-panel-line object-cover"
-        />
-      )}
+      <ArticleArt id={resource.id} slot="aside" />
     </PageHero>
 
-    {/* These are the longest reads on the site and they used to be one
-        unbroken white field from the hero to the footer. Setting the prose on
-        a sheet over a tinted band gives the page edges and depth without
-        touching the measure, which is what actually makes long copy readable.
-        The topic accent runs along the top of the sheet. */}
-    <div class="band-mist">
-      <div class="section shell">
-        <div class="mx-auto max-w-[820px] overflow-hidden rounded-3xl border border-line bg-surface">
-          <span
-            class:list={['accent-bar block h-1.5 w-full', topicAccent(resource.data.topic).bar]}
-            aria-hidden="true"></span>
-          <div class="prose-ci px-6 py-10 sm:px-12 sm:py-14">
-            <Content />
-          </div>
-        </div>
+    <div class="bg-surface">
+      <div class="section shell grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <nav aria-label="In this guide" class="hidden lg:sticky lg:top-28 lg:block lg:self-start">
+          <p class="mb-3 text-[17px] font-extrabold tracking-[-0.022em] text-ink">In this guide</p>
+          <ul class="grid gap-0.5 border-l-2 border-line text-[16px] leading-[1.4]">
+            {toc.map((h) => <li><a href={`#${h.slug}`} class="block py-1.5 pl-5 text-body-deep hover:text-surgical">{h.text}</a></li>)}
+          </ul>
+        </nav>
+        <div class="prose-ci"><Content /></div>
       </div>
     </div>
   </article>
 
-  {isContent ? (
-    <CtaStrip
-      text="Already recording in the clinic? Send one clip: we reply with what the edit involves and costs. The reply is free, the editing is not, and there is no obligation."
-      href="/contact#content"
-      linkText="Send one sample video"
-    />
-  ) : (
-    <CtaStrip text="Want this applied to your practice? The free review shows exactly where you stand." />
-  )}
+  {faqs.length > 0 && <FaqSection {faqs} title="Questions this raises" />}
 
-  {faqs.length > 0 && (
-    <FaqSection
-      {faqs}
-      label="Questions"
-      title="Questions this raises"
-    />
-  )}
+  <section class="shell" aria-labelledby="more-title">
+    <div class="border-t border-line pt-9">
+      <h2 id="more-title" class="text-[22px] font-extrabold tracking-[-0.03em] text-ink">Read next</h2>
+      <ul class="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+        {next.map((r) => (
+          <li>
+            <a href={href(`/resources/${r.id}`)} class="prose-link text-[18px]">{r.data.title}</a>
+            <p class="mt-1 max-w-[400px] text-[16px] leading-[1.5] text-body">{r.data.minutesRead} minutes</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
   <CtaPanel
+    offer={isContent ? 'content' : 'review'}
     nextStep={isContent
-      ? { label: 'See healthcare content', href: '/services/healthcare-content' }
-      : { label: 'See what we do', href: '/services' }}
+      ? { label: 'Or see what we make', href: '/services/healthcare-content' }
+      : { label: 'Or see what we do', href: '/services' }}
   />
 </BaseLayout>

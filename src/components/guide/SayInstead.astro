@@ -1,0 +1,20 @@
+---
+/** The same fact, said two ways. The right-hand column is the useful one, so it carries the colour. */
+interface Props {
+  rows: Array<{ no: string; yes: string }>;
+}
+const { rows } = Astro.props;
+---
+
+<div class="not-prose my-9 grid gap-2">
+  <div class="hidden gap-2 text-[15px] font-bold sm:grid sm:grid-cols-[minmax(0,4fr)_minmax(0,6fr)]">
+    <p class="m-0 px-5 text-muted">Leave out</p>
+    <p class="m-0 px-5 text-ink">Say this</p>
+  </div>
+  {rows.map((r) => (
+    <div class="grid gap-px overflow-hidden rounded-xl sm:grid-cols-[minmax(0,4fr)_minmax(0,6fr)]">
+      <p class="m-0 bg-powder px-5 py-4 text-[16.5px] leading-[1.45] text-body"><span class="sr-only">Leave out: </span>{r.no}</p>
+      <p class="m-0 bg-vivid px-5 py-4 text-[17px] font-semibold leading-[1.45] text-ink"><span class="sr-only">Say this: </span>{r.yes}</p>
+    </div>
+  ))}
+</div>

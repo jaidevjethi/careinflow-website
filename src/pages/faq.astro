@@ -1,10 +1,9 @@
 ---
-import { getFaqsFor } from '@/lib/faqs';
+import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
-import IllustrationPanel from '@/components/IllustrationPanel.astro';
-import faqImage from '@/assets/mockups/free-review.jpg';
 import CtaPanel from '@/components/CtaPanel.astro';
+import { resolvePrices } from '@/lib/prices';
 import {
   graph,
   organizationSchema,
@@ -14,11 +13,33 @@ import {
   faqSchema,
 } from '@/lib/schema';
 
-const title = 'Clinic Website FAQs: Cost, Timeline, Ownership';
+const title = 'Clinic Website, Reels & Google Questions | CareInflow';
 const description =
-  'Straight answers on cost, timelines, ranking promises we will not make, what happens after launch, and who owns your website (you do).';
+  'Straight answers for clinics: cost, timelines, keeping your domain, who owns the website, reels without a website, Google listings and work in other cities.';
 
-const faqs = await getFaqsFor('faq');
+/** Every question on this page has a place. The build fails if one is left out. */
+const GROUPS = [
+  { id: 'begin', title: 'Before you start', ids: ['do-we-need-a-call', 'where-based', 'free-review', 'new-studio', 'why-healthcare-only', 'new-clinic', 'specialty-not-listed'] },
+  { id: 'websites', title: 'Websites', ids: ['what-does-it-cost', 'already-have-website', 'which-size', 'how-long', 'gujarati', 'ranking-guarantee', 'maintain-other-sites', 'after-launch'] },
+  { id: 'ownership', title: 'Domains and accounts', ids: ['own-the-site', 'keep-domain', 'patient-data'] },
+  { id: 'content', title: 'Content and Google', ids: ['only-content', 'only-google-listing', 'ads-apps-accounts'] },
+  { id: 'money', title: 'Prices and payment', ids: ['payment-schedule', 'gst-on-top', 'hidden-costs', 'revisions'] },
+];
+
+const all = (await getCollection('faqs')).map((f) => f.data);
+const onPage = new Set(all.filter((f) => f.pages.includes('faq')).map((f) => f.id));
+for (const id of GROUPS.flatMap((g) => g.ids)) {
+  if (!onPage.delete(id)) throw new Error(`/faq groups a question that does not exist or is listed twice: ${id}`);
+}
+if (onPage.size) throw new Error(`/faq has questions with no group: ${[...onPage].join(', ')}`);
+
+const groups = GROUPS.map((g) => ({
+  ...g,
+  items: g.ids.map((id) => {
+    const f = all.find((x) => x.id === id)!;
+    return { question: f.question, answer: resolvePrices(f.answer) };
+  }),
+}));
 
 const schema = graph(
   organizationSchema(),
@@ -28,52 +49,35 @@ const schema = graph(
     { name: 'Home', path: '/' },
     { name: 'Questions', path: '/faq' },
   ]),
-  faqSchema(faqs),
+  faqSchema(groups.flatMap((g) => g.items)),
 );
 ---
 
 <BaseLayout {title} {description} path="/faq" {schema}>
-  <PageHero
-    label="Common questions"
-    title="Clinic website questions, answered before you ask them."
-    lede="These are real questions from real conversations with clinic owners. If yours is missing, one WhatsApp message gets it answered, and probably added here."
-    stats={[
-      { value: String(faqs.length), caption: 'questions answered in full' },
-      { value: '0', caption: 'answers that dodge the question' },
-      { value: '2 days', caption: 'to a written reply on anything else' },
-    ]}
-  >
-    <IllustrationPanel
-      slot="aside"
-      src={faqImage}
-      alt="A tablet on a desk showing a document laid out as a list of questions and answers."
-      eager
-      maxWidth={400}
-    />
+  <PageHero title="Questions, answered in full." lede="If yours is missing, send it on WhatsApp. You get an answer, and it goes on this page for the next person.">
+    <nav aria-label="Jump to" class="mt-8 flex flex-wrap gap-2">
+      {groups.map((g) => <a href={`#${g.id}`} class="btn-on-dark px-5 py-3 text-[16px]">{g.title}</a>)}
+    </nav>
   </PageHero>
 
-  <div class="band-mist mt-6">
-    <div class="section shell">
-      <div class="reveal-group grid gap-3.5 lg:max-w-[880px]">
-        {faqs.map((faq) => (
-          <details class="group rounded-2xl border border-line bg-surface open:shadow-card">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-[17px] font-bold tracking-[-0.01em] text-ink [&::-webkit-details-marker]:hidden">
-              {faq.question}
-              <svg
-                class="shrink-0 text-faint transition-transform duration-200 ease-instrument group-open:rotate-45"
-                width="14"
-                height="14"
-                viewBox="0 0 14 14"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-              </svg>
-            </summary>
-            <p class="px-6 pb-6 text-[16px] leading-[1.65] text-body">{faq.answer}</p>
-          </details>
-        ))}
-      </div>
+  <div class="bg-surface">
+    <div class="section shell grid gap-16 lg:gap-20">
+      {groups.map((g) => (
+        <section id={g.id} class="grid scroll-mt-28 gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]" aria-labelledby={`${g.id}-title`}>
+          <h2 id={`${g.id}-title`} class="text-[clamp(28px,3vw,40px)] font-extrabold leading-[1.08] tracking-[-0.042em] text-ink lg:sticky lg:top-28 lg:self-start">{g.title}</h2>
+          <div class="border-t border-line">
+            {g.items.map((f) => (
+              <details class="group border-b border-line">
+                <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink [&::-webkit-details-marker]:hidden">
+                  {f.question}
+                  <svg class="mt-1.5 shrink-0 text-surgical transition-transform duration-200 ease-instrument group-open:rotate-45" width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                </summary>
+                <p class="max-w-[68ch] pb-6 text-[17px] leading-[1.65] text-body">{f.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   </div>
 

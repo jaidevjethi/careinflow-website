@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "CareInflow — healthcare-focused web design & digital growth studio. Websites, local SEO, and Google Business Profile management for clinics in North Gujarat.",
+  "description": "CareInflow: websites, reels and posts, and Google profiles for clinics and hospitals.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -12,14 +12,17 @@
     "check:prices": "node scripts/check-prices.mjs",
     "check:meta": "node scripts/check-meta.mjs",
     "check:areas": "node scripts/check-areas.mjs",
-    "verify": "npm run check:areas && npm run check:prices && npm run check:meta",
-    "astro": "astro"
+    "check:policy": "node scripts/check-policy.mjs",
+    "check:anchors": "node scripts/check-anchors.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test scripts/estimate.test.mjs scripts/enquiries.test.mjs",
+    "verify": "npm run check:areas && npm run check:prices && npm run check:meta && npm run check:anchors && npm run check:policy && npm test",
+    "astro": "astro",
+    "qa": "node scripts/qa/sweep.mjs && node scripts/qa/tools.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.0",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.4.1",
-    "@fontsource-variable/jetbrains-mono": "^5.2.5",
     "@fontsource-variable/manrope": "^5.2.5",
     "@tailwindcss/vite": "^4.1.11",
     "astro": "^5.12.0",

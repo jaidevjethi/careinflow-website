@@ -1,132 +1,174 @@
 ---
 /**
- * The four website packages, as cards. One component for /pricing and the
- * healthcare websites page, so the two can never describe a package two ways.
+ * The four website sizes, one row each, for /pricing and the website pages.
  *
- * The title is what the package literally is — "10-Page Practice Website" —
- * with its name above it as a label. Then the price, the pages and timeline,
- * the three-part stack (website, listing, search) with the missing part
- * dimmed rather than hidden, the plain-language search line, what the studio
- * takes on, three highlights, and an ask that names the package.
+ * Rows and not four cards: a buyer reads down the column that matters to them,
+ * and the drawing at the start of each row shows how much bigger the next size
+ * is. What every size includes is listed once underneath, so a row only says
+ * what is different about it.
  */
-import ServiceIcon from '@/components/ServiceIcon.astro';
+import Pieces from '@/components/Pieces.astro';
 import { whatsappWithMessage } from '@/config/site';
-import { cycleAccent } from '@/lib/accents';
-import { BUILDS, PRICE_PREFIX, rupees, type Build } from '@/config/pricing';
+import { BUILDS, PACKAGE_MATRIX, rupees, type Build } from '@/config/pricing';
 
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
 
-/** A WhatsApp opening per package, so nobody has to explain which one. */
-const askAbout = (b: Build) =>
-  whatsappWithMessage(
-    `Hi CareInflow. I am looking at the ${b.label} (${b.name}) and would like a quote in writing, starting with the free review. Clinic name: `,
-  );
+const everySize = PACKAGE_MATRIX.flatMap((g) => g.rows)
+  .filter((r) => r.values.every((v) => v === true))
+  .map((r) => r.label);
+
+const row = (label: string, i: number): string => {
+  const v = PACKAGE_MATRIX.flatMap((g) => g.rows).find((r) => r.label === label)?.values[i];
+  if (typeof v !== 'string') throw new Error(`PACKAGE_MATRIX has no text for "${label}"`);
+  return v;
+};
+
+const facts = (b: Build, i: number) => [
+  { k: 'Google listing', v: b.stack.listing },
+  { k: 'Search research', v: row('Research into what patients search for', i) },
+  { k: 'Help after launch', v: b.supportDays ? `${b.supportDays} days` : 'Not included' },
+  { k: 'Usual time', v: b.timeline },
+];
+
+/** A WhatsApp opening per size, so nobody has to explain which one. */
+const ask = (b: Build) =>
+  whatsappWithMessage(`Hi CareInflow. I'd like a written quote for the ${b.name} (${b.pages.toLowerCase()}). Clinic name and city: `);
 ---
 
-<div class:list={['reveal-group grid items-stretch gap-5 sm:grid-cols-2', className]}>
-  {BUILDS.map((build, i) => (
-    <article
-      class:list={[
-        'card-hover flex h-full flex-col overflow-clip rounded-3xl border bg-canvas',
-        build.recommended ? 'border-surgical shadow-card' : 'border-line',
-      ]}
-    >
-      <span class:list={['accent-bar block h-1 w-full', cycleAccent(i).bar]} aria-hidden="true"></span>
-      <div class="flex h-full flex-col p-5 sm:p-6">
-        <p class="flex min-h-[26px] flex-wrap items-center gap-2">
-          <span class:list={['font-mono text-[11px] font-semibold uppercase tracking-[0.12em]', cycleAccent(i).text]}>
-            {build.name}
-          </span>
-          {build.recommended && (
-            <span class="chip bg-surgical-tint text-surgical">Our recommendation</span>
+<div class={className}>
+  <ul class="grid gap-3">
+    {BUILDS.map((b, i) => (
+      <li class:list={['wp', b.recommended && 'wp-pick']}>
+        <div class="wp-size">
+          <p class="text-[15px] leading-[1.4] text-muted">{b.pageLimit ? 'Up to' : 'Agreed with you'}</p>
+          <p class="text-[clamp(24px,2vw,28px)] font-extrabold leading-[1.1] tracking-[-0.04em] text-ink">
+            {b.pageLimit ? `${b.pageLimit} pages` : 'A larger site'}
+          </p>
+          {b.pageLimit ? (
+            <Pieces kind="page" n={b.pageLimit} perRow={b.pageLimit === 18 ? 6 : 5} class="mt-4" />
+          ) : (
+            <div class="mt-4 flex flex-wrap gap-x-4 gap-y-3" aria-hidden="true">
+              {[0, 1, 2].map(() => <Pieces kind="page" n={4} perRow={2} />)}
+            </div>
           )}
-          {build.custom && (
-            <span class="chip border border-line bg-surface text-body-deep">Quoted</span>
-          )}
-        </p>
-
-        <h3 class="mt-2 text-[20px] font-extrabold leading-[1.25] tracking-[-0.025em] text-ink">
-          {build.label}
-        </h3>
-
-        <p class="mt-3 flex items-baseline gap-2">
-          <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-faint">{PRICE_PREFIX}</span>
-          <span class="settle numeral text-[clamp(28px,2.6vw,36px)] text-ink">{rupees(build.from)}</span>
-        </p>
-        <p class="mt-1.5 font-mono text-[11px] uppercase leading-[1.45] tracking-[0.08em] text-faint">
-          {build.pages} · {build.timeline}
-        </p>
-
-        {/*
-          The three components every package is built from, always all three.
-          The one a package does not include is dimmed rather than removed, so
-          the next rung reads as something gained instead of something charged.
-        */}
-        <ul class="mt-3.5 grid gap-1.5 border-t border-hairline pt-3.5">
-          {[
-            { icon: 'website' as const, label: build.stack.website },
-            { icon: 'listing' as const, label: build.stack.listing },
-            { icon: 'search' as const, label: build.stack.seo },
-          ].map((part) => (
-            <li class="flex items-center gap-2.5">
-              <span
-                class:list={[
-                  'inline-flex size-6 shrink-0 items-center justify-center rounded-md',
-                  part.label ? [cycleAccent(i).tint, cycleAccent(i).text] : 'bg-canvas text-faint',
-                ]}
-              >
-                <ServiceIcon name={part.icon} />
-              </span>
-              <span
-                class:list={[
-                  'text-[14px] leading-[1.35]',
-                  part.label ? 'font-semibold text-ink' : 'text-faint',
-                ]}
-              >
-                {part.label ?? 'Local SEO — not in this package'}
-              </span>
-            </li>
+        </div>
+        <div class="wp-what">
+          <h3 class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[21px] font-extrabold leading-[1.25] tracking-[-0.028em] text-ink">
+            {b.name}
+            {b.recommended && <span class="chip bg-vivid text-ink">Our recommendation</span>}
+          </h3>
+          <p class="mt-2 text-[17px] leading-[1.55] text-body-deep">{b.suits}</p>
+          <p class="mt-2.5 text-[16px] leading-[1.55] text-body">{b.seoLine}</p>
+        </div>
+        <dl class="wp-facts">
+          {facts(b, i).map((f) => (
+            <div>
+              <dt>{f.k}</dt>
+              <dd>{f.v}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
+        <div class="wp-price">
+          <p class="whitespace-nowrap">
+            <span class="block text-[15px] leading-[1.4] text-muted">from</span>
+            <span class="block text-[clamp(28px,2.5vw,36px)] font-extrabold tabular-nums leading-[1.1] tracking-[-0.045em] text-ink">{rupees(b.from)}</span>
+            <span class="text-[15px] text-muted">once</span>
+          </p>
+          <a href={ask(b)} rel="noopener" aria-label={`Ask for a quote: ${b.name}`} class:list={['justify-center px-5 py-3 text-[16px]', b.recommended ? 'btn-primary' : 'btn-secondary']}>
+            Ask for a quote
+          </a>
+        </div>
+      </li>
+    ))}
+  </ul>
 
-        <p class="mt-3 rounded-xl bg-surface px-3 py-2.5 text-[14px] leading-[1.45] text-body">
-          {build.seoLine}
-        </p>
-
-        <p class="mt-4 border-t border-hairline pt-4 text-[15px] font-semibold leading-[1.5] text-body-deep">
-          {build.responsibility}
-        </p>
-
-        <ul class="mt-4 grow border-t border-hairline pt-4">
-          {build.highlights.slice(0, 3).map((h) => (
-            <li class="flex gap-2.5 py-1 text-[14px] leading-[1.45] text-body">
-              <svg
-                class:list={['mt-[3px] size-4 shrink-0', cycleAccent(i).text]}
-                viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M3 8.5l3.5 3.5L13 4.5" />
-              </svg>
-              <span>{h}</span>
-            </li>
-          ))}
-        </ul>
-
-        <a
-          href={askAbout(build)}
-          rel="noopener"
-          class:list={[
-            'mt-5 w-full justify-center px-5 py-3 text-[15px]',
-            build.recommended ? 'btn-primary' : 'btn-secondary',
-          ]}
-        >
-          {build.custom ? 'Ask for a quote' : 'Start with this'}
-        </a>
-      </div>
-    </article>
-  ))}
+  <div class="mt-8 grid gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+    <div>
+      <h3 class="text-[21px] font-extrabold leading-[1.25] tracking-[-0.028em] text-ink">Every size includes</h3>
+      <p class="mt-2 max-w-[360px] text-[16px] leading-[1.55] text-body">
+        Between two sizes? Start with the smaller one and add a page when you need it.
+      </p>
+    </div>
+    <ul class="grid gap-x-10 text-[16px] leading-[1.45] text-body-deep sm:grid-cols-2">
+      {everySize.map((t) => (
+        <li class="flex gap-3 border-t border-line py-2.5">
+          <svg class="mt-[5px] size-3.5 shrink-0 text-surgical" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4.5" /></svg>
+          {t}
+        </li>
+      ))}
+    </ul>
+  </div>
 </div>
+
+<style>
+  .wp {
+    display: grid;
+    gap: 22px;
+    padding: 24px 22px;
+    border-radius: 16px;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  .wp-pick {
+    box-shadow: inset 0 0 0 2px var(--color-vivid);
+  }
+  .wp-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+  }
+  .wp-facts dt {
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: var(--color-muted);
+  }
+  .wp-facts dd {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+    color: var(--color-ink);
+  }
+  /* On a phone the price and the button share a row, to keep each size short. */
+  .wp-price {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  @media (min-width: 48rem) {
+    .wp {
+      grid-template-columns: 178px minmax(0, 1fr);
+      gap: 24px 36px;
+      padding: 30px 32px;
+    }
+    .wp-price {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 48rem) and (max-width: 71.99rem) {
+    .wp-facts {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(4, 1fr);
+      grid-row: 2;
+    }
+    .wp-price {
+      grid-row: 3;
+    }
+  }
+  @media (min-width: 72rem) {
+    .wp {
+      grid-template-columns: 178px minmax(0, 1fr) 268px 168px;
+      gap: 40px;
+    }
+    .wp-price {
+      display: grid;
+      align-content: space-between;
+      grid-column: 4;
+      grid-row: 1;
+    }
+  }
+</style>

@@ -5,12 +5,11 @@ import JsonLd from '@/components/JsonLd.astro';
 import Analytics from '@/components/Analytics.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
-import { whatsappFor, type PrefillKey } from '@/config/site';
+import { BUSINESS, whatsappFor, type PrefillKey } from '@/config/site';
 import { href } from '@/lib/url';
-// Hashed URLs so the fonts can be preloaded — otherwise the browser only
+// A hashed URL so the font can be preloaded — otherwise the browser only
 // discovers them after the stylesheet has parsed.
 import manropeWoff2 from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
-import monoWoff2 from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -35,8 +34,8 @@ interface Props {
    * asking the visitor to explain themselves from the first word.
    */
   prefill?: PrefillKey;
-  /** Which of the two offers the sticky bar's text link makes. */
-  offer?: 'review' | 'content';
+  /** Which ask the phone bar's first button makes. */
+  offer?: 'quote' | 'content';
   /** A reading-progress line under the header, for long reads. */
   progress?: boolean;
 }
@@ -54,8 +53,8 @@ const {
   imageWidth,
   imageHeight,
   noindex,
-  prefill = 'default',
-  offer = 'review',
+  prefill = 'quote',
+  offer = 'quote',
   progress = false,
 } = Astro.props;
 ---
@@ -72,7 +71,6 @@ const {
          palettes ago, which nothing else on the site had used in months. -->
     <meta name="theme-color" content="#0B2440" />
     <link rel="preload" as="font" type="font/woff2" href={manropeWoff2} crossorigin="anonymous" />
-    <link rel="preload" as="font" type="font/woff2" href={monoWoff2} crossorigin="anonymous" />
     <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={href('/favicon.ico')} sizes="32x32" />
     <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
@@ -100,10 +98,11 @@ const {
     {schema && <JsonLd data={schema} />}
     <Analytics />
   </head>
-  <body class="pb-[60px]">
+  <body class="pb-[68px] lg:pb-0">
+    {/* The bottom padding is room for the phone bar, which is not there from lg. */}
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-[10px] focus:bg-vivid focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-xl focus:bg-vivid focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink"
     >
       Skip to content
     </a>
@@ -112,44 +111,21 @@ const {
       <slot />
     </main>
     <Footer />
-    <!-- Sticky CTA bar, every width. A labelled landmark, not a bare div, so it
-         is reachable and named rather than floating outside the page structure.
-
-         It used to be `sm:hidden`, which left desktop with no persistent way to
-         act: above 640px the only always-visible control was the header button,
-         and between the hero and the CTA panel the homepage ran eighteen
-         screens without one. Desktop is 42% of impressions. The bar now runs at
-         every width, with its content constrained to the shell so it reads as
-         part of the page rather than a banner stuck across it. -->
-    <nav
-      aria-label="Quick contact"
-      class="fixed inset-x-0 bottom-0 z-40 border-t border-panel-line bg-panel"
-    >
-      <div class="shell flex h-[60px] items-center justify-between gap-3">
-        {offer === 'content' ? (
-          <a
-            href={href('/contact#content')}
-            class="flex min-h-[24px] min-w-0 items-center truncate text-[14px] font-semibold text-surface"
-          >
-            Send one sample video
-            <span class="hidden text-panel-text-dim md:inline">
-              &nbsp;· we reply with what it involves and costs
-            </span>
-          </a>
+    {/*
+      The phone bar: two ways to act, within reach of a thumb. Phones and small
+      tablets only. From lg the header is sticky and carries the same action,
+      so a second bar across the bottom of a desktop said the same thing twice.
+    */}
+    <nav aria-label="Quick contact" class="fixed inset-x-0 bottom-0 z-40 border-t border-panel-line bg-panel lg:hidden">
+      <div class="shell grid h-[68px] grid-cols-2 items-center gap-2.5">
+        {path === '/contact' ? (
+          <a href={`tel:${BUSINESS.phone}`} class="btn-on-dark h-12 px-3 text-[15px]">Call</a>
         ) : (
-          <a
-            href={href('/contact')}
-            class="flex min-h-[24px] min-w-0 items-center truncate text-[14px] font-semibold text-surface"
-          >
-            Free digital review · 2 days
-            <span class="hidden text-panel-text-dim md:inline">
-              &nbsp;· no call, no sales deck
-            </span>
+          <a href={href(offer === 'content' ? '/contact#content' : '/contact')} class="btn-on-dark h-12 px-3 text-[15px]">
+            {offer === 'content' ? 'Send a clip' : 'Get a quote'}
           </a>
         )}
-        <a href={whatsappFor(prefill)} rel="noopener" class="btn-whatsapp shrink-0 px-4.5 py-2.5 text-[14px]">
-          WhatsApp us
-        </a>
+        <a href={whatsappFor(prefill)} rel="noopener" class="btn-whatsapp h-12 px-3 text-[15px]">WhatsApp</a>
       </div>
     </nav>
   </body>

@@ -1,0 +1,132 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHead from '@/components/SectionHead.astro';
+import DomainMap from '@/components/DomainMap.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import CtaPanel from '@/components/CtaPanel.astro';
+import { DOMAIN_SITUATIONS, IF_YOU_LEAVE, OWNERSHIP } from '@/config/policy';
+import { getFaqsFor } from '@/lib/faqs';
+import { href } from '@/lib/url';
+import {
+  graph,
+  organizationSchema,
+  webSiteSchema,
+  webPageSchema,
+  breadcrumbSchema,
+  faqSchema,
+} from '@/lib/schema';
+
+const title = 'Who Owns Your Clinic’s Domain and Website? | CareInflow';
+const description =
+  'Domain, hosting, email and Google listing explained for doctors: what each is, who should own it, who you pay, and what happens if you change agency.';
+
+const faqs = await getFaqsFor('ownership');
+
+const schema = graph(
+  organizationSchema(),
+  webSiteSchema(),
+  webPageSchema({ path: '/website-ownership', title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Your domain and accounts', path: '/website-ownership' },
+  ]),
+  faqSchema(faqs),
+);
+
+/** Useful to anybody, client or not. None of it needs us. */
+const checks = [
+  { q: 'Whose name is it in?', a: 'Look your domain up at lookup.icann.org, or at registry.in for a .in address. If the owner is hidden, ask whoever pays for it to show you the account.' },
+  { q: 'When does it expire?', a: 'The same page shows the date. A lapsed domain takes the website and the email down together.' },
+  { q: 'Whose card renews it?', a: 'If it is a former employee’s or an old developer’s, move it to the clinic’s before the next renewal.' },
+  { q: 'Who can sign in?', a: 'Two people at the clinic should be able to. Use an email address that will still exist in five years.' },
+  { q: 'Who manages your Google listing?', a: 'Open your Business Profile and look at the people with access. The clinic should be the owner. Everybody else is a manager.' },
+];
+---
+
+<BaseLayout {title} {description} path="/website-ownership" {schema} prefill="domain">
+  <PageHero
+    title="Your website, your domain and your accounts, in your name."
+    lede="Most people learn what a domain is on the day they are locked out of one. Here is every part of a clinic’s website in plain words, who should own it, and who gets paid."
+  >
+    <DomainMap slot="aside" />
+  </PageHero>
+
+  <section class="bg-surface" aria-labelledby="who-title">
+    <div class="section shell">
+      <SectionHead wide id="who-title" title="Seven things, and all of them are yours" lede="Every one is in your name, on every project, whether it is five pages or a hospital. What differs is who you pay." />
+      <div class="mt-10 border-t border-line-strong">
+        {OWNERSHIP.map((o) => (
+          <div class="grid gap-x-10 gap-y-3 border-b border-line py-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,5fr)]">
+            <div>
+              <h3 class="text-[22px] font-extrabold leading-[1.2] tracking-[-0.032em] text-ink">{o.item}</h3>
+              <p class="mt-1 text-[17px] leading-[1.5] text-body">{o.plain}</p>
+            </div>
+            <dl class="grid content-start gap-2.5 text-[16.5px] leading-[1.45]">
+              <div>
+                <dt class="text-[15px] text-muted">You pay</dt>
+                <dd class="font-bold text-ink">{o.paidTo}</dd>
+              </div>
+            </dl>
+            <p class="text-[17px] leading-[1.55] text-body-deep">
+              <span class="block text-[15px] text-muted">What we do</span>{o.ours}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-vivid text-ink" aria-labelledby="situation-title">
+    <div class="section shell">
+      <h2 id="situation-title" class="text-[clamp(30px,3.7vw,50px)] font-extrabold leading-[1.05] tracking-[-0.042em]">Which of these is you?</h2>
+      <dl class="mt-8 grid gap-x-16 sm:grid-cols-2">
+        {DOMAIN_SITUATIONS.map((s) => (
+          <div class="border-t border-ink/30 py-6">
+            <dt class="text-[21px] font-extrabold leading-[1.25] tracking-[-0.03em]">{s.question}</dt>
+            <dd class="mt-2 max-w-[560px] text-[17px] leading-[1.55]">{s.answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="check-title">
+    <div class="section shell grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <SectionHead
+          id="check-title"
+          title="Check yours in ten minutes"
+          lede="You do not need us for this. If one of the answers worries you, sort it out before you think about a new website."
+        />
+      </div>
+      <ol class="border-t border-line-strong">
+        {checks.map((c, i) => (
+          <li class="grid grid-cols-[44px_minmax(0,1fr)] border-b border-line py-5">
+            <span class="text-[22px] font-extrabold leading-[1.25] tabular-nums text-surgical" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3 class="text-[20px] font-bold leading-[1.3] tracking-[-0.022em] text-ink">{c.q}</h3>
+              <p class="mt-1.5 text-[17px] leading-[1.55] text-body">{c.a}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band-panel" aria-labelledby="leave-title">
+    <div class="section-tight shell grid gap-x-20 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+      <h2 id="leave-title" class="text-[clamp(30px,3.7vw,50px)] font-extrabold leading-[1.05] tracking-[-0.042em] text-balance text-surface">If you ever stop working with us</h2>
+      <div>
+        <p class="text-[19px] leading-[1.6] text-panel-text">{IF_YOU_LEAVE}</p>
+        <p class="mt-5 flex flex-wrap gap-x-7 gap-y-2">
+          <a href={href('/services/website-rebuild')} class="link-accent text-[17px]">Replacing a website <span class="go" aria-hidden="true">→</span></a>
+          <a href={href('/pricing#other')} class="link-accent text-[17px]">What you pay other companies <span class="go" aria-hidden="true">→</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection {faqs} title="Questions about domains and accounts" />
+  <CtaPanel offer="rebuild" prefill="domain" nextStep={{ label: 'Or see what a website costs', href: '/pricing' }} />
+</BaseLayout>

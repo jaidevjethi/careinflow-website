@@ -24,21 +24,23 @@ Every page should communicate competence before making claims. The visitor shoul
 
 ## User Experience Goals
 
-Every page should answer one primary question:
+Every page answers one question:
 
 | Page | Question it answers |
 |---|---|
-| Homepage | "What does CareInflow do, and why should I care?" |
-| About | "Who is behind CareInflow, and why can I trust them?" |
-| Services | "What exactly do they offer?" |
-| Individual service pages | "How does this service help my practice?" |
-| Healthcare content | "What do I send, what do I get back each month, and what does it cost?" |
-| Reel editing | "I already record videos. What would one edit involve, and how fast?" |
-| Portfolio | "Which of this is real work, and what quality can I expect?" |
-| Process | "What happens if I hire them?" |
-| Pricing | "What level of investment should I expect?" |
-| FAQ | "Are my concerns already answered?" |
-| Contact | "How do I start working with them?" |
+| Homepage | "What do they make, is it any good, and what does it cost?" |
+| Work | "Can I open it?" |
+| Pricing | "What would mine cost, and what will I pay other companies?" |
+| About | "Who exactly will be doing this?" |
+| Replace your website | "What happens to my domain, my email and my place on Google?" |
+| Your domain and accounts | "Will I be locked in?" |
+| A service page | "What do I get, what do I not get, what does it cost?" |
+| A specialty page | "Do they know what my patients ask?" |
+| A city page | "Do they know my city, and what would they do first?" |
+| What doctors can publish | "What is still open to me since October 2026?" |
+| How a project runs | "What do you need from me, and when?" |
+| Practices outside India | "Does this work from here?" |
+| Contact | "What do I say?" (it writes the message) |
 
 The user should never feel lost. Navigation should always make the next step obvious.
 
@@ -48,13 +50,14 @@ Trust should increase gradually throughout the website. Do not ask visitors to c
 
 Each page should remove one or more objections:
 
-- "They don't understand healthcare." → Show healthcare-focused work and explain patient behavior.
-- "They're probably just another web agency." → Explain the company's healthcare specialization and process.
-- "My current website is good enough." → Educate visitors about how patients actually evaluate clinics online.
-- "I don't know what happens after launch." → Clearly explain maintenance and long-term support.
-- "I'm worried about wasting money." → Show the long-term value of investing in a professional online presence.
-- "I have no time to make content." → You already explain these things in the chair. Record one on your phone; we turn it into a publish-ready reel, and one good explanation can become a month of posts.
-- "Are they real? Who else uses them?" → Name the three Mehsana practices that already work with us, say exactly what each trusted us with, and link to the work. Never inflate it.
+- "They don't understand healthcare." → The specialty pages, and the guide to the 2026 rules.
+- "I already have a website." → Keep the domain. We build a new one on it.
+- "I'll be locked in." → Everything is in your name, and here is the list.
+- "What will it really cost?" → The prices, the calculator, and what other companies charge.
+- "I don't have time for calls." → It runs in writing.
+- "It is one person." → Yes. Here is what that means for you, good and bad.
+- "Anyone can say that." → Open the website, read the carousel, look at the count.
+- "Am I even allowed to post?" → Yes, and here are twenty things.
 
 Every section should either answer a question, reduce uncertainty, or build confidence.
 
@@ -62,7 +65,7 @@ Every section should either answer a question, reduce uncertainty, or build conf
 
 Trust should not exist in only one section. It should appear throughout the experience:
 
-healthcare specialization · founder perspective · educational insights · real project examples · website performance · transparent process · frequently asked questions · clear pricing philosophy · maintenance and ongoing support · named real clients and what each trusted us with (testimonials only once a client approves their own words) · professional photography · thoughtful microcopy.
+healthcare specialization · founder perspective · educational insights · real project examples · website performance · transparent process · frequently asked questions · clear pricing philosophy · named real clients and what each trusted us with (testimonials only once a client approves their own words) · our own posts and our own count of clinics · thoughtful microcopy. Never a generated photograph.
 
 Every interaction should reinforce professionalism.
 
@@ -83,11 +86,11 @@ The more visitors understand these concepts, the easier it becomes to understand
 
 Calls to action should feel natural. Never interrupt the visitor. Only introduce a CTA after providing enough information.
 
-**Use:** Book a Consultation · Get a Free Written Review · Send One Sample Video · Message us on WhatsApp
+**Use:** Get a written quote · Send your clinic's name · Send a sample clip · Ask for the free review · Work out your price
 
 **Avoid:** Buy Now · Limited Time · Only Today · Last Chance
 
-Healthcare professionals respond better to confidence than urgency.
+Healthcare professionals respond better to confidence than urgency. Placement is in the `careinflow-funnel` skill.
 
 ## Design as Proof
 
@@ -105,7 +108,7 @@ The website becomes the portfolio.
 
 **Founder: Jaidev Jethi**
 
-Jaidev studied Information Technology and Web Development in Gujarat before continuing his education in Canada with a focus on cybersecurity. He later gained professional experience at Microsoft, where he worked for more than a year and strengthened his understanding of modern technology, software quality, and professional engineering standards.
+Jaidev studied Information Technology and Web Development in Gujarat before continuing his education in Canada with a focus on cybersecurity. He later spent 15 months (Mar 2024 to May 2025) as a Technical Advisor at Sherweb, a Canadian Microsoft partner, supporting Microsoft Azure customers with identity and sign-in issues.
 
 Despite having opportunities abroad, he chose to return to India to build something of his own.
 

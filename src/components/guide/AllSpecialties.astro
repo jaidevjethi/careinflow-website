@@ -1,0 +1,30 @@
+---
+/** Every specialty in every counted city, for the research page. One table, one source. */
+import { CITY_COUNTS, SPECIALTY_COUNTS } from '@/config/city-data';
+
+const names = [...new Set(Object.values(SPECIALTY_COUNTS).flat().map((s) => s.name))];
+const cell = (name: string, city: string) => SPECIALTY_COUNTS[city]?.find((s) => s.name === name);
+---
+
+<div class="not-prose my-8 overflow-x-auto" tabindex="0" role="region" aria-label="Google reviews by specialty and city" data-scroll-x>
+  <table class="w-full min-w-[760px] border-collapse text-left text-[16px] leading-[1.4]">
+    <caption class="sr-only">Google reviews on the usual clinic, by specialty and city</caption>
+    <thead>
+      <tr class="text-[15px] text-muted">
+        <th scope="col" class="sticky left-0 z-1 bg-surface pb-3 pr-3 font-semibold">Specialty</th>
+        {CITY_COUNTS.map((c) => <th scope="col" class="px-2 pb-3 text-right font-semibold">{c.city}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {names.map((n) => (
+        <tr class="border-t border-line">
+          <th scope="row" class="sticky left-0 z-1 max-w-[128px] bg-surface py-3 pr-3 font-bold text-ink sm:max-w-none">{n}</th>
+          {CITY_COUNTS.map((c) => {
+            const v = cell(n, c.city);
+            return <td class="px-2 py-3 text-right font-semibold tabular-nums text-ink">{v ? v.median : <span class="font-normal text-muted"><span aria-hidden="true">–</span><span class="sr-only">Too few counted</span></span>}</td>;
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,84 +1,123 @@
 # CareInflow Website
 
-A healthcare-only studio in Mehsana. Three pillars, in the order a practice usually meets them: **healthcare content** (reels, posts and carousels made from a doctor's own footage, the easy front door), **healthcare websites** (the higher-value project), and **Google & local search** (the recurring work). A practice can start with any one; sell the thing it actually needs. This site is itself the portfolio: every page must demonstrate the quality it sells (semantic HTML, structured data, speed, accessibility).
+A studio in Mehsana that works only for healthcare. Three kinds of work: **new websites**,
+**healthcare content** (reels, posts, carousels) and **Google profiles**, for clinics and
+hospitals across Gujarat first, then the rest of India, then abroad. The website is itself the
+portfolio.
 
-**Full specs (read before substantive changes):**
-- [docs/context/business-context.md](docs/context/business-context.md) — what CareInflow is, services, audience, positioning, voice
-- [docs/context/website-strategy.md](docs/context/website-strategy.md) — page-by-page persuasion strategy, CTAs, founder framing
-- [docs/context/technical-seo-spec.md](docs/context/technical-seo-spec.md) — SEO/performance/a11y quality bar
-- [docs/design/careinflow-design-system.dc.html](docs/design/careinflow-design-system.dc.html) — original design source (2a "Instrument"). Its type, layout and motion still stand; its **colour section is historical**, as is the "Midnight & Citrus" palette that briefly replaced it. The live palette is "Clinical Blue & Indigo" in `src/styles/global.css`, documented in the `careinflow-design` skill.
+**Read before changing anything that matters:**
+- [docs/context/business-policy.md](docs/context/business-policy.md): what we take on, who can have what, the 2026 rules for doctors
+- [docs/context/business-context.md](docs/context/business-context.md): the business, clients, prices, voice
+- [docs/context/website-strategy.md](docs/context/website-strategy.md): what each page is for
+- [docs/context/domain-onboarding.md](docs/context/domain-onboarding.md): domains, the switch, handover
+- [docs/context/technical-seo-spec.md](docs/context/technical-seo-spec.md) · [docs/context/proof-library.md](docs/context/proof-library.md)
+
+Candid notes (audits, scores, pricing ideas, analytics) go in `docs/private/`, which is not in
+git. **This repository is public.**
+
+## Commands
+
+| | |
+|---|---|
+| `npm run dev` / `npm run build` | build goes to `dist/` |
+| `npm run verify` | after a build: areas, prices, titles and links, places inside pages, retired promises, tests |
+| `npm test` | the calculator and the message helper |
+| `npx astro preview --port 4322`, then `npm run qa` | every page at five widths, then every control used |
+| `npx astro check` | types |
+
+## Publishing
+
+**Pushing `master` publishes the website.** Cloudflare Pages deploys it by itself. Any other
+pushed branch gets a public preview address. Push only when the founder has said so for that
+change. GitHub Actions also builds a mirror on GitHub Pages, which is `noindex`.
+
+- `https://www.careinflow.com` is the canonical host. The bare domain redirects to it.
+- `public/_headers` and `public/_redirects` are Cloudflare only. Never delete
+  `public/google86e87b3d4788a10e.html` or its rule.
+- **Never block a search or AI crawler,** in `robots.txt`, a header or Cloudflare (founder,
+  2026-12-23).
 
 ## Stack
 
-Astro 5 · TypeScript strict · Tailwind CSS v4 (`@tailwindcss/vite`, tokens in `src/styles/global.css` `@theme`) · MDX + Content Collections · static output.
+Astro 5, static. TypeScript strict. Tailwind CSS 4 with tokens in `src/styles/global.css`. MDX
+content collections. No framework in the browser: five small scripts.
 
-- `npm run dev` / `npm run build` (→ `dist/`) / `npx astro check`
-- `site`/`base` come from env: production/Cloudflare = `https://www.careinflow.com` at root; GitHub Pages build sets `SITE=https://jaidevjethi.github.io BASE_PATH=/careinflow-website`. Canonical URLs ALWAYS point to `https://www.careinflow.com` (see `src/config/site.ts` — single source for URLs, NAP, WhatsApp). **www is canonical**: Cloudflare serves the site there and 301s the apex, so a canonical on the bare domain names a URL that redirects.
-- **Never write `as` in the frontmatter of a component that declares `interface Props`** — not `as const`, not a prop called `as` (use `tag`). Astro's compiler then stops reading `Props`, every prop silently becomes `any`, and `astro check` reports implicit-any errors far from the cause. Annotate the type instead.
-- `trailingSlash: 'always'`, so **every internal link must end in a slash**. `href()` and the `rehypeInternalLinks` plugin add it; a link without one costs a 308 on every click. Files (`.svg`, `.xml`, `.txt`) keep their exact path.
-- Deploys: GitHub Actions → GitHub Pages (mirror); Cloudflare Pages builds the same repo at root (production). `public/_headers` and `public/_redirects` are Cloudflare-only; GitHub Pages ignores both.
-- **Cloudflare Pages strips `.html` extensions**, 308ing `/file.html` → `/file`. Anything fetched by exact URL — the Search Console token in `public/google86e87b3d4788a10e.html` — needs a `200` rewrite in `_redirects`. Never delete that file or its rule; `npm run verify` fails the build if the file goes.
+- **Never write `as` in the frontmatter of a component that declares `interface Props`.** Not
+  `as const`, not a prop called `as`. Astro then stops reading `Props` and every prop becomes
+  `any`, far from the cause.
+- `trailingSlash: 'always'`. Internal links go through `href()` (MDX links are fixed by a
+  plugin), or they cost a redirect.
+- Styles are inlined into every page on purpose, so keep `global.css` lean.
+- Scripts are files, never inline: `script-src` has no `'unsafe-inline'`.
 
-## Design system 2a "Instrument" (hard rules)
+## Where things are decided
 
-Full rules in the `careinflow-design` skill. The short version:
+One source each. Import it, never retype it.
 
-- Palette "Clinical Blue & Indigo", and it is **one cool family**, measured: the light grounds sit within 3° of hue and every neutral is b* ≤ 0. Positive b* is the yellow axis, which is beige, and it is banned. Grounds: `surface #FFFFFF` → `canvas #F4F7FD` → `powder #E9EEF9` → `mist #DDE4F4` → midnight `panel #0B2440` / `panel-section #0E1B33`. **All three light grounds carry all six text tokens**, so no section is constrained by its ground. The two mid-tones were deleted — at L*77 they cleared AA for only three of six, which made every band section typographically poorer than the rest of the site. Depth is a dark band (`.band-panel`), never a medium one.
-- Brand: `surgical #0F4C75` primary, `vivid #818CF8` periwinkle indigo (fills only, ink text on it, never white), `pass #0A6E62` for verified measurements ONLY, `ink #0E2439` — a deep navy at the grounds' own hue, never black. Five accents named for the service (`web`/`seo`/`gbp`/`care`/`social` — `social` owns healthcare content and reels), never for the hue, on a cool arc from cyan-blue to violet (hue 256→323, smallest pairwise deltaE 15.1). No accent sits in the sage band (hue 150–205) except `pass`, which stays green on purpose.
-- **Two colours are solved by constraint, not chosen — do not "tidy" either.** `cta #2D6FE0` is the header CTA and the only white-text button: white needs a dark fill, the header ground is midnight `#0B2440` where dark fills vanish, and only L\* 0.151–0.183 satisfies both. It measures white 4.71:1 and 3.33:1 against the header. Lighter and the text fails AA; darker and the button disappears. It is a separate `.btn-cta`, never a recolour of `.btn-accent`, which carries ink text at 5.29:1 on light grounds in seven other places.
-- **WhatsApp green is the only sanctioned green besides `pass`**, exempt from the one-cool-family rule because it is a channel mark belonging to someone else, not a brand accent. Two tokens, because one cannot do both jobs: `whatsapp #25D366` (hue 142, outside the sage band) for fills and for text on midnight — **ink on it at 7.96:1, never white**, since white on WhatsApp green is 1.98:1 and fails AA in WhatsApp's own app — and `whatsapp-deep #137236`, the same hue taken down to clear every light ground (6.02 surface, 4.72 mist) for links in running text. `#075E54`, the obvious dark WhatsApp teal, is hue 173 and sits *inside* the banned sage band. Instagram gets no brand colour at all: its pink is 3.61 and purple 3.07 on midnight, both under AA, so the footer link uses `a-social`.
-- **Midnight is reserved for the header, hero, CTA panel, footer and at most two sections per page. Never a dark theme.** Two, not one, because the rhythm is light-light-dark-light: a dark beat mid-page is where the depth comes from now that the mid-tones are gone. A dark card inside a light section counts: it takes the eye first, so spend that weight on what you want clicked.
-- **Every page opens with the midnight `PageHero`** — header + hero form one continuous dark block, the body between, midnight CTA + footer at the bottom. No hero exceeds ~72% of the viewport. Hero `stats` carry facts a buyer can weigh (`4 weeks`, `Free`, `Fixed`), never build measurements (`<1.2s`, `95+`, `AA`).
-- Type: Manrope variable only (display 800, tracking −0.045em; body 18px/1.62); JetBrains Mono for labels/chips. Large tight numbers in their accent colour are the only ornament.
-- Layout: 1440 max, 80px margins, 112/72px section rhythm, radius 12/16/24, exactly one shadow recipe. Nothing crosses the viewport at 320px or 1440px. Grids divide evenly.
-- Motion: one easing (`--ease-instrument`) and token durations (enter 240 / hover 200 / exit 160 / press 100ms, stagger 60ms, rise 8px), never a literal; **only `opacity` and `transform`/`translate`/`scale` animate (plus colour on a state change), pure CSS, `prefers-reduced-motion` disables all, view transitions included.** The FAQ's height is the one documented exception. No animation libraries, no scroll listeners. No gradients, no glass, no glow. Full rules in the `careinflow-design` skill; three are easy to break:
-  - **Nothing that can be a page's largest element ever starts at opacity 0.** The hero H1, lede and photograph settle without a fade; Chrome skips an element painted at opacity 0 as an LCP candidate, and every page's LCP was being measured on the quick bar's text because of it.
-  - **Entrances below the hero are scroll-linked (`view()`), never scroll-triggered**, and never inside an `overflow-hidden`/`auto` box, which `view()` measures against instead of the window (use `overflow-clip`). A `timeline-trigger` prototype left content at opacity 0 after a jump.
-  - **Hover lifts only under `(hover: hover)`**, keyboard focus gets the same lift, every tap gets a press, and `.card-hover` stays in the utilities layer or the `border-line` utility beats its border change.
-- **Pictures: every page carries them all the way down, and each kind has one job** (owner's decision, 2026-10-08). The page-by-page table is in the `careinflow-design` skill.
-  - **The hero takes a photograph** (or a photo-real render), never a drawn illustration. The first thing a doctor sees is a real-feeling moment from their world: a consultation, a clinic, the work on a device. The homepage and `/pricing` open on a doctor and a designer at a desk; a service page on the moment that service exists for (`heroImage` in its frontmatter); specialty, area, article and case-study pages on their own photograph or cover. The hero photo shows on a phone too.
-  - **Drawn illustrations explain the work, in the body.** The SVG visuals in `src/components/visuals/` (Gujarati where a patient would read Gujarati, a range of specialties, never only dental, always `ILLUSTRATIVE`) sit beside the section that sells that work: the homepage service cards and "Where patients look", the services index rows, a service page's price section, the `/pricing` sections and its promise panel.
-  - **Screenshots are for real work only** (case studies, portfolio cards, chipped "Client work" or "Sample"); **diagrams for sequences**.
-  - A redesign moves a picture, it never trades one for text, and removing a homepage image needs the owner's say-so. Never in a new picture: a seal or badge that certifies nothing, a real organisation's site shown as if it were our work, a number or star rating, an office full of staff (one studio, one founder), an invented clinic name ("Your Practice" instead).
-- Section labels are plain language above a tick-rule: "What we do", "Where patients look", "Questions". The record vocabulary (CHART, TRIAGE, PROTOCOL) and the `REF <1.2S` ranges were retired for reading cold. Never "solutions"/"why choose us".
-
-## Voice & integrity (non-negotiable)
-
-- Simple English for busy doctors. Short paragraphs. Clarity over cleverness. No buzzwords, no urgency CTAs ("Buy now", "Limited time"), no discount messaging — premium positioning.
-- **Evidence-forward, not claim-forward** (owner's decision, 2026-10-08, reversing the claim-forward call of 2026-08-06). No unsupported superlatives about ourselves anywhere, H1, `<title>` and meta description included: no "best", "#1", "leading", "guaranteed", and no "most popular" until sales records make it true — the recommended package carries "Our recommendation", which is an opinion we can stand behind. Confidence comes from specifics a doctor can check: healthcare only, one studio in Mehsana, published prices, named clients, the founder doing the work.
-  **Fabricated fact stays banned**, because it is checkable and false: invented ratings, review counts, client counts, "trusted by N clinics", awards. Nothing self-serving in JSON-LD — a fake `aggregateRating` is a documented Google structured-data violation and risks a manual action. And no promise about *outcomes*: ranking, Maps position, enquiries, appointments, patient numbers, revenue, reach or followers. "We do not guarantee rankings, and nobody honestly can" is still correct and still on the site.
-- **No scarcity — no founding-practice counts, no countdowns, no deadlines on a quote.** Sample interface artifacts keep their `ILLUSTRATIVE` label.
-- **Three real clients, one real website build, and the site never implies more.** All three are in Mehsana and live in `src/config/clients.ts`, the one list every page that names them reads from:
-  - **Pramukh Multispeciality Dental Clinic** — website and Google Business Profile. The only live website built for a paying practice, with a full case study.
-  - **Akshar Wellness** — healthcare content: reels, posts, clinic creatives and flyers. Linked to its Instagram. The owner confirmed this public name on 2026-10-08; do not rename it.
-  - **Sadbhav Physiotherapy Clinic** — healthcare reels. Linked to its Instagram.
-
-  Their names and links are cleared for public use; logos, testimonials, screenshots and numbers are not (status in `docs/context/proof-library.md`). Lavanya Skin Studio, Gati Physiotherapy and Divyam Tours are samples with **no business behind them** — invented in full, deployed so a buyer can open them. Each carries `demo: true`, which drops the `mentions` Organization from its schema so no search engine is told the business exists, and prints the disclosure at the top of its own page. Divyam is additionally the one deliberate non-healthcare piece. Real work and samples are never mixed: `/work` gives them separate sections, and every thumbnail elsewhere carries a "Client work" or "Sample" chip. Copy that counts the work aloud — the `/work` lede, the homepage, `llms.txt` — says one website build and two content clients, plus three samples.
-- **Prices come from `src/config/pricing.ts` and nowhere else** — never invent a figure inline, in copy, in a FAQ answer or in schema. Published numbers are *starting points* for a described scope; the real figure is fixed in writing after the free review. Where a combined plan costs less than its parts, the page states the overlap that makes it true (the content packages: one batch, one hand-over, one approval round).
-- **No discounts and no offers, with exactly one published exception**: the content packages' introductory rate for a new client's first three billed months (`intro` on `CONTENT_PACKAGES`). It always sits beside the regular price, which is the headline figure, and is never written as a saving, a percentage or a deadline — every new client gets it, whenever they start. Nothing else on the site is ever taken off.
-- No ranking guarantees, no bought reviews, no templates resold as bespoke.
-- **Not on any menu:** Meta Ads management, full social-media account management, daily posting and community management, influencer marketing, full branding projects, large-scale photo or video production. Exclusions say "not part of our packages", never "we never do this" — the founder may still take one on selectively, but none is advertised. On-site shoots and video production are "custom quote", with no published figure.
-- One studio, in Mehsana — no branches or other offices. Service areas are places served, not places staffed. **Every name in `serviceAreas` must have a page** at `/areas/<lowercased>`: the footer links all ten unconditionally, so a name added to the config before its page exists is a dead link sitewide. `npm run verify` fails the build on it. Rajkot is the one market outside North Gujarat (Saurashtra, ~250km) and its page opens by saying so.
-- **One enquiry page: `/contact`.** It carries two offers and nothing else: the free digital review in full (websites, Google, local search), and the sample-video reply for content — a doctor sends one clip and the topic, and gets back what the edit would involve, the turnaround and the price. The reply is free; editing is never done free. `/free-review` was a second route competing for the same conversion and now redirects — the redirect target is built from `BASE_PATH`, because Astro applies `base` to links it renders but *not* to redirect targets.
-- **Healthcare content lives at `/services/healthcare-content/`** (it was `/services/social-media/` until 2026-10-08; `_redirects` and the mirror's `redirects` 301 the old path, and both must stay). Reel editing is its child page at `/services/reel-editing/` (`parent: 'healthcare-content'` in the services collection), not a sixth top-level service.
-- **Main navigation:** Services ▾ · Portfolio · Pricing · Resources · About, plus "Contact us". The Services menu is built from `SERVICE_MENU` in `site.ts`; Method lives in the footer's Studio column, and every town stays in the footer. No Areas menu.
-- **The portfolio is labelled "Portfolio" and lives at `/work/`.** The divergence is deliberate: those URLs are indexed and carry Search Console history, and renaming the path would make each of them re-earn its position through a 301 for something no visitor reads. Change the label in `NAV_ITEMS`/`FOOTER_GROUPS`, never the `href`. Screenshots stay in `src/assets/work/`, captured by `scripts/capture-work-shots.mjs` (which takes output filenames as arguments to re-shoot a subset).
-- **Every portfolio grid's column count must divide its item count.** `/work` has two sections: "Real client work" (Pramukh's full card beside the two content clients' text cards) and "Samples" (three compact cards, `lg:grid-cols-3`). The homepage strip shows all four websites, four across from `xl`. A fourth sample means revisiting `/work`'s sample grid; a fifth website, the homepage strip — and in both cases the copy that counts the work aloud.
-- **Touching any of those grids means re-checking `CaseStudyCard`'s cover.** The column width feeds two things that do not follow it automatically: the `sizes` attribute, which must state the real rendered box or the browser fetches a small variant and upscales it (the card's `layout` prop selects the arithmetic for each grid); and the cover's aspect ratio, which is `aspect-[2/1]` and must stay a *ratio* — a fixed pixel height silently becomes a letterbox the moment the column widens. Both broke on the three-to-two column change, in that order.
-
-## Repo skills (load the matching one before working)
-
-| Skill | Use for |
+| | |
 |---|---|
-| `careinflow-voice` | any copy — tone, banned words, CTA wording |
-| `careinflow-design` | tokens, type, layout, motion, components |
-| `careinflow-funnel` | CTA placement, WhatsApp prefills, new pages |
-| `careinflow-images` | generating, capturing and optimizing imagery |
-| `careinflow-review` | judging any change: who to judge as, how to rate honestly, and the loop to run before calling it done |
-| `gbp-optimize` | auditing or fixing a Google Business Profile, ours or a client's — order of work, console mechanics, what does nothing |
+| Prices, packages, what is included | `src/config/pricing.ts`. In copy, `{{tokens}}` from `src/lib/prices.ts` |
+| New websites only, ownership, free review, NMC rules | `src/config/policy.ts` |
+| Who can buy what, and the sums | `src/lib/estimate.ts` |
+| Name, address, phone, hours, cities, menus, WhatsApp messages | `src/config/site.ts` |
+| Real clients | `src/config/clients.ts` |
+| The count of clinics, and distances | `src/config/city-data.ts` |
+| Our own posts | `src/config/content-work.ts` |
+| Questions | `src/content/faqs.json`, or a page's frontmatter |
 
-## SEO conventions
+The phone and WhatsApp number is **97734 56668** (confirmed by the founder, 2026-12-23).
 
-Unique title/description/canonical per page via the `SEO` component. **Titles ≤ 62 characters, descriptions ≤ 158** — both are checked in the verification sweep. JSON-LD via `JsonLd` components — must accurately reflect page content. Every page: one H1, logical H2/H3, FAQ section feeding FAQPage schema, descriptive internal links (no orphans). Service areas: Mehsana, Ahmedabad, Gandhinagar, Visnagar, Unjha, Patan, Kalol, Siddhpur, Palanpur — mentioned naturally, never stuffed.
+## Rules that are not up for tidying
 
-**Specialty and area pages** (`src/content/specialties/`, `src/content/areas/`) must each say something the others do not. A page that reads like its neighbour with a word swapped is worse than no page. Area pages describe places *served*, never places staffed — schema uses `Service` + `areaServed: City`, never a second `LocalBusiness` address.
+**Offer.** New websites only: no repairs, takeovers, WordPress help or care for a site somebody
+else built. A practice with a website keeps its domain and gets a completely new one. A page
+limit is a limit: "your main treatments", never "every treatment". Domains, hosting and accounts
+are in the client's name. Free hosting is never promised. No call is ever required.
+
+**Prices.** Never publish a new or changed figure without the founder's yes. No discounts, except
+the content packages' first three billed months, always beside the regular price. Work with no
+approved price is "quoted in writing", never shown as zero.
+
+**Truth.** Three real clients, one website. Samples say they are samples. No invented ratings,
+results, client numbers or awards. No superlatives about ourselves. No promise about rankings,
+reach or patients. Nothing self-serving in the structured data.
+
+**Doctors' rules.** The NMC guidelines of 6 October 2026 cover what we make for doctors. Teach
+what is open to them. Never suggest a way round. Never tell a clinic to ask every patient for a
+review. Unclear means "ask your council".
+
+**Pictures.** Real work, our own numbers, or a drawing that says so. Never a generated
+photograph. Nothing in `src/assets/editorial` or `src/assets/mockups` may be used on a page or a
+Google listing.
+
+**Privacy.** No form sends anything to us. A clinic's name never goes into a link in the page.
+Clarity gets seven event names and nothing else. Change `/privacy` with anything that changes
+this.
+
+**Look.** One typeface. No labels above headings, no small capitals, no cards where a row would
+do. Only `ink` on periwinkle, only `ink` on WhatsApp green. Nothing warm.
+
+**Addresses that must stay:** `/work/` and everything under it, including the two older samples;
+`/services/healthcare-content/`; the redirects in `public/_redirects`; the places listed in
+`scripts/check-anchors.mjs`.
+
+## Titles and structure
+
+Title at most 62 characters, description at most 158, one H1, headings in order. Every page has
+links in and out. City and specialty pages must each say something the others do not.
+
+## Skills
+
+| | |
+|---|---|
+| `careinflow-business-rules` | any offer, package, price, FAQ, or anything a doctor would publish |
+| `careinflow-voice` | any words |
+| `careinflow-design` | any page, component or style |
+| `careinflow-images` | any picture |
+| `careinflow-funnel` | buttons, messages, menus, new pages |
+| `careinflow-city-page` | cities and the count |
+| `careinflow-review` | judging a change, and the loop before calling it done |
+| `gbp-optimize` | a Google Business Profile, ours or a client's |
+
+`careinflow-social/` is a separate project that happens to sit in this folder, and is not in git.
+Never change the website from it, or it from here.

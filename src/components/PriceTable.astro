@@ -1,0 +1,47 @@
+---
+/**
+ * Every starting price on one screen: the homepage's answer to "what does it
+ * cost", and the first thing on /pricing. Rows, not cards: a price list is a
+ * list. All figures from pricing.ts.
+ */
+import { BUILDS, CONTENT_PACKAGES, GOOGLE_CARE, rupees } from '@/config/pricing';
+import { PRICE_TOKENS } from '@/lib/prices';
+import { href } from '@/lib/url';
+
+interface Props {
+  dark?: boolean;
+  /** A hospital is quoted from the largest website, not from a five-page one. */
+  hospital?: boolean;
+  class?: string;
+}
+const { dark = false, hospital = false, class: className } = Astro.props;
+const largest = BUILDS.at(-1)!;
+
+const rows = [
+  hospital
+    ? { what: 'A hospital website', detail: 'Departments, consultants and branches, page count agreed with you', price: largest.from, unit: 'once', from: true, link: '/pricing#packages' }
+    : { what: 'A new website', detail: 'Four sizes, from 5 pages to a full hospital site', price: BUILDS[0]!.from, unit: 'once', from: true, link: '/pricing#packages' },
+  { what: 'One reel', detail: 'Edited, captioned, with a cover and the text written', price: PRICE_TOKENS.reel, unit: 'each', from: false, link: '/pricing#content' },
+  { what: 'Reels and posts, monthly', detail: 'Three packages, each a fixed number of pieces', price: CONTENT_PACKAGES[0]!.monthly, unit: 'a month', from: true, link: '/pricing#content' },
+  { what: 'Google profile rebuild', detail: hospital ? 'For each branch, whoever built the website' : 'For any clinic, whoever built the website', price: PRICE_TOKENS.gbpRebuild, unit: 'once', from: false, link: '/pricing#google' },
+  { what: GOOGLE_CARE.name, detail: 'Monthly, for websites we built', price: GOOGLE_CARE.monthly, unit: 'a month', from: false, link: '/pricing#google' },
+];
+---
+
+<ul class:list={['border-t', dark ? 'border-panel-line-alt' : 'border-line-strong', className]}>
+  {rows.map((r) => (
+    <li class:list={['border-b', dark ? 'border-panel-line' : 'border-line']}>
+      <a href={href(r.link)} class="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 py-4 hover:no-underline">
+        <span>
+          <span class:list={['block text-[19px] font-bold leading-[1.3] tracking-[-0.02em] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4', dark ? 'text-surface' : 'text-ink']}>{r.what}</span>
+          <span class:list={['mt-0.5 block text-[15px] leading-[1.45]', dark ? 'text-panel-text-dim' : 'text-muted']}>{r.detail}</span>
+        </span>
+        <span class="whitespace-nowrap text-right">
+          {r.from && <span class:list={['mr-1.5 text-[15px]', dark ? 'text-panel-text-dim' : 'text-muted']}>from</span>}
+          <span class:list={['text-[clamp(20px,2vw,26px)] font-extrabold tabular-nums tracking-[-0.035em]', dark ? 'text-surface' : 'text-ink']}>{rupees(r.price)}</span>
+          <span class:list={['block text-[15px]', dark ? 'text-panel-text-dim' : 'text-muted']}>{r.unit}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

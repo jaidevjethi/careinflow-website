@@ -11,13 +11,19 @@ const ORG_ID = `${CANONICAL_HOST}/#organization`;
 const SITE_ID = `${CANONICAL_HOST}/#website`;
 const FOUNDER_ID = `${CANONICAL_HOST}/#founder`;
 
+const AREA_SERVED = [
+  ...BUSINESS.serviceAreas.map((name) => ({ '@type': 'City', name })),
+  { '@type': 'State', name: 'Gujarat' },
+  { '@type': 'Country', name: 'India' },
+];
+
 export function organizationSchema() {
   return {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG_ID,
     name: BUSINESS.name,
     description:
-      'A healthcare-only studio in Mehsana, Gujarat. Healthcare content, websites, Google Business Profile and local SEO for doctors and clinics.',
+      'A studio in Mehsana, Gujarat, that works only for healthcare: new websites, reels and posts, and Google Business Profiles for clinics and hospitals across Gujarat, the rest of India and abroad.',
     url: `${CANONICAL_HOST}/`,
     // What kind of business this is, in a vocabulary that is not our own —
     // a search engine reconciling this entity with the "Website designer"
@@ -48,8 +54,9 @@ export function organizationSchema() {
       opens: BUSINESS.hours.opens,
       closes: BUSINESS.hours.closes,
     },
-    // One studio, in Mehsana. `areaServed` lists places served, never staffed.
-    areaServed: BUSINESS.serviceAreas.map((name) => ({ '@type': 'City', name })),
+    // One studio, in Mehsana. `areaServed` lists places served, never staffed:
+    // the cities with a page of their own, then the State and the country.
+    areaServed: AREA_SERVED,
     founder: { '@id': FOUNDER_ID },
     // Omitted entirely while empty. `"sameAs": []` is a declared-and-blank
     // claim; leaving the property out says nothing, which was the truth until
@@ -67,8 +74,7 @@ export function organizationSchema() {
       telephone: BUSINESS.phone,
       email: BUSINESS.email,
       contactType: 'customer service',
-      availableLanguage: ['English', 'Gujarati'],
-      areaServed: 'IN',
+      availableLanguage: ['English', 'Gujarati', 'Hindi'],
     },
     /*
      * What this studio demonstrably works on, drawn from what the site
@@ -79,23 +85,20 @@ export function organizationSchema() {
      */
     knowsAbout: [
       'Healthcare website design',
-      'Local SEO for clinics',
-      'Google Business Profile management',
-      'Website maintenance',
-      'Dental clinic websites',
-      'Dermatology clinic websites',
-      'Physiotherapy clinic websites',
-      'Healthcare social media content',
+      'Hospital website design',
+      'Replacing a clinic website on its existing domain',
+      'Google Business Profile for clinics',
+      'Local SEO for doctors and clinics',
+      'Reels, posts and carousels for doctors',
       'Reel editing for doctors and clinics',
-      'Patient education content',
-      'Gujarati captions for healthcare videos',
-      'Schema markup for healthcare websites',
-      'Core Web Vitals and page speed',
-      'Web accessibility (WCAG 2.2 AA)',
-      'Gujarati language websites',
+      'NMC guidelines on advertising by doctors, 2026',
+      'Gujarati and English websites for clinics',
+      'Domain and hosting ownership for clinics',
+      'Dental, dermatology, physiotherapy, eye, orthopaedic, gynaecology and paediatric clinic websites',
+      'Web accessibility and page speed',
     ],
-    serviceType: 'Healthcare content, healthcare website design, Google Business Profile management and local SEO',
-    slogan: 'Content, websites and Google, for healthcare practices only.',
+    serviceType: 'Healthcare website design, healthcare content, Google Business Profile and local SEO',
+    slogan: 'We design what patients see before they visit you.',
     priceRange: PRICE_RANGE,
     currenciesAccepted: CURRENCY,
   };
@@ -110,7 +113,7 @@ export function founderSchema(imageUrl?: string) {
     worksFor: { '@id': ORG_ID },
     ...(imageUrl ? { image: imageUrl } : {}),
     description:
-      'Technologist and founder of CareInflow. Studied IT and web development in Gujarat, cybersecurity in Canada, and worked at Microsoft before returning to India to build CareInflow.',
+      'Technologist and founder of CareInflow. Studied IT and web development in Gujarat, cybersecurity in Canada, and supported Microsoft Azure customers at Sherweb, a Microsoft partner, before returning to India to build CareInflow.',
     knowsAbout: ['Web development', 'Cybersecurity', 'Local SEO', 'Healthcare digital presence'],
   };
 }
@@ -154,7 +157,7 @@ export function breadcrumbSchema(items: Array<{ name: string; path: string }>) {
 /**
  * A published starting price. `from` prices are modelled as `minPrice` on a
  * price specification rather than a flat `price`, because that is what they
- * honestly are — the real figure is fixed in writing after the free review.
+ * honestly are: the real figure is fixed in writing before work starts.
  */
 export interface PriceOffer {
   from: number;
@@ -211,7 +214,7 @@ export function serviceSchema(opts: {
     description: opts.description,
     url: canonicalUrl(opts.path),
     provider: { '@id': ORG_ID },
-    areaServed: BUSINESS.serviceAreas.map((name) => ({ '@type': 'City', name })),
+    areaServed: AREA_SERVED,
     serviceType: opts.name,
     ...(opts.offer ? { offers: offer({ ...opts.offer, url: opts.path }) } : {}),
   };

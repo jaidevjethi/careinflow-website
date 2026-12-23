@@ -1,49 +1,28 @@
 /*
- * CareInflow design system — "Clinical Blue & Indigo".
- * Type, layout, spacing and motion follow direction 2a "Instrument"
- * (docs/design/careinflow-design-system.dc.html); its COLOUR section, and the
- * Midnight & Citrus palette that replaced it, are both superseded by this one.
+ * CareInflow design system, "Clinical Blue & Indigo".
  *
- * Why it changed: midnight navy with saturated citrus is a fintech palette.
- * It reads as a tech product, and amber carries a warning signal in a clinical
- * context. Healthcare branding research puts the trust foundation on blue and
- * white, and names muted navy with powder blue and ice grey as the palette
- * dentists, dermatologists and surgical practices respond to.
+ * The palette is unchanged since August 2026. What changed on 2026-12-23 is
+ * how it is used (the reasons are in the careinflow-design skill):
  *
- * The accent moved from mint teal to periwinkle indigo. Teal was defensible —
- * green reads as wellbeing — but at the saturation it was set to it read as a
- * consumer health app, and it is the one colour on every button on every page.
- * Indigo is where established studios have landed, it stays inside the one
- * cool family, and it was picked on luminance so no contrast pair regressed.
+ *  - One typeface. JetBrains Mono set 146 labels at 11px in letter-spaced
+ *    capitals, which a doctor past forty cannot comfortably read on a phone,
+ *    and it cost 40 KB on every first visit. Labels are Manrope, sentence case,
+ *    14px or more.
+ *  - Flat colour. Midnight is one flat navy and accent rules are gone.
+ *  - Real work carries the pages, not ornament: no tick rules, no numbered
+ *    cards, no coloured bar on top of every box.
+ *  - Text never waits for an animation. Only pictures move.
  *
- * Colour rules:
- *  - ONE COOL FAMILY. Every neutral is a desaturated tint of the brand blue
- *    and every text value is that blue taken down in steps, so nothing on a
- *    page is borrowed from another family. Measured: no neutral has a
- *    positive b*, which is the axis beige lives on.
- *  - `surgical` #0F4C75 is the primary and is AA-safe as text: 8.30 on canvas.
- *  - Vivid values are FILLS ONLY, and they take INK text (5.29), never white
- *    (2.98). True of the indigo for the same reason it was true of the teal:
- *    any accent light enough to sit on midnight is too light for white text.
- *  - Measurements stay green. A passing reading should read as passing.
- *  - Deep blue is reserved for moments: the header, the hero, the CTA panel,
- *    the footer, and at most one section per page.
- *  - Accent tokens are named for the service they belong to, not the hue. The
- *    previous set was named after colours and stopped being true the day the
- *    palette moved.
- *  - Colour arrives as solid colour-blocked sections and saturated small
- *    elements. No gradients, no glass, no glow: crisp edges are the point.
- *  - The grounds form a measured ladder, not two values. A page that only
- *    owns near-white and midnight reads flat however good its type is.
- *  - Interest comes from hue and depth, not from warmth. Five service accents
- *    on a cool arc (navy, blue, teal, periwinkle, green) and a six-step ground
- *    ladder do the work a warm neutral was being asked to do and failing.
+ * Colour rules that still hold:
+ *  - ONE COOL FAMILY. No neutral has a positive b*, the axis beige lives on.
+ *  - Vivid values are fills and take INK text (5.29), never white (2.98).
+ *  - Midnight is for the header, the hero, the closing panel, the footer and
+ *    at most two sections in between.
  */
 /*
- * Latin subsets only. The package's index.css also ships cyrillic, greek and
- * vietnamese @font-face blocks, which this site never renders — dropping them
- * removes several hundred bytes of render-blocking CSS per page.
- * The woff2 files themselves are preloaded in BaseLayout.
+ * Latin subset only. The package's own index.css also ships cyrillic, greek
+ * and vietnamese faces this site never renders. The woff2 is preloaded in
+ * BaseLayout. Gujarati and Hindi use the reader's own system faces.
  */
 @import 'tailwindcss';
 
@@ -59,21 +38,16 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@font-face {
-  font-family: 'JetBrains Mono Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 800;
-  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')
-    format('woff2-variations');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 @theme {
   --font-sans: 'Manrope Variable', system-ui, ui-sans-serif, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
+
+  /*
+   * Corners, one step tighter than Tailwind's. At 24px on every box the page
+   * read as a stack of bubbles; pictures of real work want a crisper frame.
+   */
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
 
   /*
    * ONE COOL FAMILY. Every neutral here is a desaturated tint of the brand
@@ -115,24 +89,6 @@
   --color-hairline-soft: #eaf0f7;
   --color-line-hover: #818cf8;
   /*
-   * The tick rule under every section label. It was #CFC8BB — a warm beige at
-   * b* +7.4, left behind by the retired citrus palette and the only value in
-   * the whole system still on the banned warm axis. It was also the weakest
-   * mark on the page, measuring 1.12–1.66 against the grounds it sits on, so
-   * on a saturated band it read as dirt rather than as a deliberate motif.
-   * This is cool (b* −18.2) and reads as a deliberate mark on every ground:
-   * 4.46 on surface, 3.99 on canvas, 3.63 on powder, 2.38 on the periwinkle
-   * mid-tone. It is decorative and aria-hidden, so it carries no AA duty — the
-   * bar is simply that it must look intended rather than accidental.
-   */
-  --color-rule: #5f7a96;
-  /* The same mark on a dark ground. #2F6382 was itself dark and measured 2.64
-     on the in-page dark band, so the motif vanished exactly where the section
-     is trying to feel deliberate. This reads 4.07 there and 3.72 on the hero,
-     matching the 4.15 the light-ground rule gets on canvas. */
-  --color-rule-dark: #4a80ad;
-
-  /*
    * Brand. `surgical` is the AA-safe primary used for text, labels and links.
    *
    * `vivid` was a mint turquoise (#0FBFAE). It was not wrong in hue — green
@@ -157,23 +113,6 @@
   --color-vivid: #818cf8;
   --color-support: #a8c5dd;
   /*
-   * The header CTA, and the one colour on the site chosen by constraint rather
-   * than by eye.
-   *
-   * It has to do two incompatible things at once: carry WHITE text (so it needs
-   * to be dark) and separate from the midnight header #0B2440 it sits on (so it
-   * needs to be light). White on `vivid` is 2.98:1 and fails AA outright;
-   * `surgical` carries white at 9.09:1 but scores 1.72:1 against the header and
-   * disappears into it.
-   *
-   * Solving both leaves a narrow luminance window — L* between 0.151 and 0.183.
-   * #2D6FE0 sits inside it: white text 4.71:1 (AA), and 3.33:1 against the
-   * header, clearing the 3.0 a non-text control needs. Move it lighter and the
-   * text fails; darker and the button vanishes.
-   */
-  --color-cta: #2d6fe0;
-
-  /*
    * WhatsApp green. The one colour on this site that belongs to somebody else,
    * and the only sanctioned green besides `pass` — it is a channel mark, not a
    * brand accent, which is why it is exempt from the one-cool-family rule. Its
@@ -192,6 +131,8 @@
    */
   --color-whatsapp: #25d366;
   --color-whatsapp-deep: #137236;
+  /* The sender's bubble in a drawn chat. A ground for ink text, nothing else. */
+  --color-whatsapp-tint: #d9f7e3;
   /* Measurements stay green, because a passing reading should read as passing. */
   --color-pass: #0a6e62;
   --color-ink: #0e2439;
@@ -280,37 +221,18 @@
   --color-panel-section: #0e1b33;
 
   /*
-   * Spacing scale — four values, and nothing outside this file may invent a
-   * fifth. Before this existed, section padding was hand-written per page and
-   * seven different rhythms were live at once (36/64/75/80/96/110/120px), which
-   * is what made the site read as a different site on every page.
-   *
-   * Consumed by .section / .section-tight / PageHero. The mobile step happens
-   * in those rules, not here — a custom property cannot carry a media query.
-   *
-   * 112px was too much. Because it applies to both ends, every adjacent pair of
-   * sections put 224px of nothing between them, and the homepage measured
-   * 10,768px — twelve screens on a laptop, of which roughly a quarter was this
-   * padding. Whitespace reads as confidence only when it surrounds dense
-   * content; around a card grid it reads as a page that ran out of things to
-   * say. 88px still clears the largest card shadow and keeps the bands
-   * distinct.
-   *
-   * Measured saving: 10,768px → 10,241px, about 0.6 of a screen. Worth having,
-   * but it is honest to record that padding was not the main cause of the
-   * length — eleven sections were. Cutting the page further is an editorial
-   * decision about which sections earn their place, not a spacing one.
+   * Spacing scale. Four values, consumed by .section, .section-tight and the
+   * heroes; nothing outside this file invents a fifth. The homepage dropped
+   * from twelve sections to nine, so each one can have the room back.
    */
-  --space-section: 88px;
-  --space-section-sm: 60px;
-  --space-section-tight: 60px;
-  --space-section-tight-sm: 44px;
-  /* Deliberately small: the headline should start just under the menu, not a
-     screen-and-a-bit below it. Was 96px, which cost 23% of the first screen. */
-  --space-hero-top: 32px;
-  --space-hero-top-sm: 24px;
-  --space-hero-bottom: 44px;
-  --space-hero-bottom-sm: 36px;
+  --space-section: 112px;
+  --space-section-sm: 72px;
+  --space-section-tight: 72px;
+  --space-section-tight-sm: 52px;
+  --space-hero-top: 56px;
+  --space-hero-top-sm: 32px;
+  --space-hero-bottom: 64px;
+  --space-hero-bottom-sm: 44px;
 
   /* One container width and gutter set, owned by .shell. */
   --shell-max: 1440px;
@@ -342,18 +264,7 @@
   --shadow-card: 0 1px 2px rgba(14, 36, 57, 0.05), 0 16px 36px rgba(14, 36, 57, 0.06);
   --shadow-card-lg: 0 1px 2px rgba(14, 36, 57, 0.05), 0 24px 56px rgba(14, 36, 57, 0.07);
 
-  --animate-rise: ci-rise var(--duration-enter) var(--ease-instrument) both;
-  --animate-fade: ci-fade var(--duration-enter) var(--ease-instrument) both;
-  --animate-live: ci-live 2400ms ease-in-out infinite;
-
-  /*
-   * The rise moves the individual `translate` property, never `transform`.
-   * It used to move `transform` with fill `both`, and an animation's filled
-   * value outranks every normal declaration — so on the 25 cards that sat in
-   * a reveal group, `.card-hover:hover { transform }` lost and the lift never
-   * happened. `translate` and `transform` compose, so a card can finish its
-   * entrance and still lift under the pointer.
-   */
+  /* `translate`, not `transform`, so an entrance never blocks a hover lift. */
   @keyframes ci-rise {
     from {
       opacity: 0;
@@ -364,39 +275,13 @@
       translate: none;
     }
   }
-  /* The hero headline's settle: movement without a fade. See .hero-settle. */
-  @keyframes ci-settle {
-    from {
-      translate: 0 6px;
-    }
-    to {
-      translate: none;
-    }
-  }
-  @keyframes ci-fade {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  /* The tick rule plotting itself. Transform only — never a width animation. */
+  /* The reading-progress line. Transform only, never a width animation. */
   @keyframes ci-plot {
     from {
       transform: scaleX(0);
     }
     to {
       transform: scaleX(1);
-    }
-  }
-  @keyframes ci-live {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.35;
     }
   }
 }
@@ -598,6 +483,15 @@
      -------------------------------------------------------------------------- */
 
   /* The container: one max-width, one set of gutters. */
+  /*
+   * A box that scrolls sideways has to contain its own hidden text. Without
+   * this, the .sr-only words in a wide table are positioned against the page,
+   * and the whole page scrolls sideways with them.
+   */
+  [data-scroll-x] {
+    position: relative;
+  }
+
   .shell {
     margin-inline: auto;
     width: 100%;
@@ -635,11 +529,6 @@
     }
   }
 
-  /* Rhythm without the top edge, for a section that continues the one above. */
-  .section-flush-top {
-    padding-block-start: 0;
-  }
-
   /*
      The hero's own rhythm. Top padding is deliberately much smaller than a
      section's: the headline should begin just under the menu. It used to be
@@ -661,90 +550,35 @@
     padding-block-end: 8px;
   }
 
-  /* Dashed chart-tick rule — the system's only texture. */
-  .tick-rule {
-    height: 7px;
-    max-width: 200px;
-    background: repeating-linear-gradient(
-      to right,
-      var(--color-rule) 0 1px,
-      transparent 1px 11px
-    );
-  }
-  .tick-rule-dark {
-    background: repeating-linear-gradient(
-      to right,
-      var(--color-rule-dark) 0 1px,
-      transparent 1px 11px
-    );
-  }
-
   /*
-   * Colour blocking. Sections are separated by flat colour fields. Gradients
-   * are used in exactly three places and never behind long-form text:
-   * depth on large midnight fields, a tactile primary button, and a sheen on
-   * decorative accent rules. Every gradient was contrast-checked at its
-   * LIGHTEST stop, which is the worst case for the light text sitting on it.
-   */
-
-  /*
-   * Depth for large midnight fields. A flat dark rectangle reads unfinished
-   * at hero scale; this lifts the top-left corner just enough to give the
-   * field dimension. At the lightest stop (#1A2F54) surface text is still
-   * 12.1:1 and the accent 5.9:1.
-   */
-  /*
-   * Depth, not a gradient. The previous stops ran from #23517F to #101F39 to
-   * the panel colour across a 125% radius, which read as a graphic effect
-   * rather than as a lit surface. One stop, a narrow range, top-left light.
+   * Midnight, flat. It carried a radial gradient lit from the top left, which
+   * at hero size read as a graphic effect. The Instagram work has always used
+   * the flat navy, and now the two match. `--ruler` is a measuring scale for
+   * charts, the one place ticks mean something.
    */
   .panel-depth {
-    background-color: var(--color-panel);
-    background-image: radial-gradient(
-      140% 120% at 15% 0%,
-      #154463 0%,
-      var(--color-panel) 62%
-    );
+    background: var(--color-panel);
+  }
+  .ruler {
+    background: repeating-linear-gradient(to right, var(--color-line-strong) 0 1px, transparent 1px 10%);
   }
 
-  /*
-   * A midnight panel used as a box rather than a full-bleed band, with its
-   * padding owned by the class.
-   *
-   * The padding lives here because it compounds and nobody remembers that at
-   * the call site. Every one of these sits inside the shell and holds cards
-   * that carry padding of their own: on /services, shell + a p-8 panel + a
-   * p-7 card left the text 198px wide on a 360px phone, wrapping two-line
-   * paragraphs to five. The four call sites had each written the same
-   * `p-8 sm:p-12 lg:p-16` by hand, so fixing one would have left three.
-   *
-   * Phones get the width back; from sm the generous frame is unchanged.
-   */
+  /* A midnight panel used as a box rather than a full-bleed band. */
   .panel-box {
-    border-radius: 24px;
-    padding: 16px;
+    border-radius: 16px;
+    padding: 28px 20px;
   }
-
   @media (min-width: 640px) {
     .panel-box {
       padding: 48px;
     }
   }
-
   @media (min-width: 1024px) {
     .panel-box {
       padding: 64px;
     }
   }
 
-  /* Decorative sheen for accent rules — pairs with a bg-a-*-vivid class. */
-  .accent-bar {
-    background-image: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.28) 0%,
-      rgba(255, 255, 255, 0) 70%
-    );
-  }
   /*
    * Chapter bands.
    *
@@ -779,44 +613,34 @@
     background: var(--color-panel-section);
     color: var(--color-panel-text);
   }
-  /* Oversized numeral — the personality device. Large, tight, and set in the
-     accent so a section reads as a chapter rather than another card grid. */
-  .numeral {
-    font-weight: 800;
-    letter-spacing: -0.05em;
-    line-height: 0.85;
-    font-variant-numeric: tabular-nums;
+  /*
+   * Labels. Sentence case, in the text face, at a size people can read. These
+   * replaced two mono styles in 11px letter-spaced capitals.
+   *
+   *   label-text  names a section, a card or a column
+   *   meta        a small fact beside something: a unit, a date, a place
+   */
+  .label-text {
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
   }
-  /* The rule takes the accent on the light bands and on the dark one, where
-     it has room to read either way. */
-  .band-powder .band-rule,
-  .band-mist .band-rule,
-  .band-panel .band-rule {
-    background: var(--color-vivid);
-  }
-
-  /* Uppercase mono section label (record vocabulary). */
-  .label-mono {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  .meta {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
   }
 
-  /* Mono chip / measurement pill. */
+  /* A tag: what kind of thing this is, "Client work" or "Sample". */
   .chip {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 6px 11px;
-    border-radius: 999px;
-    /* nowrap keeps a chip on one line, but it must never push past its column:
-       a long location chip was the last thing bleeding out at 320px. */
-    white-space: nowrap;
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.3;
+    padding: 5px 10px;
+    border-radius: 6px;
     max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   /* Buttons — black primary, outlined secondary, green text link. */
@@ -853,29 +677,6 @@
   }
   .btn-accent:hover {
     filter: brightness(1.06);
-    text-decoration: none;
-  }
-
-  /*
-   * The header CTA. Separate from .btn-accent on purpose: that class is used on
-   * light grounds where its periwinkle fill takes ink text at 5.29:1, and
-   * recolouring it in place would have broken every one of those.
-   */
-  .btn-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background-color: var(--color-cta);
-    color: var(--color-surface);
-    font-weight: 700;
-    border-radius: 12px;
-    transition:
-      transform var(--duration-hover) var(--ease-instrument),
-      filter var(--duration-hover) linear;
-  }
-  .btn-cta:hover {
-    filter: brightness(1.08);
     text-decoration: none;
   }
 
@@ -966,7 +767,7 @@
   }
 
   /*
-   * Button movement, shared by all six.
+   * Button movement, shared by all five.
    *
    * The 2px lift is for a pointer that can hover. On a phone, :hover sticks to
    * whatever was last tapped, so a button stayed raised after the tap that
@@ -977,7 +778,6 @@
   @media (hover: hover) and (pointer: fine) {
     .btn-primary:hover,
     .btn-accent:hover,
-    .btn-cta:hover,
     .btn-whatsapp:hover,
     .btn-on-dark:hover,
     .btn-secondary:hover {
@@ -986,7 +786,6 @@
   }
   .btn-primary:active,
   .btn-accent:active,
-  .btn-cta:active,
   .btn-whatsapp:active,
   .btn-on-dark:active,
   .btn-secondary:active {
@@ -995,25 +794,8 @@
   }
 
   /*
-   * Whole-card click target driven by one link inside it. Wrapping a card in
-   * an anchor makes its accessible name the entire card, which is unusable
-   * read aloud; this keeps the name to the link's own words while the target
-   * covers the card, so the reachable area matches what looks clickable.
-   */
-  .card-link {
-    position: relative;
-  }
-  .card-link :where(a)::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-  }
-
-  /*
    * The arrow at the end of a link that goes somewhere. It moves 3px toward
-   * where the link goes when the link, or the card around it, is hovered or
-   * keyboard-focused. It is wrapped in its own aria-hidden span, so a screen
+   * where the link goes when the link is hovered or keyboard-focused. It is wrapped in its own aria-hidden span, so a screen
    * reader says "All services", not "All services, right arrow".
    *
    * inline-block, because translate does not apply to an inline box.
@@ -1023,36 +805,12 @@
     transition: translate var(--duration-hover) var(--ease-instrument);
   }
   @media (hover: hover) and (pointer: fine) {
-    a:hover .go,
-    .card-hover:hover .go {
+    a:hover .go {
       translate: 3px 0;
     }
   }
-  a:focus-visible .go,
-  .card-hover:has(:focus-visible) .go {
+  a:focus-visible .go {
     translate: 3px 0;
-  }
-
-  /*
-   * A card's picture answers with the card: 2% larger inside its own frame
-   * when the card is hovered or keyboard-focused. The frame clips it, so the
-   * picture never grows over the card's border or its text. `scale` rather
-   * than `transform`, so it composes with anything else on the image.
-   */
-  .card-media {
-    overflow: hidden;
-  }
-  .card-media > img {
-    transition: scale var(--duration-hover) var(--ease-instrument);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .card-hover:hover .card-media > img {
-      scale: 1.02;
-    }
-  }
-  .card-hover:focus-visible .card-media > img,
-  .card-hover:has(:focus-visible) .card-media > img {
-    scale: 1.02;
   }
 
   /*
@@ -1085,135 +843,26 @@
     }
   }
 
-  /* --------------------------------------------------------------------------
-     Entrances. Two kinds, and they never overlap: the hero arrives by the
-     clock, on load; everything below it arrives by scroll position.
-     -------------------------------------------------------------------------- */
+  /*
+   * The hero arrives complete. Its headline and its picture used to settle or
+   * fade in, which made every page look unfinished for a quarter of a second
+   * and hid the real largest paint from Chrome.
+   */
 
   /*
-   * The hero headline never starts invisible. It used to sit inside a 240ms
-   * fade from opacity 0, and Chrome does not count an element painted at
-   * opacity 0 as a largest-contentful-paint candidate — so on every page the
-   * measured LCP was the 14px text of the quick-contact bar, or a heading
-   * below the hero, rather than the headline or photograph a visitor actually
-   * sees first. With the fades gone the photograph is what gets measured, at
-   * the same time within run-to-run noise (Lighthouse, 2026-10-11).
+   * Below the hero, only pictures move, and text never waits.
    *
-   * So the headline settles 6px into place with no fade, and the hero
-   * photograph does not animate at all. The lede settles the same way, one
-   * stagger step later: on a phone, where the photograph sits below the
-   * fold, the lede is often the largest thing on screen, and a fade on it
-   * pushed /pricing's measured LCP 74ms later.
-   */
-  .hero-settle {
-    animation: ci-settle var(--duration-enter) var(--ease-instrument) both;
-    animation-delay: calc(var(--i, 0) * var(--stagger));
-  }
-  /*
-   * The smaller lines around them (label, buttons, chips, facts) fade and
-   * rise in, one stagger step apart. Set the step with an arbitrary property,
-   * `hero-in [--i:2]`. Four steps at most, so the last line has landed 420ms
-   * after first paint. Never use this on anything that could be the page's
-   * largest element.
-   */
-  .hero-in {
-    animation: ci-rise var(--duration-enter) var(--ease-instrument) backwards;
-    animation-delay: calc(var(--i, 0) * var(--stagger));
-  }
-
-  /*
-   * Scroll-linked entrances: fade + 8px rise as an element comes into view.
-   * Pure CSS via animation-timeline, so there is no observer, no scroll
-   * listener and nothing on the main thread — and visibility is a pure
-   * function of scroll position, so content a visitor jumps to (an anchor
-   * link, a restored scroll position, find-in-page) is simply visible, with
-   * no event that has to fire first. Browsers without support show the
-   * content: the hidden state only exists inside the @supports.
+   * Every card, number and heading used to fade in as it reached the screen.
+   * It was well built and it still meant a fast reader met half-faded text on
+   * every page. What is left is one idea: a drawn illustration puts itself
+   * together as it arrives, because it is showing work being assembled.
    *
-   * CSS scroll-TRIGGERED animations were tried in place of this and rejected:
-   * cards brought into view by a programmatic jump stayed at opacity 0 until
-   * a real scroll happened. Never trade this determinism for a clock.
-   *
-   * Three things this used to get wrong, each measured:
-   *
-   *  - The ranges were percentages of the element's height, so a tall card
-   *    needed hundreds of pixels of scroll to finish fading, and cards at the
-   *    fold sat half-transparent until the visitor moved. Lighthouse failed
-   *    /pricing on contrast for it. The range is now a fixed 96px of travel:
-   *    every element is fully opaque once its top is 96px into view, however
-   *    tall it is.
-   *  - The timeline ignored the sticky header and the quick-contact bar, so
-   *    the first 60px of every entrance played underneath the bar. The view()
-   *    insets take 72px off the top and 60px off the bottom, so the movement
-   *    happens where it can be seen.
-   *  - Grid children shared one timeline named on the container, so in a
-   *    stacked phone column every card below the first finished animating
-   *    long before it reached the screen. Each child now owns its timeline.
-   *
-   * Fill is `backwards`, not `both`. After its range the animation has no
-   * effect at all, which is identical to its end state and leaves the
-   * element free for anything else that moves it.
+   * Pure CSS on a view() timeline, so there is no observer, no scroll listener
+   * and nothing on the main thread, and a drawing reached by a jump is simply
+   * complete. Parts are <g class="v-part [--p:N]"> inside the drawing.
    */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .reveal,
-      .reveal-group > * {
-        animation: ci-rise linear backwards;
-        animation-timeline: view(block 72px 60px);
-        animation-range: entry 0px entry 96px;
-      }
-      /*
-       * Cards in one row enter the view together, so they cascade by column
-       * instead: a short offset for the second and third of every three. In
-       * a stacked phone column that is 24px or 48px of scroll, which nobody
-       * sees; across a three- or six-column row it settles in reading order.
-       */
-      .reveal-group > :nth-child(3n + 2) {
-        animation-range: entry 24px entry 120px;
-      }
-      .reveal-group > :nth-child(3n + 3) {
-        animation-range: entry 48px entry 144px;
-      }
-
-      /*
-       * The instrument signature: the tick rule draws itself left to right as
-       * its section arrives, like a chart being plotted. It animates the
-       * system's own motif rather than adding a new one, and scaleX is
-       * compositor-only, so it costs nothing to run. The rule is 7px tall, so
-       * a percentage range was over within 3px of scroll; a fixed 120px lets
-       * the plot be seen.
-       */
-      .tick-rule {
-        transform-origin: left center;
-        animation: ci-plot linear backwards;
-        animation-timeline: view(block 72px 60px);
-        animation-range: entry 0px entry 120px;
-      }
-
-      /*
-       * Measurements settle a beat after the label that names them, the way a
-       * readout stabilises. Scroll-driven only, so it is never applied above
-       * the fold and can never delay a largest-contentful-paint element.
-       */
-      .settle {
-        animation: ci-rise linear backwards;
-        animation-timeline: view(block 72px 60px);
-        animation-range: entry 16px entry 112px;
-      }
-
-      /*
-       * The drawn illustrations assemble as they arrive: each part of the
-       * drawing (the browser, then the phone, then the caption; the search,
-       * then the listing) rises into place one step after the last, so the
-       * picture shows the work being put together rather than a finished
-       * poster. Parts are <g class="v-part [--p:N]"> inside the drawing; the
-       * drawing names the timeline they share, so the whole assembly is
-       * measured against one box and steps by 40px of scroll each.
-       *
-       * The only motion on the site that is not composited: an SVG subtree
-       * repaints while it moves. It runs once per drawing over at most
-       * ~220px of scroll, and nothing moves afterwards.
-       */
       .v-assemble {
         view-timeline: --vis block;
         view-timeline-inset: 72px 60px;
@@ -1223,18 +872,9 @@
         animation-timeline: --vis;
         animation-range: entry calc(var(--p, 0) * 40px) entry calc(var(--p, 0) * 40px + 96px);
       }
-
-      /*
-       * view() measures against the nearest SCROLL CONTAINER, and an element
-       * with overflow hidden or auto is one even when it never scrolls. Inside
-       * one, an entrance measures against that box instead of the window, and
-       * the insets above can leave it stopped part-way: the price numerals in
-       * overflow-hidden cards sat at 75% opacity for good. A card that holds
-       * an entrance takes `overflow-clip`, which clips identically and is not
-       * a scroll container. This guard makes sure anything missed is shown.
-       */
-      :is(.overflow-hidden, .overflow-auto, .overflow-scroll, .overflow-x-auto, .overflow-y-auto, .overflow-x-hidden, .overflow-y-hidden)
-        :is(.reveal, .reveal-group > *, .settle, .tick-rule, .v-part) {
+      /* view() measures against the nearest scroll container, and overflow
+         hidden makes one. Anything caught inside one is simply shown. */
+      :is(.overflow-hidden, .overflow-auto, .overflow-x-auto, .overflow-y-auto) .v-part {
         animation: none;
       }
     }
@@ -1410,45 +1050,5 @@
   }
   .prose-ci figure + h2 {
     margin-top: 44px;
-  }
-}
-
-/*
- * Card hover, focus and press — in the utilities layer on purpose.
- *
- * Every card carries a `border-line` utility, and a rule in `components`
- * loses to any utility whatever its specificity, so the border change that
- * was designed here never once showed: hovered cards kept #CBD9E8. Inside
- * `utilities` the higher specificity of `.card-hover:hover` wins, as meant.
- *
- * The lift moves `transform`; the scroll entrance moves `translate`. The two
- * compose, so a card that has just arrived can still lift.
- */
-@layer utilities {
-  .card-hover {
-    transition:
-      transform var(--duration-hover) var(--ease-instrument),
-      border-color var(--duration-hover) linear;
-  }
-  /* A pointer that can hover. On a phone :hover sticks to the last card
-     tapped, which left it raised for no reason. */
-  @media (hover: hover) and (pointer: fine) {
-    .card-hover:hover {
-      transform: translateY(-2px);
-      border-color: var(--color-line-hover);
-    }
-  }
-  /* A keyboard visitor gets the same lift as a mouse visitor, on the card
-     itself or on the one link inside a .card-link card. Keyboard focus only:
-     a mouse click on an estimator option must not leave it raised. */
-  .card-hover:focus-visible,
-  .card-hover:has(:focus-visible) {
-    transform: translateY(-2px);
-    border-color: var(--color-line-hover);
-  }
-  /* And a tap is answered, on every device. */
-  .card-hover:active {
-    transform: scale(0.99);
-    transition-duration: var(--duration-press);
   }
 }

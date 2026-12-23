@@ -1,0 +1,105 @@
+---
+/**
+ * One domain, two things hanging off it. The question behind most fear of
+ * replacing a website is "will our email stop?", and the answer is a picture:
+ * the domain's settings point to the website and to the email separately, and
+ * a new website changes one of the two.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<figure class:list={['dm m-0', className]}>
+  <div class="dm-box dm-domain">
+    <strong>yourclinic.com</strong>
+    <span>Your domain. Registered in your name.</span>
+  </div>
+  <p class="dm-settings"><span>Domain settings</span></p>
+  <div class="dm-pair">
+    <div class="dm-box dm-new">
+      <strong>Website</strong>
+      <span>This one changes when we build you a new site.</span>
+    </div>
+    <div class="dm-box">
+      <strong>Email</strong>
+      <span>This one stays exactly where it is.</span>
+    </div>
+  </div>
+  <figcaption class="sr-only">Your domain’s settings point to your website and to your email separately. A new website changes only the first.</figcaption>
+</figure>
+
+<style>
+  .dm {
+    max-width: 460px;
+    margin-inline: auto;
+    color: var(--color-ink);
+  }
+  .dm-box {
+    display: grid;
+    gap: 4px;
+    padding: 18px 20px 20px;
+    border-radius: 14px;
+    background: var(--color-surface);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .dm-box strong {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+  .dm-domain {
+    text-align: center;
+  }
+  .dm-domain strong {
+    font-size: clamp(26px, 2.6vw, 34px);
+  }
+  .dm-new {
+    background: var(--color-vivid);
+  }
+  .dm-settings {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 92px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-panel-text);
+  }
+  .dm-settings span {
+    position: relative;
+    z-index: 1;
+    padding: 2px 12px;
+    background: var(--color-panel);
+  }
+  /* The fork: down from the domain, across, and down to each of the two. */
+  .dm-settings::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 3px;
+    height: 46px;
+    margin-left: -1.5px;
+    background: var(--color-panel-accent);
+  }
+  .dm-settings::after {
+    content: '';
+    position: absolute;
+    top: 46px;
+    bottom: 0;
+    left: 24%;
+    right: 24%;
+    border: 3px solid var(--color-panel-accent);
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+  }
+  .dm-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+</style>

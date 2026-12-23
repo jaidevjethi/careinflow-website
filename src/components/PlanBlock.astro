@@ -1,0 +1,51 @@
+---
+/**
+ * One piece of Google or care work: who can have it, what it is, what it costs
+ * and what it leaves out. Four of these make up the Google section of
+ * /pricing, and each service page shows its own.
+ *
+ * Who can have it comes first, because since 2026-12-23 it decides everything
+ * else: a listing can be looked after for anybody, a website only if we built
+ * it (config/policy.ts).
+ */
+import { whatsappFor, type PrefillKey } from '@/config/site';
+import { rupees } from '@/config/pricing';
+
+interface Props {
+  name: string;
+  who: string;
+  summary?: string;
+  /** Left out when the work is quoted. */
+  price?: number;
+  unit?: string;
+  includes: string[];
+  excludes?: string;
+  button: string;
+  prefill: PrefillKey;
+  primary?: boolean;
+  tag?: 'h2' | 'h3';
+  class?: string;
+}
+const { name, who, summary, price, unit, includes, excludes, button, prefill, primary = false, tag: Tag = 'h3', class: className } = Astro.props;
+---
+
+<article class:list={['flex flex-col rounded-2xl bg-surface p-6 sm:p-8', className]}>
+  <p class="label-text text-surgical">{who.replace(/\.$/, '')}</p>
+  <Tag class="mt-1.5 text-[clamp(22px,2vw,27px)] font-extrabold leading-[1.2] tracking-[-0.033em] text-ink">{name}</Tag>
+  {summary && <p class="mt-2.5 text-[17px] leading-[1.55] text-body">{summary}</p>}
+  <p class="mt-4">
+    {price ? (
+      <Fragment>
+        <span class="text-[clamp(30px,2.8vw,40px)] font-extrabold tabular-nums leading-[1.1] tracking-[-0.045em] text-ink">{rupees(price)}</span>
+        <span class="ml-1 text-[16px] text-muted">{unit}</span>
+      </Fragment>
+    ) : (
+      <span class="text-[clamp(22px,2vw,27px)] font-extrabold tracking-[-0.033em] text-ink">Quoted in writing</span>
+    )}
+  </p>
+  <ul class="mt-5 grow text-[16.5px] leading-[1.5] text-body-deep">
+    {includes.map((t) => <li class="border-t border-line py-2.5">{t}</li>)}
+  </ul>
+  {excludes && <p class="border-t border-line pt-3.5 text-[16px] leading-[1.55] text-muted">{excludes}</p>}
+  <a href={whatsappFor(prefill)} rel="noopener" class:list={['mt-6 self-start px-6 py-3.5 text-[16px]', primary ? 'btn-primary' : 'btn-secondary']}>{button}</a>
+</article>

@@ -1,177 +1,124 @@
 ---
-import { BUSINESS, whatsappFor, type PrefillKey } from '@/config/site';
+/**
+ * The closing panel. One ask, in the words of the page it closes, and what
+ * happens after the visitor presses it.
+ *
+ * Every button opens WhatsApp with a message already started. Nothing is sent
+ * until they send it, and no call is needed at any point, which the panel says
+ * because it is the thing a busy doctor most wants to know.
+ */
+import { HOURS_LABEL, whatsappFor, type PrefillKey } from '@/config/site';
+import { REVIEW } from '@/config/policy';
 import { href } from '@/lib/url';
 
-/**
- * The closing CTA card. One card everywhere, and one primary action: a free
- * digital review, which is what a visitor who is not sure where to start
- * needs. `nextStep` chains the funnel to the page a convinced visitor reads
- * next.
- *
- * `offer` makes the ask specific on a service page, because a doctor reading
- * about Google listings should be asked about their listing, not about their
- * practice in general. The structure, the WhatsApp route and the honest
- * escape hatch are the same in every version; only the words and the list of
- * what we look at change.
- *
- * The content version is the one different offer: send one clip, learn what
- * the reel would involve and cost. The reply is free; the editing never is,
- * and the card says so, because "send us your video" otherwise reads as a
- * free edit.
- */
-type Offer = 'review' | 'website' | 'gbp' | 'seo' | 'care' | 'content';
+type Offer = 'quote' | 'review' | 'website' | 'rebuild' | 'gbp' | 'seo' | 'care' | 'content' | 'abroad';
 
 interface Props {
-  prefill?: PrefillKey;
   offer?: Offer;
+  prefill?: PrefillKey;
+  /** The other sensible thing to do, for somebody not ready to message. */
   nextStep?: { label: string; href: string };
 }
-const { offer = 'review', nextStep } = Astro.props;
+const { offer = 'quote', nextStep } = Astro.props;
 
-const COPY: Record<
-  Offer,
-  { heading: string; body: string; button: string; prefill: PrefillKey; cardTitle: string; items: string[]; foot: string }
-> = {
+const COPY: Record<Offer, { heading: string; body: string; button: string; prefill: PrefillKey; then: string[] }> = {
+  quote: {
+    heading: 'Tell us what you need. You get a price in writing.',
+    body: 'One WhatsApp message is enough to start. We may ask a question or two, then send you what we would do, what it costs and how long it takes.',
+    button: 'Ask for a written quote',
+    prefill: 'quote',
+    then: ['You send a message', 'We ask a question or two', 'You get the scope and price in writing', 'You decide, in your own time'],
+  },
   review: {
-    heading: 'Not sure where your clinic should start?',
-    body: 'Tell us your clinic\'s name and what you are trying to improve. You get a free digital review, written and sent within two working days, before anyone asks for your time. If the answer is "change nothing", we will say that.',
-    button: 'Get a free digital review',
+    heading: 'Not sure what needs fixing? Send your clinic’s name.',
+    body: `We look at your Google listing and your website the way a new patient would, and write back within ${REVIEW.time}. It is free, and there is nothing to sign up for.`,
+    button: 'Ask for the free review',
     prefill: 'default',
-    cardTitle: 'The review covers',
-    items: [
-      'Listing accuracy',
-      'Mobile load time',
-      'Treatment page coverage',
-      'Review handling',
-      'AI answer readiness',
-      'The three clinics above you',
-    ],
-    foot: 'Free · 2 working days',
+    then: ['You send your clinic’s name and city', 'We look at what patients see', 'You get a short written note', 'What you do with it is up to you'],
   },
   website: {
-    heading: 'Get a free website review.',
-    body: 'Send your clinic\'s name. We look at your website the way a patient meets it: on a phone, on mobile data, looking for one treatment. You get it in writing within two working days, and if the answer is "change nothing", we will say that.',
-    button: 'Get a free website review',
+    heading: 'Get a price for your new website, in writing.',
+    body: 'Tell us your clinic’s name, what you treat and how many doctors you have. We reply with the pages we would build, one fixed price and a timeline.',
+    button: 'Ask for a website quote',
     prefill: 'website',
-    cardTitle: 'The review covers',
-    items: [
-      'Mobile load time',
-      'Treatment page coverage',
-      'The path to an enquiry',
-      'What Google can read',
-      'Whether it matches your listing',
-      'The three clinics above you',
-    ],
-    foot: 'Free · 2 working days',
+    then: ['You send a message', 'We ask what the site has to do', 'You get the page list, price and timeline', 'Work starts when you say yes'],
+  },
+  rebuild: {
+    heading: 'Send us your current website address.',
+    body: 'We look at what it does well and what it does not, and tell you what we would keep, what we would build and what it would cost. If it does not need replacing, we will say so.',
+    button: 'Ask about a new website',
+    prefill: 'rebuild',
+    then: ['You send the address', 'We look at the site and your domain', 'You get a plan and a fixed price', 'Your current site stays up until you approve the new one'],
   },
   gbp: {
-    heading: 'Request a Google Business Profile review.',
-    body: 'Send your clinic\'s name. We go through your listing line by line, the way a patient reads it, and send you what is wrong and what to fix first, in writing, within two working days. If it is already right, we will say that.',
-    button: 'Request a listing review',
+    heading: 'Send your clinic’s name. We will look at your listing.',
+    body: 'We check what Google shows against what is true, tell you what is wrong and what a rebuild would change. If the listing is already right, we will say so.',
+    button: 'Ask about your listing',
     prefill: 'gbp',
-    cardTitle: 'The review covers',
-    items: [
-      'Verification and duplicates',
-      'Name, address and phone',
-      'Categories and services',
-      'Hours and photographs',
-      'Reviews and replies',
-      'How it matches your website',
-    ],
-    foot: 'Free · 2 working days',
+    then: ['You send your clinic’s name', 'We look at the listing', 'You hear what is wrong, if anything', 'The rebuild is one fixed price'],
   },
   seo: {
-    heading: 'Ask us where your local-search gaps are.',
-    body: 'Send your clinic\'s name and the treatments you want to be found for. We look at what patients nearby search, who appears, and where your site and listing fall short, and send it in writing within two working days. No ranking promises, in the review or after it.',
-    button: 'Ask about your local search',
+    heading: 'Ask whether monthly work makes sense for you.',
+    body: 'Tell us your clinic’s name, your city and the treatments that matter most. We will tell you what we would do each month, and whether something smaller should come first.',
+    button: 'Ask about Google Care',
     prefill: 'seo',
-    cardTitle: 'The review covers',
-    items: [
-      'What patients nearby search',
-      'Who appears, and why',
-      'Treatment and area pages',
-      'Your listing and reviews',
-      'What Google can read and quote',
-      'What to fix first',
-    ],
-    foot: 'Free · 2 working days',
+    then: ['You send a message', 'We look at your listing and website', 'You get a plain answer in writing', 'It runs month to month if you go ahead'],
   },
   care: {
-    heading: 'Keep your website working after launch.',
-    body: 'Tell us about your site, whoever built it. We look at what it needs each month and put one price in writing. If it needs nothing, we will say that.',
+    heading: 'Want us to keep looking after the site we built?',
+    body: 'Tell us what changes most often at your practice. We put one monthly price in writing, and you can stop whenever you like.',
     button: 'Ask about Website Care',
     prefill: 'care',
-    cardTitle: 'Website Care covers',
-    items: [
-      'Updates and changes',
-      'Doctor and treatment details',
-      'Image changes',
-      'Basic technical maintenance',
-      'Backups, where supported',
-      'Small new sections',
-    ],
-    foot: 'Priced to your site',
+    then: ['You send a message', 'We look at how often your site changes', 'You get one monthly price', 'It runs month to month'],
   },
   content: {
-    heading: 'Send one video. We reply with what the edit involves.',
-    body: 'Record a question patients ask you, or send a clip you already have, with the topic. We tell you how we would turn it into a publish-ready reel, how long it takes and what it costs. We do not edit it for free, and there is no obligation.',
-    button: 'Send one sample video',
+    heading: 'Send one clip. We tell you what we would make of it.',
+    body: 'A video on your phone and the topic is all we need. We reply with how we would edit it, how long it takes and what it costs. The reply is free; the editing starts when you say yes.',
+    button: 'Send a sample clip',
     prefill: 'reel',
-    cardTitle: 'We tell you',
-    items: [
-      'What the edit involves',
-      'Gujarati or English captions',
-      'The graphics it needs',
-      'How long it takes',
-      'What it costs',
-      'Whether a package suits you better',
-    ],
-    foot: 'Free reply · usually the same day',
+    then: ['You send a clip and the topic', 'We tell you what the edit involves', 'You get the price before we start', 'The finished reel is yours to post'],
+  },
+  abroad: {
+    heading: 'Tell us where you are and what you need.',
+    body: 'Everything runs in writing, so a different time zone changes very little. We reply with the scope, a price for your practice and a timeline.',
+    button: 'Ask for a written quote',
+    prefill: 'abroad',
+    then: ['You send a message', 'We ask about your practice and your local rules', 'You get the scope and price in writing', 'Work runs in writing from start to finish'],
   },
 };
 
 const copy = COPY[offer];
-const whatsappHref = whatsappFor(Astro.props.prefill ?? copy.prefill);
 ---
 
 <section class="section shell" aria-labelledby="cta-heading">
-  <div class="panel-depth panel-box grid items-center gap-10 lg:grid-cols-[1fr_380px] lg:gap-16">
+  <div class="panel-depth panel-box grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-20">
     <div>
-      <h2 id="cta-heading" class="text-[clamp(32px,5vw,56px)] font-extrabold leading-[1.02] tracking-[-0.05em] text-surface">
+      <h2 id="cta-heading" class="text-[clamp(32px,4.4vw,56px)] font-extrabold leading-[1.03] tracking-[-0.045em] text-balance text-surface">
         {copy.heading}
       </h2>
-      {/* Not "no call". There is a conversation — week one of the method is
-          an hour with the practice, and nothing is scoped without it. What
-          the studio does not do is make you sit through one to find out
-          whether it is worth talking at all. The review comes first, and the
-          talking happens once you have something in your hand to talk about. */}
-      <p class="mt-5 max-w-[560px] text-lg leading-[1.62] text-panel-text">
-        {copy.body}
-      </p>
-      <div class="mt-8 flex flex-wrap items-center gap-4.5">
-        <a href={whatsappHref} rel="noopener" class="btn-whatsapp px-7 py-4 text-[17px]">
+      <p class="mt-5 max-w-[560px] text-[18px] leading-[1.6] text-panel-text">{copy.body}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href={whatsappFor(Astro.props.prefill ?? copy.prefill)} rel="noopener" class="btn-whatsapp px-7 py-4 text-[17px]">
           {copy.button}
         </a>
-        <p class="text-[15px] leading-normal text-panel-text-dim">
-          On WhatsApp, {BUSINESS.phoneDisplay}.<br />Usually answered the same day.
-        </p>
+        {nextStep && (
+          <a href={href(nextStep.href)} class="link-accent text-[16px]">{nextStep.label} <span class="go" aria-hidden="true">→</span></a>
+        )}
       </div>
-      {nextStep && (
-        <p class="mt-6 text-[15px] text-panel-text-dim">
-          Still reading first? <a href={href(nextStep.href)} class="link-accent">{nextStep.label} <span class="go" aria-hidden="true">→</span></a>
-        </p>
-      )}
-    </div>
-    <div class="rounded-3xl border border-panel-line bg-panel-card p-7">
-      <h3 class="label-mono mb-4 text-panel-text-faint" style="letter-spacing:0.12em">{copy.cardTitle}</h3>
-      <ul class="text-[15px] leading-[2.05] text-panel-text">
-        {copy.items.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
-      <p class="mt-4 border-t border-panel-line pt-3.5 font-mono text-[11px] uppercase tracking-[0.08em] text-panel-accent">
-        {copy.foot}
+      <p class="mt-5 text-[15px] leading-[1.55] text-panel-text-dim">
+        Opens WhatsApp with a message you can edit. No call needed. We reply {HOURS_LABEL}, India time.
       </p>
+    </div>
+    <div class="lg:pt-2">
+      <h3 class="label-text text-panel-accent">What happens next</h3>
+      <ol class="mt-4 grid gap-0 text-[17px] leading-[1.5] text-surface">
+        {copy.then.map((step, i) => (
+          <li class:list={['flex gap-4 py-3.5', i > 0 && 'border-t border-panel-line']}>
+            <span class="w-5 shrink-0 font-extrabold tabular-nums text-panel-accent" aria-hidden="true">{i + 1}</span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   </div>
 </section>

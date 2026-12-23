@@ -7,30 +7,25 @@ const title = 'Page not found | CareInflow';
 const description = 'This page does not exist. Here are the ones that do.';
 
 const links = [
-  { label: 'Services', href: '/services', note: 'Everything we do for clinics' },
-  { label: 'Portfolio', href: '/work', note: 'Real projects, shown honestly' },
-  { label: 'Method', href: '/process', note: 'How a four-week build runs' },
-  { label: 'Contact', href: '/contact', note: 'One WhatsApp message starts it' },
+  { label: 'Services and what they cost', href: '/pricing' },
+  { label: 'Work you can open', href: '/work' },
+  { label: 'Your city', href: '/areas' },
+  { label: 'Guides for doctors', href: '/resources' },
+  { label: 'Contact', href: '/contact' },
 ];
 ---
 
 <BaseLayout {title} {description} path="/404" noindex>
-  <PageHero
-    label="Page not found"
-    title="This page does not exist. No harm done."
-    lede="The link was wrong or the page has moved. Everything worth finding is one click below."
-  />
-
-  <section class="border-t border-hairline bg-surface" aria-label="Where to go instead">
-    <div class="section shell">
-      <div class="grid max-w-[880px] gap-4 sm:grid-cols-2">
-        {links.map((l) => (
-          <a href={href(l.href)} class="card-hover block rounded-2xl border border-line bg-canvas p-6 hover:no-underline">
-            <h2 class="text-lg font-bold tracking-[-0.02em] text-ink">{l.label} <span class="go" aria-hidden="true">→</span></h2>
-            <p class="mt-1.5 text-[15px] text-muted">{l.note}</p>
+  <PageHero title="That page is not here." lede="The link was wrong, or the page has moved. One of these is probably what you wanted.">
+    <ul class="mt-9 max-w-[620px]">
+      {links.map((l) => (
+        <li class="border-t border-panel-line-alt last:border-b">
+          <a href={href(l.href)} class="flex items-baseline justify-between gap-6 py-4 text-[21px] font-extrabold tracking-[-0.03em] text-surface hover:text-panel-accent">
+            {l.label}<span class="go" aria-hidden="true">→</span>
           </a>
-        ))}
-      </div>
-    </div>
-  </section>
+        </li>
+      ))}
+    </ul>
+  </PageHero>
+  <div class="section-tight"></div>
 </BaseLayout>

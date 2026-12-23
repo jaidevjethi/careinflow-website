@@ -3,117 +3,81 @@ import { glob, file } from 'astro/loaders';
 import { PRICE_REFS } from './lib/prices';
 
 /**
- * Services — the four core offerings. Long-form content lives in the MDX
- * body; structured pieces (deliverables table, FAQs) live in frontmatter so
- * they can also feed schema markup and index pages.
+ * Services. The structured part (what you get, what you do not, the questions)
+ * is frontmatter, because the page, the schema markup and llms.txt all read
+ * it. The body is the longer explanation, and it is kept short on purpose.
+ *
+ * There is no picture here. Each page opens on real work or on a drawing of
+ * the work, chosen in components/ServiceArt.astro.
  */
 const services = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/services' }),
-  schema: ({ image }) => z.object({
+  schema: z.object({
+    /** The H1. */
     title: z.string(),
-    /**
-     * The <title> tag, when it should differ from the H1. Local intent needs a
-     * place name in the title; the H1 reads better without one wedged in.
-     * Falls back to `title` when absent.
-     */
+    /** The <title> tag, without the brand, when it should differ from the H1. */
     seoTitle: z.string().optional(),
-    /**
-     * The hero photograph: the moment this service exists for, in the page's
-     * PageHero aside. A photograph, never a drawn illustration — the drawn
-     * visual for each service lives in the body, beside the price (see
-     * "Pictures: what goes where" in the careinflow-design skill).
-     */
-    heroImage: image(),
-    heroImageAlt: z.string(),
-    /** Short label used in navigation and cards. */
+    /** Short label used in navigation, cards and breadcrumbs. */
     navLabel: z.string(),
-    /** Meta description, unique per page. */
+    /** Meta description, unique per page. May carry {{price}} tokens. */
     description: z.string(),
-    /** Protocol code from the design system, e.g. "CI-01". */
-    code: z.string(),
     order: z.number(),
-    /** One-line promise shown on cards. */
+    /** The opening paragraph, and the line under the name on /services. */
     summary: z.string(),
-    /** Deliverables table rows: label → cadence/status (pass-green value). */
-    deliverables: z.array(
-      z.object({ item: z.string(), status: z.string() }),
-    ),
+    /** Who it suits, in one sentence. */
+    suits: z.string(),
+    includes: z.array(z.string()).min(3),
+    /** Stated with the same weight as what is included. */
+    notIncluded: z.array(z.string()).min(1),
     /**
-     * Published starting price — a *key* into `src/config/pricing.ts`, never a
-     * figure. Drives the price line on service cards and the `Offer` in the
-     * Service schema, so neither can disagree with /pricing. The real number is
-     * still fixed in writing after the free review.
-     *
-     * A service priced to scope (Website Care) sets `custom: true` and no ref:
-     * the page says so in words, and no Offer is emitted, because a figure we
-     * do not publish cannot honestly appear in structured data either.
+     * Published starting price: a *key* into `src/config/pricing.ts`, never a
+     * figure. A service priced to scope sets `custom: true` and no ref; no
+     * Offer is emitted for it, because a figure nobody can read cannot appear
+     * in structured data either.
      */
     pricing: z
       .object({
         ref: z.enum(PRICE_REFS).optional(),
         custom: z.boolean().default(false),
-        /** What that figure buys, in the service's own terms. Use {{tokens}}. */
+        /** One sentence beside the price. May carry {{price}} tokens. */
         note: z.string(),
       })
       .refine((p) => p.custom !== Boolean(p.ref), {
         message: 'pricing needs either a ref or custom: true, and not both',
-      })
-      .optional(),
+      }),
     /**
-     * A service that belongs under another one: reel editing sits under
-     * healthcare content. A child keeps its own page, price and schema, but
-     * stays out of the top-level service lists and takes its parent's place in
-     * the breadcrumb, so the site still reads as five services rather than six.
+     * A service that belongs under another one: reel editing under healthcare
+     * content, website replacement under healthcare websites. A child keeps its
+     * own page, and takes its parent's place in the breadcrumb.
      */
     parent: z.string().optional(),
-    /**
-     * The service page's "at a glance" band, in a doctor's words: who this is
-     * for, and the problem it solves. One or two sentences each — the long
-     * answer is the page body.
-     */
-    audience: z.string(),
-    solves: z.string(),
-    /**
-     * What the service does not include, stated as plainly as what it does.
-     * Healthcare content and Website Care read theirs from pricing.ts instead,
-     * where the same list already lives for /pricing.
-     */
-    notIncluded: z.array(z.string()).default([]),
     faqs: z.array(z.object({ q: z.string(), a: z.string() })),
     related: z.array(z.string()).default([]),
   }),
 });
 
 /**
- * Specialties — what a dental, physiotherapy or dermatology practice needs
- * that the others do not. One page per specialty, written from what those
- * patients actually search and worry about. If two of these could be swapped
- * without anyone noticing, they should not both exist.
+ * Specialties: what a hospital, a dental clinic or a laboratory needs that the
+ * others do not. Written from what those patients search and worry about. If
+ * two of these could be swapped without anyone noticing, they should not both
+ * exist. No pictures here: each page opens on the patient's own searches, or
+ * on a post we made for that specialty (components/SpecialtyArt.astro).
  */
 const specialties = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/specialties' }),
-  schema: ({ image }) => z.object({
+  schema: z.object({
+    /** The H1. */
     title: z.string(),
-    /**
-     * Title for the <title> tag when it should differ from the H1.
-     *
-     * The H1 confirms the visitor is on the right page; the title has to win
-     * the click against nine other results, so it carries the hook. Falls back
-     * to `title` when absent.
-     */
+    /** The <title> tag, without the brand, when it should differ. */
     seoTitle: z.string().optional(),
     navLabel: z.string(),
     description: z.string(),
     summary: z.string(),
+    /** Hospitals first: the largest projects, and the longest decisions. */
     order: z.number(),
-    /** Accent key from lib/accents. */
-    accent: z.enum(['web', 'seo', 'gbp', 'care', 'social']),
-    /** Editorial photograph for the hero aside. No legible text inside it. */
-    image: image(),
-    imageAlt: z.string(),
-    /** The searches these patients actually type. Patient words, not clinical. */
-    patientSearches: z.array(z.string()),
-    /** Treatments that earn their own page, and the worry each one answers. */
+    /** What these patients type. Their words, never the clinical ones. */
+    patientSearches: z.array(z.string()).min(4),
+    /** The pages worth having, and the question each one answers. */
     treatmentPages: z.array(z.object({ treatment: z.string(), answers: z.string() })),
     /** Google Business Profile categories that fit this specialty. */
     gbpCategories: z.array(z.string()),
@@ -122,35 +86,30 @@ const specialties = defineCollection({
 });
 
 /**
- * Service areas — places served, never places staffed. One studio, in Mehsana.
- * Each page describes what that market is actually like; if it reads like the
- * last one with the town name swapped, it is not worth publishing.
+ * Cities and towns: places served, never places staffed. One studio, in
+ * Mehsana. Each page says what is particular about that city, starting with
+ * our own count of its clinics where we have one (config/city-data.ts). If it
+ * reads like the last one with the name swapped, it is not worth publishing.
+ *
+ * No photographs: a road diagram shows where the place is.
  */
 const areas = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/areas' }),
-  schema: ({ image }) => z.object({
+  schema: z.object({
+    /** The H1. */
     title: z.string(),
-    /**
-     * Title for the <title> tag when it should differ from the H1.
-     *
-     * The H1 confirms the visitor is on the right page; the title has to win
-     * the click against nine other results, so it carries the hook. Falls back
-     * to `title` when absent.
-     */
+    /** The <title> tag, without the brand, when it should differ. */
     seoTitle: z.string().optional(),
     navLabel: z.string(),
     /** The town as it appears in BUSINESS.serviceAreas. */
     city: z.string(),
     description: z.string(),
+    /** The opening paragraph. */
     summary: z.string(),
     order: z.number(),
-    accent: z.enum(['web', 'seo', 'gbp', 'care', 'social']),
-    /** True only for Mehsana — the one place the studio actually sits. */
+    /** True only for Mehsana, the one place the studio actually sits. */
     isHomeBase: z.boolean().default(false),
-    /** Editorial photograph for the hero aside. No legible text inside it. */
-    image: image(),
-    imageAlt: z.string(),
-    /** Honest, checkable facts about the market. No invented statistics. */
+    /** Checkable facts about the place and what they change. No invented statistics. */
     marketNotes: z.array(z.object({ label: z.string(), note: z.string() })),
     faqs: z.array(z.object({ q: z.string(), a: z.string() })),
   }),
@@ -215,8 +174,6 @@ const caseStudies = defineCollection({
         ref: z.string().optional(),
       }),
     ),
-    /** What the practice was up against before the build. */
-    problem: z.object({ heading: z.string(), body: z.string() }).optional(),
     /**
      * Screenshots of the live site with the reasoning attached. A case study
      * that only says "we built a website" and shows one homepage proves
@@ -241,7 +198,7 @@ const caseStudies = defineCollection({
 /** Resources — educational articles (teach, don't promote). */
 const resources = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/resources' }),
-  schema: ({ image }) => z.object({
+  schema: z.object({
     title: z.string(),
     /**
      * Title for the <title> tag when it should differ from the H1.
@@ -258,11 +215,6 @@ const resources = defineCollection({
     minutesRead: z.number(),
     order: z.number(),
     /**
-     * Lead image. A photograph where a person or a moment is the subject, a
-     * device render where the subject is the thing we build. These are the
-     * longest reads on the site and they used to open on nothing at all.
-     */
-    /**
      * Page-specific questions, feeding both the visible FAQ block and
      * FAQPage schema.
      *
@@ -272,8 +224,6 @@ const resources = defineCollection({
      * a slot is an answer that gets quoted.
      */
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
-    image: image().optional(),
-    imageAlt: z.string().optional(),
   }),
 });
 

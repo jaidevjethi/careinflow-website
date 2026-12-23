@@ -1,144 +1,89 @@
 ---
-title: 'Healthcare website design for doctors and clinics'
-seoTitle: 'Website Design for Doctors and Clinics in Gujarat'
-heroImage: '../../assets/editorial/websites-wireframe.webp'
-heroImageAlt: 'Hands sketching a clinic website''s treatment page on paper, with notes for doctors, questions and the booking button stuck around it and the site open on a laptop.'
+title: 'Websites for doctors, clinics and hospitals'
+seoTitle: 'Website Design for Clinics & Hospitals in Gujarat'
 navLabel: 'Healthcare websites'
-description: 'Website design for doctors and clinics in Mehsana, Ahmedabad and North Gujarat: a page for every treatment, fast on a phone, typically built in four weeks.'
-code: 'CI-01'
+description: 'New websites for clinics and hospitals: your main treatments explained, in English or Gujarati, with WhatsApp on every page. From {{buildPractice}}, fixed in writing.'
 order: 1
-summary: 'Built by hand, fast on a mid-range Android, written for a patient who is a little worried.'
-deliverables:
-  - { item: 'Custom design around your practice', status: 'no templates' }
-  - { item: 'A page for every treatment you offer', status: 'included' }
-  - { item: 'WhatsApp enquiry flow, routed to your desk', status: 'included' }
-  - { item: 'Speed measured on a mid-range Android, 4G', status: 'ref <1.2s' }
-  - { item: 'Accessibility', status: 'WCAG AA' }
-  - { item: 'Schema and SEO-ready structure', status: 'on launch' }
+summary: 'Designed, written and built from the ground up, so that a patient holding a phone can see what you treat, believe what they read and reach you in one tap.'
+suits: 'For a new practice, a clinic that has outgrown its old site, or a hospital with several departments.'
+includes:
+  - 'A design made for your practice, not a template'
+  - 'Every word written for you, and checked by you before it goes live'
+  - 'Your main treatments on their own pages, within the size you choose'
+  - 'Call, WhatsApp and directions within reach on every page'
+  - 'Your Google listing checked and set up, so the two agree'
+  - 'Your domain connected, and Search Console in your name'
+notIncluded:
+  - 'Repairs or changes to a website someone else built'
+  - 'Domain, hosting and email fees. You pay those companies directly, in your own name'
+  - 'Monthly work after launch, unless you choose it'
+  - 'Any promise about where you rank'
 pricing:
   ref: 'build'
-  note: 'The Foundation Website starts here, with the local-search foundation, your Google listing set up and an audit of it included. The Practice Website, at {{buildGoogle}}, adds a page per treatment and the listing rebuilt in full, and it is the one we recommend for most practices.'
+  note: 'Four sizes. Most clinics with several treatments need the 10-page one, from {{buildGoogle}}.'
 faqs:
-  - q: 'How long does it take to build a clinic website?'
-    a: 'Four weeks is typical: one week to study your market, one to agree the structure and words, one to design and build, and one to launch and measure. Bigger multi-specialty sites take longer, and we tell you that before you pay anything.'
-  - q: 'Do you use website templates?'
-    a: 'No. Every site is designed around your practice, your treatments and your city. Templates are the reason most clinic websites look the same, and looking the same does not earn trust.'
-  - q: 'Will my clinic website work well on phones?'
-    a: 'It is built for phones first. Most patients will find you on a mid-range Android on mobile data, so that is the phone we design for and test on: not our own laptops.'
-  - q: 'Can patients book an appointment through the website?'
-    a: 'Yes. We usually build the enquiry flow on WhatsApp, because that is where your patients already are. Tap-to-call and directions are always one tap away too.'
-  - q: 'What does a clinic website cost?'
-    a: 'One fixed price, agreed in writing before work starts. The amount depends on how many treatments need pages and whether you need Gujarati as well as English. The free review tells you what you actually need first.'
-  - q: 'Can I keep my current domain name?'
-    a: 'Yes. We move the site to a new build without changing your domain, and we set up redirects so your existing Google results keep working.'
-  - q: 'Do you design websites for individual doctors, or only for clinics?'
-    a: 'Both. An individual doctor usually starts with our Foundation Website, from {{buildPractice}}: up to five pages, with the local-search groundwork underneath and the Google listing set up. A clinic with several treatments or doctors usually needs a page for each, which is what the larger packages are for.'
-related: ['local-seo', 'website-care']
-audience: 'A doctor or clinic that needs a website patients can actually use: on a phone, often at night, looking for one treatment. New practices, and practices whose site is old, slow or generic.'
-solves: 'Patients who search a treatment and land on a competitor, or land on your site and cannot tell what you treat, what it costs, or how to reach you.'
-notIncluded:
-  - 'Monthly management of your Google listing after launch. That is Local SEO & Google Care'
-  - 'Your domain and hosting fees. You pay those directly, in your own name'
-  - 'Paid advertising, or a mobile app'
-  - 'Any promise about where you rank'
+  - q: 'How long does a clinic website take?'
+    a: 'Usually three weeks for 5 pages, four to five for 10, and six to seven for 18. A hospital gets its own timeline in the scope. We write the words first, because waiting for them is what delays most websites.'
+  - q: 'Who writes the medical content?'
+    a: 'We do, in plain language, from what you tell us about each treatment. You or another doctor checks every page before it goes live. Nothing medical is published without that.'
+  - q: 'Can patients book an appointment on the website?'
+    a: 'Every page opens WhatsApp or a call with the patient’s question already started, which is how most clinics here take bookings. If you use booking software, connecting it is quoted before we start.'
+  - q: 'Can our own staff change timings and doctors?'
+    a: 'Yes, if you tell us at the start, because it changes how we build the site. It goes into the scope and the price. Otherwise you send us a message and we make the change, as part of a monthly plan.'
+  - q: 'Do you use templates?'
+    a: 'No. We start from what your patients need to find. That is why a physiotherapy site from us is arranged by what hurts, and a dental one puts the emergency number first.'
+related: ['website-rebuild', 'google-business-profile', 'website-care']
 ---
 
-import Figure from '@/components/Figure.astro';
-import beforeAfter from '@/assets/mockups/websites-before-after.webp';
-import copywriting from '@/assets/editorial/websites-copywriting.webp';
-import speedScore from '@/assets/mockups/websites-speed.webp';
-import responsive from '@/assets/mockups/websites-responsive.webp';
+import { rupees } from '@/config/pricing';
+import { PRICE_TOKENS } from '@/lib/prices';
 
-## What should a clinic website do for your practice?
+## How do we decide which pages to build?
 
-A patient who has never met you decides in about a minute whether your
-clinic looks trustworthy. That decision usually happens on a phone, at
-night, after a search like "dentist near me" or "skin doctor in Mehsana".
+We list what you treat, how patients describe it, and which of those you want
+to be known for. Your main treatments then get a page each, up to the size you
+choose, and the rest are explained together so that nothing is missing.
 
-So your website has three jobs. Look professional. Answer the questions
-the patient actually has. Make the next step obvious. Everything we build
-serves those three jobs, and we leave out anything that does not.
+A single doctor often needs five pages: home, doctor, treatments, first visit
+and contact. A clinic with five or six main treatments usually needs ten.
 
-If you are weighing a website against the other things a clinic can do
-online, [digital marketing for doctors](/resources/digital-marketing-for-doctors/)
-sets out the order we would usually take them in, and what each costs.
+What goes on those pages changes with the specialty. We have written down what
+is different for [hospitals](/specialties/multi-specialty-hospitals/),
+[dental clinics](/specialties/dental-clinics/),
+[skin clinics](/specialties/dermatology-clinics/),
+[physiotherapy](/specialties/physiotherapy-clinics/) and
+[eight other kinds of practice](/specialties/).
 
-<Figure
-  src={beforeAfter}
-  alt="Two phones side by side: on the left a cluttered, dated clinic website with small text and a crowded menu; on the right the same practice rebuilt with a clear headline, one obvious booking button and generous spacing."
-  caption="The same practice, before and after"
-  maxWidth={680}
-/>
+## What does a hospital site need that a clinic site does not?
 
-## Why does every treatment need its own page?
+- A page for each department and each consultant, with qualifications, registration details and OPD days
+- Timings kept in one place, so they are easy to change and never disagree
+- Emergency, admission, insurance and visiting information within two taps
+- A page for each branch, matched to its own Google listing
 
-Most clinic websites have one "Services" page that lists everything in a
-few lines. That page cannot rank for any specific search, and it cannot
-answer any specific worry.
+The national guidelines of October 2026 treat a factual list of doctors on a
+hospital's website as information for patients, not as advertising. A website
+that states facts clearly is on the right side of the rules, and it is also the
+one patients believe. [What a hospital can publish](/resources/nmc-advertising-guidelines/)
+sets out the rest.
 
-We write a page for each treatment you offer. Each one covers what the
-treatment involves, how long it takes, what affects the cost, and what
-recovery feels like, in the words patients type, not clinical terms.
-That is also the content a search engine can quote when it writes its own
-answer above the results, which is why our website work and our
-[local SEO work](/services/local-seo/) are planned together.
+## English, Gujarati or both?
 
-Which treatments deserve a page, and how each should be written, is a
-question about your specialty rather than about websites. We have set out
-what changes for [dental](/specialties/dental-clinics/),
-[dermatology](/specialties/dermatology-clinics/) and
-[physiotherapy](/specialties/physiotherapy-clinics/) practices, and
-[local SEO for doctors and clinics](/resources/local-seo-for-doctors/)
-covers how the same question plays out in search.
+Both, if your patients read both. We write the Gujarati version as Gujarati,
+menu and small print included, so it does not read like a translation. It can
+be added to a website from {rupees(PRICE_TOKENS.gujarati)}, and a larger site
+costs more because every page is written twice. If your patients read Hindi or
+another language, ask us, and we will tell you whether we can write it well.
 
-<Figure
-  src={copywriting}
-  alt="A laptop on a doctor's desk showing a page of patient-facing copy being drafted, a stethoscope and a pen beside it, the doctor and a visitor talking across the desk."
-  caption="The words come before the design, every time"
-  maxWidth={680}
-/>
+## How do we make it work on an ordinary phone?
 
-## How fast should a clinic website load?
+By leaving out what slows most websites down: page builders, sliders and
+pop-ups. Photographs are compressed and sent at the size the phone needs. Before
+launch we open every page on a mid-range Android phone. This website is made the
+same way, so open it on yours and judge.
 
-Fast enough that nobody leaves. A page that takes six seconds on a ₹12,000
-Android loses the patient before it says a word.
+## What do we need from you?
 
-We use almost no JavaScript, we compress every image, and we measure the
-result on a mid-range Android over mobile data. Our reference is a largest
-contentful paint under 1.2 seconds. This website is built the same way, so
-you can test the claim on your own phone right now.
-
-<Figure
-  src={speedScore}
-  alt="A phone held in one hand showing a page-speed check for a clinic site, its gauge well into the green."
-  caption="Measured on the phone a patient actually holds"
-  maxWidth={680}
-/>
-
-## How do patients contact you from the site?
-
-A beautiful site that hides its phone number is a brochure, not a tool.
-
-We make contact effortless: tap to call, tap for directions, and a
-WhatsApp button that opens a message the patient only has to send. Those
-enquiries go wherever your front desk will actually see them.
-
-<Figure
-  src={responsive}
-  alt="The same clinic website shown on a desktop monitor, a tablet and a phone, each laid out for its own screen size."
-  caption="One site, laid out for every screen a patient uses"
-  maxWidth={680}
-/>
-
-## What happens after the website launches?
-
-Hours change. New doctors join. Software needs updating. That is why every
-build can continue into [ongoing website care](/services/website-care),
-with a written schedule instead of a vague promise.
-
-## Which cities do you build for?
-
-We work from one studio in Mehsana and build for practices across
-Ahmedabad, Gandhinagar, Visnagar, Unjha, Patan and the wider North Gujarat
-region. Being close helps: we can visit your clinic, photograph it
-properly, and understand who your patients are.
+A list of your treatments, your doctors' details, any photographs you own, and
+somebody who can check the medical facts. The rest runs on WhatsApp or email.
+If you have no photographs, we write a shot list for a photographer near you.

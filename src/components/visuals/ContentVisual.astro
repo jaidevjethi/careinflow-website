@@ -12,7 +12,7 @@
  * on this site always do.
  */
 import PhoneReel from './parts/PhoneReel.astro';
-import { GU, MONO } from './fonts';
+import { GU } from './fonts';
 
 interface Props {
   title?: string;
@@ -37,7 +37,7 @@ const wave = [6, 10, 4, 12, 8, 14, 6, 9, 12, 5, 10, 7, 13, 6, 9, 11, 5, 8, 12, 6
 <svg viewBox="0 0 560 420" role="img" aria-labelledby={id} class:list={['v-assemble block h-auto w-full', className]} style="font-family: var(--font-sans)">
   <title id={id}>{title}</title>
   <rect width="560" height="420" rx="24" class="fill-a-social-tint" />
-  <text x="24" y="30" font-size="9" font-weight="700" letter-spacing="0.14em" class="fill-a-social" style={MONO}>ILLUSTRATIVE</text>
+  <text x="24" y="30" font-size="12" font-weight="600" class="fill-a-social">Illustration</text>
 
   <g class="v-part">
     <PhoneReel x={196} y={40} width={168} height={348} />
@@ -46,7 +46,7 @@ const wave = [6, 10, 4, 12, 8, 14, 6, 9, 12, 5, 10, 7, 13, 6, 9, 11, 5, 8, 12, 6
   <g class="v-part [--p:1]">
     <!-- Caption language -->
     <rect x="28.75" y="96.75" width="148.5" height="104.5" rx="14" class="fill-surface stroke-line" stroke-width="1.5" />
-    <text x="44" y="121" font-size="8.5" font-weight="700" letter-spacing="0.14em" class="fill-faint" style={MONO}>CAPTIONS</text>
+    <text x="44" y="121" font-size="8.5" font-weight="700" class="fill-faint">CAPTIONS</text>
     <circle cx="50" cy="146" r="7" class="fill-a-social" />
     <circle cx="50" cy="146" r="2.5" class="fill-surface" />
     <text x="64" y="151" font-size="13" font-weight="700" class="fill-ink" font-family={GU}>ગુજરાતી</text>
@@ -57,7 +57,7 @@ const wave = [6, 10, 4, 12, 8, 14, 6, 9, 12, 5, 10, 7, 13, 6, 9, 11, 5, 8, 12, 6
   <g class="v-part [--p:2]">
     <!-- The edit -->
     <rect x="28.75" y="222.75" width="148.5" height="92.5" rx="14" class="fill-surface stroke-line" stroke-width="1.5" />
-    <text x="44" y="247" font-size="8.5" font-weight="700" letter-spacing="0.14em" class="fill-faint" style={MONO}>EDIT</text>
+    <text x="44" y="247" font-size="8.5" font-weight="700" class="fill-faint">EDIT</text>
     {clips.map((c) => (
       <rect x={c.x} y="258" width={c.w} height="18" rx="4" class={c.cls} />
     ))}
@@ -71,7 +71,7 @@ const wave = [6, 10, 4, 12, 8, 14, 6, 9, 12, 5, 10, 7, 13, 6, 9, 11, 5, 8, 12, 6
   <g class="v-part [--p:3]">
     <!-- The cover, with the caption already written -->
     <rect x="384.75" y="72.75" width="146.5" height="206.5" rx="14" class="fill-surface stroke-line" stroke-width="1.5" />
-    <text x="400" y="97" font-size="8.5" font-weight="700" letter-spacing="0.14em" class="fill-faint" style={MONO}>REEL COVER</text>
+    <text x="400" y="97" font-size="8.5" font-weight="700" class="fill-faint">REEL COVER</text>
     <rect x="400" y="106" width="116" height="130" rx="10" class="fill-panel" />
     <g class="fill-a-social-vivid">
       <rect x="450" y="124" width="16" height="7" rx="2.5" />

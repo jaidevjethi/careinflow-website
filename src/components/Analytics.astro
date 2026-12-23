@@ -22,8 +22,14 @@
  *    environment and would otherwise mix sessions on URLs nobody is selling
  *    into the heatmaps for the ones we are.
  *
- * What this costs a visitor is written down on /privacy, in the section that
- * used to say the site ran no analytics. Change one and change the other.
+ * 3. **Seven named actions and nothing about them.** `whatsapp_open`,
+ *    `phone_call`, `booking_open`, `client_site_open`, `instagram_open`,
+ *    `calculator_used` and `message_helper_used`. A name is all that is sent:
+ *    no message text, no clinic, no choice made in the calculator, no address.
+ *    Never pass a value to clarity('set') or clarity('identify').
+ *
+ * What this costs a visitor is written down on /privacy. Change one and change
+ * the other.
  */
 ---
 
@@ -46,5 +52,21 @@
     tag.async = true;
     tag.src = 'https://www.clarity.ms/tag/y8ayw5wcxw';
     document.head.appendChild(tag);
+
+    const count = (name: string) => w.clarity('event', name);
+    const LINKS: Array<[RegExp, string]> = [
+      [/^https:\/\/wa\.me\//, 'whatsapp_open'],
+      [/^tel:/, 'phone_call'],
+      [/^https:\/\/calendly\.com\//, 'booking_open'],
+      [/^https:\/\/(www\.)?pramukhdentalclinic\.com/, 'client_site_open'],
+      [/^https:\/\/www\.instagram\.com\//, 'instagram_open'],
+    ];
+    document.addEventListener('click', (e) => {
+      const href = (e.target as Element | null)?.closest?.('a[href]')?.getAttribute('href');
+      const hit = href && LINKS.find(([re]) => re.test(href));
+      if (hit) count(hit[1]);
+    });
+    document.querySelector('#estimator')?.addEventListener('input', () => count('calculator_used'), { once: true });
+    document.querySelector('#enquiry')?.addEventListener('input', () => count('message_helper_used'), { once: true });
   }
 </script>

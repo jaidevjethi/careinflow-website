@@ -1,0 +1,24 @@
+---
+/** Content bought one piece at a time, as the price list it is. */
+import { CONTENT_PIECES, rupees } from '@/config/pricing';
+
+interface Props {
+  /** Only these ids, in this order. All of them when left out. */
+  only?: string[];
+  class?: string;
+}
+const { only, class: className } = Astro.props;
+const items = only ? only.map((id) => CONTENT_PIECES.find((p) => p.id === id)!) : CONTENT_PIECES;
+---
+
+<ul class:list={['border-t border-line-strong', className]}>
+  {items.map((p) => (
+    <li class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 border-b border-line py-4">
+      <span class="text-[18px] font-bold leading-[1.35] tracking-[-0.018em] text-ink">{p.item}</span>
+      <span class="whitespace-nowrap text-right text-[18px] font-extrabold tabular-nums tracking-[-0.025em] text-ink">
+        {p.from && <span class="mr-1 text-[15px] font-medium tracking-normal text-muted">from</span>}{rupees(p.price)}
+      </span>
+      <span class="col-span-2 mt-1 max-w-[640px] text-[16px] leading-[1.5] text-body">{p.note}</span>
+    </li>
+  ))}
+</ul>

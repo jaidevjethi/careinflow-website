@@ -1,62 +1,21 @@
 ---
-import { ACCENTS } from '@/lib/accents';
-
 /**
- * What Google weighs in local search, restating the three factors the page
- * explains. Distance is drawn as the fixed one on purpose: it is the factor a
- * clinic cannot change, which is exactly why the other two are worth paying
- * for.
+ * What Google names as deciding a local result, and which of the three a
+ * practice can do anything about. Distance is the empty one on purpose.
  */
-const a = ACCENTS.seo;
-
 const factors = [
-  {
-    name: 'Relevance',
-    text: 'Does your site clearly show you offer what was searched?',
-    state: 'We work on this',
-    fixed: false,
-  },
-  {
-    name: 'Distance',
-    text: 'How close you are to the person searching.',
-    state: 'Cannot be changed',
-    fixed: true,
-  },
-  {
-    name: 'Prominence',
-    text: 'Reviews, a complete listing, consistent details everywhere.',
-    state: 'We work on this',
-    fixed: false,
-  },
+  { name: 'Relevance', text: 'Does your listing or page clearly match what was searched?', state: 'We work on this', fixed: false },
+  { name: 'Distance', text: 'How far is the clinic from the person searching?', state: 'Nobody can change this', fixed: true },
+  { name: 'Prominence', text: 'How well known is the practice? Reviews and mentions elsewhere count.', state: 'We help with this', fixed: false },
 ];
 ---
 
-<ul class="grid list-none gap-3 p-0 sm:grid-cols-3">
+<ul class="not-prose my-8 grid list-none gap-2 p-0 sm:grid-cols-3">
   {factors.map((f) => (
-    <li
-      class:list={[
-        'rounded-2xl border p-5',
-        f.fixed ? 'border-dashed border-line-strong bg-hairline-soft' : 'border-line bg-canvas',
-      ]}
-    >
-      <span
-        class:list={['block h-1 w-9 rounded-full', f.fixed ? 'bg-line-strong' : a.bar]}
-        aria-hidden="true"
-      ></span>
-      <p class="mt-3.5 text-[16px] font-bold tracking-[-0.02em] text-ink">{f.name}</p>
-      <p class="mt-1.5 text-[13.5px] leading-[1.5] text-muted">{f.text}</p>
-      <p
-        class:list={[
-          'mt-4 font-mono text-[10.5px] uppercase tracking-[0.06em]',
-          f.fixed ? 'text-faint' : 'text-pass',
-        ]}
-      >
-        {f.state}
-      </p>
+    <li class:list={['m-0 flex flex-col rounded-2xl p-5', f.fixed ? 'bg-hairline-soft' : 'bg-vivid text-ink']}>
+      <span class="text-[19px] font-extrabold tracking-[-0.028em] text-ink">{f.name}</span>
+      <span class="mt-1.5 grow text-[16px] leading-[1.5] text-ink">{f.text}</span>
+      <span class="mt-4 text-[15px] font-bold text-ink">{f.state}</span>
     </li>
   ))}
 </ul>
-<p class="mt-4 text-[13.5px] leading-[1.55] text-muted">
-  Two of the three are groundwork. That is the whole of what local SEO buys —
-  and why nobody can honestly promise you a position.
-</p>

@@ -21,12 +21,12 @@ for another.
 4. Real client relationship without public attribution
 5. Sample or demonstration work, labelled as a sample wherever it appears
 
-## Status, as of 2026-10-08
+## Status, as of 2026-12-23
 
 | | Pramukh Multispeciality Dental Clinic | Akshar Wellness | Sadbhav Physiotherapy Clinic |
 |---|---|---|---|
 | Where | Mehsana | Mehsana | Mehsana |
-| Trusted with | Website and Google Business Profile | Healthcare content: reels, posts, clinic creatives, flyers | Healthcare reels |
+| Trusted with | The website | Healthcare content: reels, posts, clinic creatives, flyers | Healthcare reels |
 | Proof level today | 1: public case study | 3: name and link | 3: name and link |
 | Name on the site | Yes | Yes. "Akshar Wellness" is the public name the owner confirmed on 2026-10-08 | Yes |
 | Link | pramukhdentalclinic.com and /work/pramukh-dental/ | instagram.com/akshar_360_wellness | instagram.com/sadbhav_physiotherapy_clinic |
@@ -35,7 +35,7 @@ for another.
 | Name on the printed flyer | Pramukh Multi-Speciality Dental Clinic | Akshar Wellness | Sadbhav Neurodiagnostic and Physiotherapy Clinic |
 | Testimonial | None. Ask | None. Ask | None. Ask |
 | Screenshots of the work | Website screenshots in the case study | None on the site. Ask first | None on the site. Ask first |
-| Numbers | Build facts only: 11 treatment pages, English + Gujarati, about a second on 4G, two taps to enquire | None recorded yet | None recorded yet |
+| Numbers | Build facts only: 12 treatment pages, English + Gujarati. No speed figure until it is measured again | None recorded yet | None recorded yet |
 
 Name and link permission for Akshar Wellness and Sadbhav comes from the owner,
 who placed them on the site as real clients for social-media work. Nothing
@@ -66,7 +66,7 @@ artificial case studies.
 - Examples, with consent
 - A sentence in their own words
 
-**Pramukh (website and GBP):**
+**Pramukh (website):**
 - Anything new on the listing or the site that the clinic is comfortable sharing, with its date
 - A sentence in their own words
 
@@ -105,3 +105,15 @@ Short, in plain words, and it must be easy to say no. Something like:
 > changes nothing about our work together either way.
 
 Record the answer and its date in the status table above.
+
+## Our own work as proof (2026-12-23)
+
+CareInflow's own Instagram posts need nobody's permission, and until this date the site
+showed none of them. They are in `src/config/content-work.ts`. Only posts that are
+already public go in. Slides 7 and 8 of the reviews carousel stay off the site: they tell
+a clinic to ask every patient for a review.
+
+The clinic count (`src/config/city-data.ts`) is ours too. Publish totals only. Never a
+clinic's name, never the raw list, always the date.
+
+Choose pages whose wording would pass the 2026 rules for doctors.

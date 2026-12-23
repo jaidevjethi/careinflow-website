@@ -1,0 +1,64 @@
+---
+/**
+ * What each guide opens on: something from the work it describes. A chart from
+ * our own count, a client's live page, a post we made, a drawing of a listing.
+ * Never a generated photograph. A guide
+ * with nothing true to show opens on its words, which is fine.
+ */
+import { Image } from 'astro:assets';
+import CanPublish from '@/components/guide/CanPublish.astro';
+import GoogleVisual from '@/components/visuals/GoogleVisual.astro';
+import PriceTable from '@/components/PriceTable.astro';
+import RoadMap from '@/components/RoadMap.astro';
+import emergencyPhone from '@/assets/work/pramukh-emergency-phone-en.webp';
+import treatmentPhone from '@/assets/work/pramukh-treatments-phone-en.webp';
+import { OWN_POSTS, REVIEWS_CAROUSEL, type Slide } from '@/config/content-work';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+
+const slides: Record<string, { slide: Slide; caption: string }> = {
+  'google-reviews-of-clinics-in-gujarat': { slide: REVIEWS_CAROUSEL[2]!, caption: 'One dot for each rated clinic in our Mehsana count' },
+  'local-seo-for-doctors': { slide: REVIEWS_CAROUSEL[3]!, caption: 'From our own count of clinics on Google, October 2026' },
+  'online-reputation-for-doctors': { slide: REVIEWS_CAROUSEL[4]!, caption: 'A slide from one of our own carousels' },
+  'how-patients-choose-a-clinic-online': { slide: REVIEWS_CAROUSEL[0]!, caption: 'A slide from one of our own carousels' },
+  'website-speed-and-patient-trust': { slide: OWN_POSTS.find((p) => p.language === 'Gujarati')!, caption: 'From our own Instagram, in Gujarati: five checks for a clinic website' },
+};
+const art = slides[id];
+const posts = ['English', 'Hindi'].map((l) => OWN_POSTS.find((p) => p.language === l)!);
+---
+
+{art && (
+  <figure class="m-0">
+    <Image src={art.slide.src} alt={art.slide.alt} widths={[340, 520, 760]} sizes="(min-width: 1024px) 380px, 88vw" loading="eager" fetchpriority="high" class="mx-auto block h-auto w-full max-w-[380px] rounded-xl" />
+    <figcaption class="mx-auto mt-3 max-w-[380px] text-[14.5px] leading-[1.5] text-panel-text-dim">{art.caption}</figcaption>
+  </figure>
+)}
+{id === 'nmc-advertising-guidelines' && <CanPublish />}
+{id === 'digital-marketing-for-doctors' && <PriceTable dark />}
+{id === 'local-seo-for-clinics-north-gujarat' && <RoadMap dark class="lg:ml-auto" />}
+{id === 'google-business-profile-for-clinics' && (
+  <figure class="m-0">
+    <GoogleVisual />
+    <figcaption class="mt-3 text-[14.5px] leading-[1.5] text-panel-text-dim">A drawing of a complete listing, in Gujarati</figcaption>
+  </figure>
+)}
+{id === 'social-media-for-doctors' && (
+  <figure class="m-0">
+    <div class="grid grid-cols-2 gap-3">
+      {posts.map((p, i) => <Image src={p.src} alt={p.alt} widths={[220, 340, 520]} sizes="(min-width: 1024px) 240px, 44vw" loading="eager" fetchpriority={i === 0 ? 'high' : undefined} class:list={['block h-auto w-full rounded-lg', i === 1 && 'mt-[14%]']} />)}
+    </div>
+    <figcaption class="mt-3 text-[14.5px] leading-[1.5] text-panel-text-dim">From our own Instagram, in English and Hindi</figcaption>
+  </figure>
+)}
+{id === 'what-a-clinic-website-actually-needs' && (
+  <figure class="m-0">
+    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+      <Image src={emergencyPhone} alt="An emergency page on a phone: what to do, and buttons to call or message." widths={[200, 320, 480]} sizes="(min-width: 1024px) 230px, 44vw" loading="eager" fetchpriority="high" class="block h-auto w-full rounded-[22px]" />
+      <Image src={treatmentPhone} alt="The list of treatments on a phone, each with a photograph and one plain sentence." widths={[200, 320, 480]} sizes="(min-width: 1024px) 230px, 44vw" loading="eager" class="mt-[12%] block h-auto w-full rounded-[22px]" />
+    </div>
+    <figcaption class="mt-3 text-[14.5px] leading-[1.5] text-panel-text-dim">Two pages from a client website in Mehsana</figcaption>
+  </figure>
+)}

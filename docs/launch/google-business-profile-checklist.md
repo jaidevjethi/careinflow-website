@@ -145,19 +145,18 @@ undoes that.
 
 ## Photos
 
-Genuine photographs of the actual studio only. The site already has some in
-`src/assets/editorial/` — `studio-exterior.webp`, `about-studio-team.webp`,
-`founder-working.webp` — and they should match what is uploaded, because a
-visitor who arrives from the listing will see both.
+Genuine photographs of the actual studio only: the shopfront with the CareInflow sign, the
+door at F-27, the desk where the work is done, taken on a phone.
 
-Never upload stock imagery, AI-generated interiors, or a photograph of a client's
-clinic as if it were the studio.
+Nothing from `src/assets/editorial/` or `src/assets/mockups/`: those are illustrations, not
+photographs of the studio.
 
 ## Reviews
 
 - Do not buy, incentivise, or ask staff and family for reviews.
 - Do not gate requests to people you expect to be positive.
-- Ask real clients after real work, and reply to every review, positive or not.
+- Ask real clients after real work, and reply to every review, positive or not. (This is
+  about our own listing. For a doctor's listing, see business-policy.md, section 7.)
 - Until there are genuine reviews, the site publishes none — no testimonial
   section, no ratings, and no `Review` or `AggregateRating` in the schema. The
   `src/content/testimonials/` collection ships empty on purpose and
@@ -168,20 +167,10 @@ fake one costs the listing.
 
 ## Service area
 
-Mehsana is where the studio is. Ahmedabad, Gandhinagar, Visnagar, Unjha, Patan,
-Kalol, Siddhpur, Palanpur and Rajkot are places served.
-
-This is a business with a real address, so keep the address visible rather than
-converting it to a service-area business. Add the nine towns as service areas
-alongside it. Do not create a second listing for any of them: there is one
-studio and no branch offices, the site says so on every area page, and duplicate
-listings are a suspension risk as well as a lie.
-
-**Rajkot is the one that needs doing now.** It went into `BUSINESS.serviceAreas`
-on 13 Aug 2026, which means the `areaServed` in the Organization schema on every
-page of the site already claims it. Until the listing's service area says the
-same thing, the site and the profile disagree about where the business works,
-which is the one inconsistency local search is least forgiving of.
+Keep the address visible: this is a business people can visit. Add as service areas the
+cities in `BUSINESS.serviceAreas`, up to Google's limit of twenty: Ahmedabad, Surat,
+Vadodara, Rajkot, Gandhinagar, Anand, Palanpur, Patan, Visnagar, Unjha, Kalol and Siddhpur.
+Do not create a second listing for any of them.
 
 ## After it is live
 

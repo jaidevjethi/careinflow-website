@@ -1,0 +1,139 @@
+---
+/**
+ * The one website built for a paying practice, in the visitor's hands: switch
+ * it between English and Gujarati and the same two pages change.
+ *
+ * This is the page's proof that bilingual means the whole site and not the
+ * menu, so it lets the visitor check it. A radio group and :has(), no script.
+ * Both languages are in the markup, and the second is lazy, so the switch
+ * costs nothing until the section is near.
+ *
+ * The pages shown are the treatments list and the emergency page. Neither
+ * shows the doctor or a patient (docs/context/proof-library.md).
+ */
+import { Image } from 'astro:assets';
+import deskEn from '@/assets/work/pramukh-treatments-en.webp';
+import deskGu from '@/assets/work/pramukh-treatments-gu.webp';
+import phoneEn from '@/assets/work/pramukh-emergency-phone-en.webp';
+import phoneGu from '@/assets/work/pramukh-emergency-phone-gu.webp';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+const views = [
+  {
+    id: 'en',
+    label: 'English',
+    desk: { src: deskEn, alt: 'The clinic’s treatments page in English, with photographs and a short description of each treatment.' },
+    phone: { src: phoneEn, alt: 'The emergency page on a phone in English, with what to do, a number to call and a WhatsApp button.' },
+  },
+  {
+    id: 'gu',
+    label: 'ગુજરાતી',
+    desk: { src: deskGu, alt: 'The same treatments page in Gujarati, menu, headings and descriptions included.' },
+    phone: { src: phoneGu, alt: 'The same emergency page on a phone in Gujarati.' },
+  },
+];
+---
+
+<fieldset class:list={['stage', className]}>
+  <legend class="sr-only">See the same website in English or Gujarati</legend>
+  <div class="stage-switch">
+    {views.map((v, i) => (
+      <label for={`stage-${v.id}`} lang={v.id}>
+        <input type="radio" name="client-stage" id={`stage-${v.id}`} value={v.id} checked={i === 1} class="sr-only" />
+        {v.label}
+      </label>
+    ))}
+  </div>
+  <div class="stage-views">
+    {views.map((v) => (
+      <div class:list={['stage-view', `stage-view-${v.id}`]}>
+        <Image src={v.desk.src} alt={v.desk.alt} widths={[640, 960, 1280, 1920]} sizes="(min-width: 1440px) 1010px, (min-width: 1024px) 72vw, 92vw" loading="lazy" class="stage-desk" />
+        <Image src={v.phone.src} alt={v.phone.alt} widths={[200, 300, 520]} sizes="(min-width: 1024px) 236px, 32vw" loading="lazy" class="stage-phone" />
+      </div>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  /* No margin here: a scoped rule would beat the utility the page passes in. */
+  .stage {
+    padding: 0;
+    border: 0;
+  }
+  .stage-switch {
+    display: inline-flex;
+    gap: 4px;
+    margin-bottom: 20px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--color-powder);
+  }
+  .stage-switch label {
+    cursor: pointer;
+    min-width: 112px;
+    padding: 11px 20px;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-body-deep);
+    transition: background-color var(--duration-hover) linear, color var(--duration-hover) linear;
+  }
+  .stage-switch label:has(:checked) {
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+  .stage-switch label:has(:focus-visible) {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .stage-view {
+    position: relative;
+    padding-right: 13%;
+    padding-bottom: 9%;
+  }
+  .stage-view + .stage-view {
+    margin-top: 24px;
+  }
+  .stage-view :global(.stage-desk) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+  }
+  .stage-view :global(.stage-phone) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 27%;
+    max-width: 236px;
+    height: auto;
+    border: 6px solid var(--color-ink);
+    border-radius: 24px;
+  }
+  @media (max-width: 639px) {
+    .stage-view :global(.stage-phone) {
+      width: 32%;
+      border-width: 4px;
+      border-radius: 16px;
+    }
+  }
+  @supports selector(:has(*)) {
+    .stage-view {
+      display: none;
+    }
+    .stage-view + .stage-view {
+      margin-top: 0;
+    }
+    .stage:has(#stage-en:checked) .stage-view-en,
+    .stage:has(#stage-gu:checked) .stage-view-gu {
+      display: block;
+    }
+  }
+</style>

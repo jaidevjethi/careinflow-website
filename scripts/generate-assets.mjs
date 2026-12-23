@@ -1,5 +1,5 @@
 /**
- * One-off generator for raster brand assets (favicons, touch icons, OG image).
+ * One-off generator for raster brand assets (favicons, touch icons).
  * Run `node scripts/vectorize-logo.mjs` first if the logo artwork changed —
  * this script consumes the vector it produces.
  * Run: node scripts/generate-assets.mjs — outputs are committed to public/.
@@ -11,15 +11,6 @@ import { fileURLToPath } from 'node:url';
 const pub = (name) => fileURLToPath(new URL(`../public/${name}`, import.meta.url));
 
 const faviconSvg = await readFile(pub('favicon.svg'));
-
-// Reuse the traced logo path so the OG image can never drift from the mark.
-const markSvg = await readFile(pub('logo.svg'), 'utf8');
-const markPath = markSvg.match(/ d="([^"]+)"/)?.[1] ?? '';
-const markViewH = Number(markSvg.match(/viewBox="0 0 1000 (\d+)"/)?.[1] ?? 923);
-const markAt = (x, y, width, fill) => {
-  const s = width / 1000;
-  return `<g transform="translate(${x} ${y}) scale(${s})" fill="${fill}" fill-rule="evenodd"><path d="${markPath}"/></g>`;
-};
 
 // PNG icons from the favicon mark.
 for (const [size, name] of [
@@ -47,24 +38,11 @@ const ico = Buffer.concat([
 await writeFile(pub('favicon.ico'), ico);
 console.log('wrote favicon.ico');
 
-// OG image 1200×630 — navy block on cool canvas, vivid teal rule, wordmark.
-const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <rect width="1200" height="630" fill="#0A1628"/>
-  <rect x="0" y="0" width="14" height="630" fill="#FFB020"/>
-  <text x="96" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="4" fill="#FFB020">HEALTHCARE PRACTICES ONLY · MEHSANA, GUJARAT</text>
-  ${markAt(96, 168 + (72 - (72 * markViewH) / 1000) / 2, 72, '#F7F4EE')}
-  <text x="192" y="220" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="-2" fill="#F7F4EE">CareInflow</text>
-  <text x="96" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-1" fill="#F7F4EE">Healthcare websites that patients</text>
-  <text x="96" y="394" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-1" fill="#FFB020">find, trust and book.</text>
-  <g font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600">
-    <rect x="96" y="452" width="230" height="52" rx="10" fill="#14243E"/>
-    <text x="120" y="485" fill="#B9C6D6">Website design</text>
-    <rect x="342" y="452" width="176" height="52" rx="10" fill="#14243E"/>
-    <text x="366" y="485" fill="#B9C6D6">Local SEO</text>
-    <rect x="534" y="452" width="284" height="52" rx="10" fill="#14243E"/>
-    <text x="558" y="485" fill="#B9C6D6">Google Business Profile</text>
-  </g>
-  <text x="96" y="570" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#8797AA">careinflow.com — websites, local SEO and Google Business Profile for clinics in North Gujarat</text>
-</svg>`;
-await sharp(Buffer.from(ogSvg), { density: 150 }).png().toFile(pub('og-default.png'));
-console.log('wrote og-default.png');
+/*
+ * The share card, public/og-default.png, is not made here. It shows real work,
+ * so it is a page: scripts/og-card.html. Open it in Chrome at 1200 by 630 and
+ * save the picture:
+ *
+ *   chrome --headless=new --window-size=1200,630 --hide-scrollbars \
+ *     --allow-file-access-from-files --screenshot=public/og-default.png scripts/og-card.html
+ */

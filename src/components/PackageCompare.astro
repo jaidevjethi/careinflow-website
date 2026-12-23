@@ -1,0 +1,180 @@
+---
+/**
+ * The line-by-line comparison, folded away. Most people never open it, and the
+ * one who does is about to spend money, so it holds everything: every row of
+ * PACKAGE_MATRIX, which llms.txt reads as well.
+ *
+ * On a phone a five-column table shows its row names and hides every answer off
+ * the right edge. So below 768px each row becomes its name with the four answers
+ * under it, and the sizes stay pinned at the top. The roles are written out
+ * because changing `display` makes browsers forget that this is a table.
+ */
+import { BUILDS, PACKAGE_MATRIX, rupees } from '@/config/pricing';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<details class:list={['pc group', className]}>
+  <summary class="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 border-y border-line-strong py-4 text-[19px] font-bold tracking-[-0.022em] text-ink [&::-webkit-details-marker]:hidden">
+    Compare all four, line by line
+    <svg class="shrink-0 text-surgical transition-transform duration-200 ease-instrument group-open:rotate-45" width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+  </summary>
+  <table role="table" aria-label="Website sizes compared">
+    <thead role="rowgroup">
+      <tr role="row">
+        <td role="cell"></td>
+        {BUILDS.map((b) => (
+          <th role="columnheader" scope="col">
+            {b.pageLimit ? `${b.pageLimit} pages` : 'A larger site'}
+            <span>from {rupees(b.from)}</span>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    {PACKAGE_MATRIX.map((g) => (
+      <tbody role="rowgroup">
+        <tr role="row" class="pc-group"><th role="columnheader" scope="colgroup" colspan={BUILDS.length + 1}>{g.group}</th></tr>
+        {g.rows.map((r) => (
+          <tr role="row">
+            <th role="rowheader" scope="row">{r.label}</th>
+            {r.values.map((v) => (
+              <td role="cell">
+                {typeof v === 'string' ? (
+                  <b>{v}</b>
+                ) : v ? (
+                  <Fragment>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4.5" /></svg>
+                    <span class="sr-only">Included</span>
+                  </Fragment>
+                ) : (
+                  <Fragment><span class="text-muted" aria-hidden="true">–</span><span class="sr-only">Not included</span></Fragment>
+                )}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    ))}
+  </table>
+</details>
+
+<style>
+  .pc {
+    position: relative;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  thead th {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  thead span {
+    display: block;
+    margin-top: 2px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--color-muted);
+  }
+  tbody th {
+    font-weight: 500;
+    color: var(--color-body-deep);
+  }
+  .pc-group th {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.024em;
+    color: var(--color-surgical);
+  }
+  td {
+    position: relative;
+    color: var(--color-ink);
+  }
+  td b {
+    font-weight: 650;
+  }
+  td svg {
+    color: var(--color-surgical);
+  }
+
+  @media (min-width: 48rem) {
+    thead td {
+      width: 34%;
+    }
+    thead th {
+      padding: 20px 12px 14px;
+      vertical-align: bottom;
+    }
+    tbody tr:not(.pc-group) {
+      border-top: 1px solid var(--color-line);
+    }
+    tbody th {
+      padding: 12px 20px 12px 0;
+    }
+    tbody td {
+      padding: 12px;
+    }
+    .pc-group th {
+      padding: 28px 0 8px;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    table,
+    thead,
+    tbody {
+      display: block;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 8px;
+    }
+    thead {
+      position: sticky;
+      top: 71px;
+      z-index: 1;
+      padding-block: 12px;
+      background: var(--color-canvas);
+      border-bottom: 1px solid var(--color-line-strong);
+    }
+    :global(.band-powder) thead {
+      background: var(--color-powder);
+    }
+    thead td {
+      display: none;
+    }
+    thead th {
+      font-size: 15px;
+    }
+    thead span {
+      font-size: 14px;
+    }
+    tbody tr:not(.pc-group) {
+      padding-block: 11px 13px;
+      border-bottom: 1px solid var(--color-line);
+    }
+    tbody th {
+      grid-column: 1 / -1;
+      margin-bottom: 5px;
+    }
+    td {
+      font-size: 14.5px;
+      line-height: 1.3;
+    }
+    .pc-group th {
+      padding: 26px 0 4px;
+    }
+  }
+</style>

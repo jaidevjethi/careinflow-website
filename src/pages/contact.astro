@@ -1,21 +1,15 @@
 ---
-import { getFaqsFor } from '@/lib/faqs';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { Image } from 'astro:assets';
-import PageHero from '@/components/PageHero.astro';
-import consultImage from '@/assets/editorial/contact-consult.webp';
-import Figure from '@/components/Figure.astro';
-import waImage from '@/assets/mockups/contact-whatsapp.webp';
-import reportImage from '@/assets/mockups/review-report.webp';
-import studioExterior from '@/assets/editorial/studio-exterior.webp';
+import EnquiryHelper from '@/components/EnquiryHelper.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import FaqSection from '@/components/FaqSection.astro';
-import BookingPanel from '@/components/BookingPanel.astro';
-import { BUSINESS, BOOKING_URL, HOURS_LABEL, WHATSAPP_URL, whatsappFor } from '@/config/site';
-import { BUILDS, GOOGLE_CARE, rupees } from '@/config/pricing';
+import MapPanel from '@/components/MapPanel.astro';
+import { BOOKING_URL, BUSINESS, HOURS_LABEL, WHATSAPP_URL, whatsappFor } from '@/config/site';
+import { REACH, REVIEW } from '@/config/policy';
+import { rupees } from '@/config/pricing';
 import { PRICE_TOKENS } from '@/lib/prices';
+import { getFaqsFor } from '@/lib/faqs';
 import { href } from '@/lib/url';
-import { cycleAccent, ACCENTS } from '@/lib/accents';
 import {
   graph,
   organizationSchema,
@@ -25,9 +19,9 @@ import {
   faqSchema,
 } from '@/lib/schema';
 
-const title = 'Contact CareInflow | Free Digital Review in 2 Days';
+const title = 'Contact CareInflow: Written Quotes on WhatsApp';
 const description =
-  'Send your clinic\'s name on WhatsApp. A healthcare-only studio in Mehsana replies with a free digital review of what patients see, in two working days.';
+  'Ask for a written quote, a free review of your clinic’s Google listing and website, or a price for a reel. One WhatsApp message starts it. No call needed.';
 
 const faqs = await getFaqsFor('contact');
 
@@ -43,348 +37,117 @@ const schema = graph(
 );
 
 /*
- * The default prefill, not a copy of it. This page had its own hardcoded
- * wording that differed from PREFILLS.default in a comma, a contraction and a
- * full stop — two openings for the same conversation, and the only one on the
- * site using a contraction. Prefills live in site.ts (see careinflow-funnel).
+ * THE PAGE, 2026-12-23. Its one job is a first message, so the thing that
+ * writes it is on the first screen, and no call is ever asked for.
+ *
+ * /free-review redirects to #review, and old messages link to #content.
  */
-const whatsappHref = whatsappFor('default');
-
-/*
- * The free review used to be a page of its own, competing with this one for
- * the same conversion. It is the offer this page exists to earn, so it lives
- * here now in full rather than a click away. The old URL redirects here.
- */
-const reviewCovers = [
-  {
-    item: 'Listing accuracy',
-    detail: 'Your Google Business Profile checked line by line, categories, services, hours, photos, against what a patient actually needs.',
-  },
-  {
-    item: 'Mobile load time',
-    detail: 'Your website measured on a mid-range Android over mobile data, with the numbers and their reference ranges.',
-  },
-  {
-    item: 'Treatment page coverage',
-    detail: 'Which of the searches patients type can your site answer today, and which send them to a competitor.',
-  },
-  {
-    item: 'Review handling',
-    detail: 'What your recent reviews say, whether anyone replies, and what that pattern signals to the next patient.',
-  },
-  {
-    item: 'AI answer readiness',
-    detail: 'What Google writes above the results when someone searches a treatment you offer nearby, and whether your practice appears in it at all.',
-  },
-  {
-    item: 'The three clinics above you',
-    detail: 'What the practices ranking above you are doing differently, specifically.',
-  },
-];
-
-const outline = [
-  { n: '01', line: 'Where patients find you today, the searches and surfaces that matter in your area' },
-  { n: '02', line: 'What they currently see: screenshots of your listing, your site, and the answer Google writes above both' },
-  { n: '03', line: 'The gaps costing you patients, ranked by impact' },
-  { n: '04', line: 'What to fix first, useful with or without us' },
-  { n: '05', line: 'What it would cost, fixed, in writing, only if work is worth doing' },
-];
-
-/*
- * Four steps, not three. The third used to jump straight from the review to a
- * quote, which skipped the part that actually happens: we talk it through
- * before anything is scoped. That conversation is week one of the method and
- * it was documented there but nowhere near the enquiry, which made the site
- * read as though a price arrived without anyone speaking.
- */
-/*
- * The sample-video route, in the three steps it actually takes. Nothing in it
- * is a review of the practice; it is one clip, one reply, and a decision that
- * stays the doctor's.
- */
-const contentSteps = [
-  'Record a question patients ask you, or pick a clip you already have.',
-  'Send it on WhatsApp with the topic. The message is already started for you.',
-  'We reply with what the edit involves, the turnaround and the price, usually the same day.',
-];
-
-const steps = [
-  { step: '01', text: 'Send your clinic\'s name, the pre-written message needs only that.' },
-  { step: '02', text: 'Within two working days you get the written review, free.' },
-  { step: '03', text: 'We talk it through, about an hour, on WhatsApp or a call or a booked meeting, whichever suits you. You have already read the review by then, so it is a conversation rather than a pitch.' },
-  { step: '04', text: 'If work is worth doing, the review becomes the plan we quote against, fixed, in writing.' },
+const clip = [
+  { t: 'You send a clip', d: 'Anything recorded on your phone, and the question it answers.' },
+  { t: 'We tell you what we would make', d: 'How we would edit it, how long it takes and what it costs.' },
+  { t: 'You decide', d: 'The reply is free. The editing starts when you say yes.' },
 ];
 ---
 
 <BaseLayout {title} {description} path="/contact" {schema}>
-  <PageHero
-    label="Contact"
-    title="Get a free digital review. Send your clinic's name."
-    lede={'No slide deck. One WhatsApp message starts it, the written review comes back before anyone asks for an hour of your time, and if the honest answer is "change nothing", that is the answer you will get.'}
-  >
-    {/* Three routes at three weights: the green fill is the one we push, the
-        periwinkle fill is the meeting, the outline is the phone. Booking used
-        to be a link in the fine print below, which is not where a route
-        belongs. The meeting opens on Calendly's own page, in a new tab, where
-        it gets the whole viewport — see BookingPanel. */}
-    <div class="mt-9 flex flex-wrap items-center gap-4">
-      <a href={whatsappHref} rel="noopener" class="btn-whatsapp px-7 py-4 text-[17px]">
-        WhatsApp {BUSINESS.phoneDisplay}
-      </a>
-      <a
-        href={BOOKING_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-accent px-7 py-4 text-[17px]"
-      >
-        Book a meeting
-      </a>
-      <a href={`tel:${BUSINESS.phone}`} class="btn-on-dark px-6 py-[15px] text-base">
-        Or call
-      </a>
-    </div>
-    <p class="mt-5 text-[15px] leading-[1.6] text-panel-text-dim">
-      Messages are usually answered the same day. Calls are answered {HOURS_LABEL}.
-    </p>
-    {/* The second offer, pointed to rather than repeated. Someone here about
-        reels does not want the review, and the section that is for them sits
-        further down; one line in the hero saves them reading past it. */}
-    <p class="mt-3 text-[15px] leading-[1.6] text-panel-text-dim">
-      Here about reels or posts?
-      {' '}<a href="#content" class="link-accent">Send one sample video instead ↓</a>
-    </p>
-
-    {/* Uncropped at desktop. On a phone the band is wider than the source
-        allows and takes 18% off the width — centred, that clipped the
-        doctor's head at the right edge. Off-centre keeps both faces. */}
-    <Image
-      slot="aside"
-      src={consultImage}
-      alt="Two people either side of a desk going through a clinic website design on a laptop between them."
-      widths={[400, 600, 800]}
-      sizes="(min-width: 1024px) 400px, 92vw"
-      loading="eager"
-      fetchpriority="high"
-      class="aspect-[3/2] w-full rounded-3xl border border-panel-line object-cover"
-    />
-  </PageHero>
-
-  {/* One job per section, which this band did not have. It used to carry the
-      four steps, the phone mockup, the studio address and the service areas
-      at once, with the review outline in a sticky column beside all of it —
-      four subjects and two asides under a single heading. The mockup stays
-      here because it shows the conversation the steps describe; the address
-      and the outline moved to sections of their own below. */}
-  <section class="band-powder" aria-labelledby="steps-title">
-    <div class="section shell grid items-start gap-10 lg:grid-cols-[1fr_380px] lg:gap-20">
-      <div>
-        <h2
-          id="steps-title"
-          class="text-[clamp(24px,3vw,34px)] font-extrabold leading-[1.1] tracking-[-0.03em] text-ink"
-        >
-          What happens after you press send?
-        </h2>
-        <ol class="reveal-group mt-8 grid gap-4">
-          {steps.map((s, i) => (
-            <li class:list={['grid grid-cols-[74px_1fr] items-center gap-4 rounded-2xl border border-line p-6', cycleAccent(i).tint]}>
-              <span class:list={['numeral text-[clamp(34px,4vw,46px)]', cycleAccent(i).text]}>{s.step}</span>
-              <p class="text-[16px] leading-[1.6] text-body">{s.text}</p>
-            </li>
-          ))}
-        </ol>
+  <section class="panel-depth hero-pad" aria-labelledby="contact-title">
+    <div class="shell grid gap-x-16 gap-y-10 pb-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:items-start">
+      <div class="lg:pt-6">
+        <h1 id="contact-title" class="text-[clamp(40px,5.4vw,76px)] font-extrabold leading-[0.99] tracking-[-0.05em] text-balance text-surface">
+          Tell us what you need.
+        </h1>
+        <p class="mt-6 max-w-[560px] text-[19px] leading-[1.6] text-panel-text">
+          You get back what we would do, one price and how long it takes, in
+          writing. You do not have to get on a call.
+        </p>
+        <dl class="mt-9 grid max-w-[560px] gap-x-10 gap-y-6 text-[17px] sm:grid-cols-2">
+          <div>
+            <dt class="text-[15px] text-panel-text-dim">WhatsApp</dt>
+            <dd class="mt-0.5"><a href={WHATSAPP_URL} rel="noopener" class="link-whatsapp-dark inline-flex min-h-[32px] items-center text-[20px]">{BUSINESS.phoneDisplay}</a></dd>
+          </div>
+          <div>
+            <dt class="text-[15px] text-panel-text-dim">If you prefer to talk</dt>
+            <dd class="mt-0.5 flex flex-wrap gap-x-5">
+              <a href={`tel:${BUSINESS.phone}`} class="link-accent inline-flex min-h-[32px] items-center">Call us</a>
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class="link-accent inline-flex min-h-[32px] items-center">Book a time</a>
+            </dd>
+          </div>
+          <div class="sm:col-span-2">
+            <dt class="text-[15px] text-panel-text-dim">When we answer</dt>
+            <dd class="mt-0.5 text-panel-text">{HOURS_LABEL}, India time</dd>
+          </div>
+        </dl>
       </div>
-      <Figure
-        src={waImage}
-        alt="A WhatsApp conversation open on a phone on a clinic desk: a short message and the replies beneath it."
-        caption="The whole enquiry, start to finish"
-        maxWidth={380}
-      />
+      <EnquiryHelper />
     </div>
   </section>
 
-  <section class="border-t border-hairline bg-surface" aria-labelledby="covers-title">
-    <div class="section shell">
-      <SectionHead
-        id="covers-title"
-        label="What it covers"
-        title="What does the free review check?"
-        lede="Six things, written in plain language and specific to your practice. Useful whether or not you ever hire us."
-      />
-      <div class="reveal-group mt-11 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {reviewCovers.map((c, i) => (
-          <article class="card-hover rounded-2xl border border-line bg-canvas p-6">
-            <p class:list={['numeral mb-2 text-[clamp(34px,3.6vw,46px)]', cycleAccent(i).text]}>
-              {String(i + 1).padStart(2, '0')}
-            </p>
-            <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">{c.item}</h3>
-            <p class="mt-2 text-[15px] leading-[1.6] text-muted">{c.detail}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  {/* The outline card sits here now rather than three sections earlier. What
-      the review contains and why it costs nothing are the same subject, and
-      splitting them meant the review was explained in three separate places
-      on one page. */}
-  <section class="band-mist" aria-labelledby="why-free-title">
-    <div class="section shell grid items-start gap-12 lg:grid-cols-[1fr_420px] lg:gap-20">
+  <section id="review" class="bg-surface" aria-labelledby="review-title">
+    <div class="section shell grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div>
         <SectionHead
-          id="why-free-title"
-          label="What you receive"
-          title="What do you get, and why does it cost nothing?"
-          lede="Most reviews run three to five pages. You keep it either way."
+          id="review-title"
+          title="The free review"
+          lede={`Send your clinic’s name and city. We look at it the way a new patient would, and write back within ${REVIEW.time}.`}
         />
-        <p class="mt-6 max-w-[620px] text-lg leading-[1.62] text-body">
-          It is free because it is the fastest way to show you we see what
-          other studios miss, before you pay anything and before you have given
-          us an hour of your day. We do talk it through afterwards, properly,
-          because nothing sensible gets scoped without that conversation. The
-          difference is the order: you read first, then we talk. Some reviews
-          end with "your presence is healthy". Those practices remember us
-          anyway.
-        </p>
-        <p class="mt-5 max-w-[620px] text-[16px] leading-[1.65] text-muted">
-          You can see the scale before you message:
-          {' '}<a href={href('/pricing')} class="prose-link">our prices are published</a>.
-          Websites from {rupees(BUILDS[0]!.from)}, healthcare reels from
-          {' '}{rupees(PRICE_TOKENS.reel)}, and monthly Google care at
-          {' '}{rupees(GOOGLE_CARE.monthly)}. The review tells you which of
-          those your practice actually needs, and sometimes the answer is none
-          of them.
-        </p>
+        <p class="mt-7"><a href={whatsappFor('default')} rel="noopener" class="btn-whatsapp px-6 py-4 text-[17px]">Ask for the free review</a></p>
       </div>
-
-      <div class="grid gap-6">
-        <aside class:list={['rounded-3xl border border-line p-7', ACCENTS.care.tint]}>
-          <h2 class="label-mono mb-5 text-faint" style="letter-spacing:0.12em">The review, in outline</h2>
-          <ol>
-            {outline.map((o, i) => (
-              <li
-                class:list={[
-                  'grid grid-cols-[32px_1fr] gap-3 py-3 text-[15px] leading-[1.55] text-body-deep',
-                  i < outline.length - 1 && 'border-b border-line',
-                ]}
-              >
-                <span class="font-mono text-[12px] text-surgical">{o.n}</span>
-                {o.line}
-              </li>
-            ))}
-          </ol>
-          <p class="mt-4 border-t border-line pt-3.5 font-mono text-[11px] uppercase tracking-[0.08em] text-surgical">
-            Free · 2 working days · yours to keep
-          </p>
-        </aside>
-        <Figure
-          src={reportImage}
-          alt="A written review open on a laptop, the same document on a phone beside it: findings set out in short sections, with a note in the margin beside each."
-          caption="What arrives, before anyone has paid anything"
-          maxWidth={420}
-        />
-      </div>
-    </div>
-  </section>
-
-  {/* THE SAMPLE-VIDEO OFFER
-      The content route, with its own WhatsApp opening. It sits after the
-      review because the review is still the page's main job, and before
-      booking because it is the faster, free thing for the visitor it serves.
-      The reply is free; the edit is not, and the copy says so plainly, since
-      "send us your video" otherwise reads as a free edit. */}
-  <section id="content" class="border-t border-hairline bg-canvas" aria-labelledby="content-title">
-    <div class="section-tight shell grid items-start gap-10 lg:grid-cols-[1fr_380px] lg:gap-20">
       <div>
-        <SectionHead
-          id="content-title"
-          label="Reels and posts"
-          title="Have a doctor's video already recorded?"
-          lede="Send the topic and one clip. We tell you how we would turn it into a publish-ready reel, how long it would take and what it would cost."
-        />
-        <ol class="mt-8 grid max-w-[620px] gap-3">
-          {contentSteps.map((s, i) => (
-            <li class="grid grid-cols-[44px_1fr] items-baseline gap-3 border-b border-hairline pb-3 last:border-0">
-              <span class:list={['numeral text-[26px]', ACCENTS.social.text]}>{String(i + 1).padStart(2, '0')}</span>
-              <p class="text-[16px] leading-[1.6] text-body">{s}</p>
-            </li>
-          ))}
-        </ol>
-        <div class="mt-8 flex flex-wrap items-center gap-4">
-          <a href={whatsappFor('reel')} rel="noopener" class="btn-whatsapp px-7 py-4 text-[17px]">
-            Send one sample video
-          </a>
-          <a href={href('/services/reel-editing')} class="prose-link text-[16px]">What a reel includes <span class="go" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <aside class:list={['rounded-3xl border border-line p-7', ACCENTS.social.tint]}>
-        <p class="label-mono mb-4 text-faint" style="letter-spacing:0.12em">Worth knowing</p>
-        <ul class="grid gap-3 text-[15px] leading-[1.55] text-body-deep">
-          <li>A standard reel is {rupees(PRICE_TOKENS.reel)}, usually ready in one or two working days.</li>
-          <li>Monthly packages start at {rupees(PRICE_TOKENS.contentStarter)} a month.</li>
-          <li>The reply is free. We do not edit it for free, and there is no obligation.</li>
+        <h3 class="text-[21px] font-extrabold tracking-[-0.03em] text-ink">What we look at</h3>
+        <ul class="mt-3 text-[18px] leading-[1.5] text-ink">
+          {REVIEW.covers.map((c) => <li class="border-t border-line py-4">{c}</li>)}
         </ul>
-      </aside>
-    </div>
-  </section>
-
-  {/* Booking sits below the review, so the free, faster route is offered
-      first to anyone reading down the page. Nothing of Calendly's loads here;
-      the control opens their page in a new tab — see BookingPanel. Tight
-      padding because this section is a heading and a button, not a widget. */}
-  <section id="book" class="border-t border-hairline bg-surface" aria-labelledby="book-title">
-    <div class="section-tight shell">
-      <SectionHead
-        id="book-title"
-        label="Book a time"
-        title="Would you rather just talk?"
-        lede="If a conversation is how you would rather start, pick a time that suits you."
-      />
-      <BookingPanel class="mt-10 lg:max-w-[620px]" />
-    </div>
-  </section>
-
-  {/* The address, in a section of its own. It used to sit under a second h2
-      halfway through the steps band, which is not where anyone looks for it. */}
-  <section class="band-powder" aria-labelledby="where-title">
-    <div class="section-tight shell grid items-start gap-10 lg:grid-cols-[1fr_380px] lg:gap-20">
-      <div>
-        <h2
-          id="where-title"
-          class="text-[clamp(24px,3vw,34px)] font-extrabold leading-[1.1] tracking-[-0.03em] text-ink"
-        >
-          Where we are
-        </h2>
-        <address class="mt-5 max-w-[620px] text-[16px] not-italic leading-[1.7] text-body">
-          {BUSINESS.name} · {BUSINESS.address.street},<br />
-          {BUSINESS.address.locality}, {BUSINESS.address.region}
-          {' '}{BUSINESS.address.postalCode}, India<br />
-          <a href={WHATSAPP_URL} rel="noopener" class="link-whatsapp">WhatsApp {BUSINESS.phoneDisplay}</a> ·
-          <a href={`tel:${BUSINESS.phone}`} class="prose-link">Call the studio</a>
-        </address>
-        <p class="mt-5 max-w-[620px] text-[15px] leading-[1.65] text-muted">
-          We are based in Mehsana and work with clinics across
-          {BUSINESS.serviceAreas.slice(0, -1).join(', ')} and
-          {BUSINESS.serviceAreas.at(-1)}, and further afield where the work
-          suits it. Close enough to visit and photograph your practice
-          properly; everything else works just as well at a distance.
-        </p>
-
-        {/* No map here. The footer carries one on every page, including this
-            one, and two maps on a single page is one map too many. */}
+        <p class="border-t border-line pt-5 text-[17px] leading-[1.6] text-body-deep"><strong class="text-ink">What you get:</strong> {REVIEW.result.charAt(0).toLowerCase() + REVIEW.result.slice(1)}</p>
+        <p class="mt-3 text-[16px] leading-[1.6] text-muted">{REVIEW.edge}</p>
       </div>
-      <Figure
-        src={studioExterior}
-        alt="The glass entrance to the CareInflow studio, reception desk and seating visible inside."
-        caption="One studio, one person, nobody in between"
-        maxWidth={380}
-      />
     </div>
   </section>
 
-  <FaqSection
-    {faqs}
-    label="Before you message"
-    title="Questions people ask first"
-  />
+  <section id="content" class="bg-vivid text-ink" aria-labelledby="clip-title">
+    <div class="section shell grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div>
+        <h2 id="clip-title" class="text-[clamp(30px,3.7vw,50px)] font-extrabold leading-[1.05] tracking-[-0.042em] text-balance">Or send us one clip</h2>
+        <p class="mt-5 max-w-[460px] text-[18px] leading-[1.6]">
+          If you already record on your phone, this is the quickest way to see
+          what we do. A standard reel is {rupees(PRICE_TOKENS.reel)}.
+        </p>
+        <p class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={whatsappFor('reel')} rel="noopener" class="btn-primary px-6 py-4 text-[17px]">Send a sample clip</a>
+          <a href={href('/services/reel-editing')} class="py-2 text-[17px] font-bold underline underline-offset-4">What a reel includes</a>
+        </p>
+      </div>
+      <ol>
+        {clip.map((s, i) => (
+          <li class="grid grid-cols-[44px_minmax(0,1fr)] border-t border-ink/30 py-5">
+            <span class="text-[24px] font-extrabold leading-[1.2] tabular-nums" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3 class="text-[22px] font-extrabold leading-[1.25] tracking-[-0.032em]">{s.t}</h3>
+              <p class="mt-1 text-[17px] leading-[1.5]">{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band-powder" aria-labelledby="where-title">
+    <div class="section shell grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div>
+        <SectionHead id="where-title" title="Where we are" />
+        <address class="mt-6 text-[19px] not-italic leading-[1.6] text-ink">
+          {BUSINESS.name}<br />
+          {BUSINESS.address.street},<br />
+          {BUSINESS.address.locality}, {BUSINESS.address.region} {BUSINESS.address.postalCode}
+        </address>
+        <p class="mt-5 max-w-[460px] text-[17px] leading-[1.6] text-body-deep">
+          Coming by? Send a message first, so that somebody is there. {REACH.how}
+          {' '}<a href={href('/areas')} class="prose-link">See your city</a>, or read about
+          {' '}<a href={href('/international')} class="prose-link">practices outside India</a>.
+        </p>
+      </div>
+      <MapPanel />
+    </div>
+  </section>
+
+  <FaqSection {faqs} title="Before you write" />
 </BaseLayout>

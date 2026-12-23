@@ -1,0 +1,151 @@
+---
+/**
+ * The replacement offer in one picture: two websites, one address. Drawn, and
+ * plainly a drawing. "yourclinic.com" is the same in both bars because that is
+ * the whole point.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div
+  class:list={['rb', className]}
+  role="img"
+  aria-label="A drawing of two websites with the same address, yourclinic.com. The old one behind is crowded with small text. The new one in front asks “Knee pain on the stairs?” and has call and WhatsApp buttons."
+>
+  <div class="rb-win rb-old" aria-hidden="true">
+    <p class="rb-bar"><i></i><i></i><i></i><span>yourclinic.com</span></p>
+    <div class="rb-old-body">
+      <p class="rb-welcome">Welcome To Our Website</p>
+      <div class="rb-cols">
+        {[7, 9, 6].map((n) => (
+          <div>{Array.from({ length: n }, (_, i) => <b style={`width:${[92, 78, 96, 64, 88, 72, 90, 58, 82][i]}%`}></b>)}</div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="rb-win rb-new" aria-hidden="true">
+    <p class="rb-bar"><i></i><i></i><i></i><span>yourclinic.com</span></p>
+    <div class="rb-new-body">
+      <p class="rb-lang"><span>English</span><span lang="gu">ગુજરાતી</span></p>
+      <p class="rb-h">Knee pain on the stairs?</p>
+      <p class="rb-t">What causes it, what helps, and when to see a doctor.</p>
+      <p class="rb-btns"><span>Call</span><span>WhatsApp</span></p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .rb {
+    position: relative;
+    aspect-ratio: 500 / 420;
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+    container-type: inline-size;
+    font-size: 3.2cqw;
+    line-height: 1.4;
+  }
+  .rb-win {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 2.4cqw;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+  .rb-old {
+    inset: 0 22% 34% 0;
+    background: #d5dbe8;
+  }
+  .rb-new {
+    inset: 24% 0 0 16%;
+    outline: 1.6cqw solid var(--color-panel);
+  }
+  .rb-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.2cqw;
+    padding: 1.8cqw 2.4cqw;
+    background: var(--color-mist);
+  }
+  .rb-bar i {
+    width: 1.7cqw;
+    height: 1.7cqw;
+    border-radius: 50%;
+    background: var(--color-line-strong);
+  }
+  .rb-bar span {
+    flex: 1;
+    margin-left: 1.4cqw;
+    padding: 0.7cqw 2.4cqw;
+    border-radius: 1.4cqw;
+    background: var(--color-surface);
+    font-weight: 700;
+  }
+  .rb-old .rb-bar {
+    background: #c3ccdd;
+  }
+  .rb-old-body {
+    padding: 2.6cqw 2.8cqw;
+  }
+  .rb-welcome {
+    padding: 1cqw 2cqw;
+    background: #97a5bd;
+    font-size: 2.7cqw;
+    font-weight: 700;
+  }
+  .rb-cols {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    gap: 2.6cqw;
+    margin-top: 2.4cqw;
+  }
+  .rb-cols b {
+    display: block;
+    height: 0.9cqw;
+    margin-bottom: 1.1cqw;
+    background: #a9b5ca;
+  }
+  .rb-new-body {
+    padding: 4cqw 5cqw 5cqw;
+  }
+  .rb-lang {
+    display: flex;
+    justify-content: flex-end;
+    gap: 2.4cqw;
+    font-size: 2.8cqw;
+    font-weight: 700;
+    color: var(--color-surgical);
+  }
+  .rb-h {
+    margin-top: 3cqw;
+    font-size: 7.6cqw;
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+  }
+  .rb-t {
+    margin-top: 2.2cqw;
+    font-size: 3.6cqw;
+    color: var(--color-body-deep);
+  }
+  .rb-btns {
+    display: flex;
+    gap: 1.8cqw;
+    margin-top: 4cqw;
+    font-size: 3.4cqw;
+    font-weight: 700;
+  }
+  .rb-btns span {
+    padding: 1.7cqw 4cqw;
+    border-radius: 1.8cqw;
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+  .rb-btns span:last-child {
+    background: var(--color-whatsapp);
+    color: var(--color-ink);
+  }
+</style>

@@ -1,20 +1,25 @@
 ---
-import { getCollection, getEntry, render } from 'astro:content';
-import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import SectionHead from '@/components/SectionHead.astro';
+import ServiceArt from '@/components/ServiceArt.astro';
+import WebsitePackages from '@/components/WebsitePackages.astro';
+import PackageCompare from '@/components/PackageCompare.astro';
+import ContentPackages from '@/components/ContentPackages.astro';
+import PieceList from '@/components/PieceList.astro';
+import ClientStage from '@/components/ClientStage.astro';
+import CarouselReader from '@/components/CarouselReader.astro';
+import CityReviews from '@/components/CityReviews.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
-import ServicePricing from '@/components/ServicePricing.astro';
-import ServiceVisual from '@/components/visuals/ServiceVisual.astro';
-import ServiceDiagram from '@/components/diagrams/ServiceDiagram.astro';
 import { whatsappFor, type PrefillKey } from '@/config/site';
-import { CONTENT_CLIENTS } from '@/config/clients';
-import { CONTENT_EXCLUDES, WEBSITE_CARE, rupees, unitLabel } from '@/config/pricing';
+import { CONTENT_CLIENTS, WEBSITE_CLIENT } from '@/config/clients';
+import { REVIEWS_CAROUSEL } from '@/config/content-work';
+import { NMC, REBUILD, REBUILD_STEPS } from '@/config/policy';
+import { rupees, unitSuffix } from '@/config/pricing';
 import { SERVICE_PRICES, resolvePrices } from '@/lib/prices';
 import { resolveFaqs } from '@/lib/faqs';
-import { ACCENTS, serviceAccent } from '@/lib/accents';
 import { href } from '@/lib/url';
 import {
   graph,
@@ -28,90 +33,58 @@ import {
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
-  return services.map((service) => ({
-    params: { slug: service.id },
-    props: { service },
-  }));
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
 }
 
 /*
- * ONE FRAMEWORK FOR EVERY SERVICE PAGE (2026-10-08).
+ * EVERY SERVICE PAGE, 2026-12-23.
  *
- *   hero (what it is, its price, one ask, its picture)
- *   → at a glance (who it is for, what it solves, what you receive)
- *   → what it costs → what is not included → how it works
- *   → in detail (the page's own prose) → real work → questions → the ask
+ *   what it is, with real work beside it
+ *   → what you get, what it costs and what it leaves out, in one section
+ *   → proof, where there is some
+ *   → the sizes, where there are sizes
+ *   → the longer explanation → questions → one ask
  *
- * Five pages that each looked different made five things to learn. The
- * content changes by service; the order a doctor reads them in does not, so a
- * visitor who has read one service page knows where everything is on the
- * next. The price sits in the hero and again with its scope three sections
- * down, because "what does it cost" is the question most visitors arrive with.
+ * The old template had three tinted cards ("who it is for", "what it solves",
+ * "what you receive"), a price section, an exclusions section and a diagram
+ * before the page said anything of its own: 18 to 24 screens on a phone.
  */
 
 const { service } = Astro.props;
-const { Content } = await render(service);
+const { Content, headings } = await render(service);
 const d = service.data;
+const id = service.id;
 
-const allServices = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
-const related = allServices.filter((s) => d.related.includes(s.id));
+const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const related = d.related.map((r) => all.find((s) => s.id === r)!).filter(Boolean);
+const parent = d.parent ? all.find((s) => s.id === d.parent) : undefined;
 
-/**
- * Reel editing sits under healthcare content. It keeps a page of its own,
- * because "reel editing for doctors" is a different search from "social media
- * for doctors", but its breadcrumb runs through its parent.
- */
-const parent = d.parent ? allServices.find((s) => s.id === d.parent) : undefined;
-
-const path = `/services/${service.id}`;
+const path = `/services/${id}`;
 const title = `${d.seoTitle ?? d.title} | CareInflow`;
 /** Tokens resolved, so a description can quote a price without carrying one. */
 const description = resolvePrices(d.description);
-const accent = serviceAccent(service.id);
 
-/** The ask each page closes on, and the WhatsApp opening that goes with it. */
-const OFFERS: Record<string, { offer: 'website' | 'gbp' | 'seo' | 'care' | 'content'; prefill: PrefillKey; cta: string }> = {
-  'healthcare-websites': { offer: 'website', prefill: 'website', cta: 'Get a free website review' },
-  'google-business-profile': { offer: 'gbp', prefill: 'gbp', cta: 'Request a listing review' },
-  'local-seo': { offer: 'seo', prefill: 'seo', cta: 'Ask about your local search' },
-  'website-care': { offer: 'care', prefill: 'care', cta: 'Ask about Website Care' },
-  'healthcare-content': { offer: 'content', prefill: 'reel', cta: 'Send one sample video' },
-  'reel-editing': { offer: 'content', prefill: 'reel', cta: 'Send one sample video' },
+type Offer = 'website' | 'rebuild' | 'gbp' | 'seo' | 'care' | 'content';
+/** The ask each page makes, and the WhatsApp opening that goes with it. */
+const ASK: Record<string, { offer: Offer; prefill: PrefillKey; cta: string }> = {
+  'healthcare-websites': { offer: 'website', prefill: 'website', cta: 'Get a written quote' },
+  'website-rebuild': { offer: 'rebuild', prefill: 'rebuild', cta: 'Send your website address' },
+  'google-business-profile': { offer: 'gbp', prefill: 'gbp', cta: 'Send your clinic’s name' },
+  'local-seo': { offer: 'seo', prefill: 'seo', cta: 'Ask about monthly work' },
+  'website-care': { offer: 'care', prefill: 'care', cta: 'Ask for a price' },
+  'healthcare-content': { offer: 'content', prefill: 'content', cta: 'Ask about a package' },
+  'reel-editing': { offer: 'content', prefill: 'reel', cta: 'Send a sample clip' },
 };
-const ask = OFFERS[service.id] ?? { offer: 'website' as const, prefill: 'default' as PrefillKey, cta: 'Get a free digital review' };
+const ask = ASK[id];
+if (!ask) throw new Error(`No ask is defined for the service "${id}" in services/[slug].astro`);
 const isContent = ask.offer === 'content';
+const isWebsite = ask.offer === 'website' || ask.offer === 'rebuild';
 
-/** Resolved from `pricing.ts` via the frontmatter key — never from the MDX. */
-const pricing = d.pricing;
-const price = pricing?.ref ? SERVICE_PRICES[pricing.ref] : undefined;
-const priceNote = pricing ? resolvePrices(pricing.note) : undefined;
+const price = d.pricing.ref ? SERVICE_PRICES[d.pricing.ref] : undefined;
+/** "from" only where the figure is the smallest of several. */
+const priceIsFrom = isWebsite || id === 'healthcare-content';
 const faqs = resolveFaqs(d.faqs);
-
-/** Two lists already live in pricing.ts for /pricing; read them, do not copy. */
-const notIncluded =
-  service.id === 'healthcare-content'
-    ? CONTENT_EXCLUDES
-    : service.id === 'website-care'
-      ? [WEBSITE_CARE.excludes]
-      : d.notIncluded;
-
-/**
- * Real work for this service, never a sample. The website pages show the one
- * live build; the content pages the two practices whose reels and posts we
- * make. Website care has no client to show yet, so it shows nothing.
- */
-const proof: 'website' | 'content' | null = ['healthcare-websites', 'google-business-profile', 'local-seo'].includes(service.id)
-  ? 'website'
-  : isContent
-    ? 'content'
-    : null;
-const caseStudy = proof === 'website' ? (await getEntry('caseStudies', 'pramukh-dental'))! : undefined;
-
-const nextStep = isContent
-  ? service.id === 'reel-editing'
-    ? { label: 'See the monthly content packages', href: '/services/healthcare-content#pricing' }
-    : { label: 'See what one reel includes', href: '/services/reel-editing' }
-  : { label: 'See the portfolio first', href: '/work' };
+const toc = headings.filter((h) => h.depth === 2);
 
 const schema = graph(
   organizationSchema(),
@@ -123,247 +96,233 @@ const schema = graph(
     ...(parent ? [{ name: parent.data.navLabel, path: `/services/${parent.id}` }] : []),
     { name: d.navLabel, path },
   ]),
-  serviceSchema({
-    id: service.id,
-    name: d.navLabel,
-    description,
-    path,
-    ...(price ? { offer: price } : {}),
-  }),
+  serviceSchema({ id, name: d.navLabel, description, path, ...(price ? { offer: price } : {}) }),
   faqSchema(faqs),
 );
 ---
 
-<BaseLayout {title} {description} {path} {schema} prefill={ask.prefill} offer={isContent ? 'content' : 'review'}>
-  <article>
-    <!-- 1 · HERO : what it is, what it costs, one ask, and a photograph of the
-         moment the service exists for. A photograph, not the drawn visual:
-         heroes take photographs, and the drawing that explains the work sits
-         beside the price below ("Pictures: what goes where", design skill). -->
-    <PageHero
-      breadcrumb={parent
-        ? { label: parent.data.navLabel, href: href(`/services/${parent.id}`) }
-        : { label: 'All services', href: href('/services') }}
-      label={`CareInflow · ${d.navLabel}`}
-      title={d.title}
-      lede={d.summary}
-    >
-      <div class="mt-7 flex flex-wrap items-end gap-x-8 gap-y-4">
-        {price && (
-          <p class="flex items-baseline gap-2">
-            <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-panel-text-faint">From</span>
-            <span class="numeral text-[clamp(30px,3.2vw,40px)] text-surface">{rupees(price.from)}</span>
-            <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-panel-text-dim">{unitLabel(price.unit)}</span>
-          </p>
-        )}
-        {pricing?.custom && (
-          <p class="text-[clamp(22px,2.4vw,28px)] font-extrabold tracking-[-0.03em] text-surface">Custom monthly plan</p>
-        )}
-      </div>
-      <div class="mt-6 flex flex-wrap items-center gap-3.5">
-        <a href={whatsappFor(ask.prefill)} rel="noopener" class="btn-whatsapp px-6 py-3.5 text-[16px]">
-          {ask.cta}
-        </a>
-        <a href="#pricing" class="btn-on-dark px-6 py-[13px] text-[16px]">See what it costs</a>
-      </div>
-      <Image
-        slot="aside"
-        src={d.heroImage}
-        alt={d.heroImageAlt}
-        widths={[400, 600, 800]}
-        sizes="(min-width: 1024px) 400px, 92vw"
-        loading="eager"
-        fetchpriority="high"
-        class="aspect-[3/2] w-full rounded-3xl border border-panel-line object-cover"
-      />
-    </PageHero>
+<BaseLayout {title} {description} {path} {schema} prefill={ask.prefill} offer={isContent ? 'content' : 'quote'}>
+  <PageHero
+    breadcrumb={parent
+      ? { label: parent.data.navLabel, href: href(`/services/${parent.id}`) }
+      : { label: 'All services', href: href('/services') }}
+    title={d.title}
+    lede={d.summary}
+  >
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a href={whatsappFor(ask.prefill)} rel="noopener" class="btn-whatsapp px-6 py-4 text-[17px]">{ask.cta}</a>
+      <a href="#pricing" class="btn-on-dark px-6 py-[15px] text-[17px]">
+        {price ? `${priceIsFrom ? 'From ' : ''}${rupees(price.from)}${unitSuffix[price.unit]}` : 'How it is priced'}
+      </a>
+    </div>
+    <ServiceArt slug={id} slot="aside" />
+  </PageHero>
 
-    <!-- 2 · AT A GLANCE : who it is for, what it solves, what you receive -->
-    <section class="bg-surface" aria-labelledby="glance-title">
-      <div class="section-tight shell">
-        <h2 id="glance-title" class="sr-only">At a glance</h2>
-        {/* Two short answers stacked beside the longer list, so neither column
-            stretches into empty space: three equal columns left the first
-            two cards half blank next to a seven-row receipt. */}
-        <div class="grid gap-5 lg:grid-cols-2">
-          <div class="grid content-start gap-5">
-            <div class="rounded-3xl border border-line bg-canvas p-6 sm:p-7">
-              <p class:list={['label-mono', accent.text]}>Who it is for</p>
-              <p class="mt-3 text-[16px] leading-[1.62] text-body-deep">{d.audience}</p>
+  <section class="bg-surface" aria-labelledby="get-title">
+    <div class="section shell grid gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <div>
+        <SectionHead id="get-title" title="What you get" lede={d.suits} />
+        <ul class="mt-8 border-t border-line text-[18px] leading-[1.5] text-ink">
+          {d.includes.map((t) => (
+            <li class="flex gap-4 border-b border-line py-4">
+              <svg class="mt-[7px] size-4 shrink-0 text-surgical" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4.5" /></svg>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div id={isWebsite || id === 'healthcare-content' ? undefined : 'pricing'} class="self-start rounded-2xl bg-powder p-6 sm:p-9">
+        <h2 class="text-[21px] font-extrabold tracking-[-0.03em] text-ink">What it costs</h2>
+        {price ? (
+          <p class="mt-2">
+            {priceIsFrom && <span class="mr-1.5 text-[17px] text-muted">from</span>}
+            <span class="text-[clamp(38px,4vw,54px)] font-extrabold tabular-nums leading-[1.05] tracking-[-0.05em] text-ink">{rupees(price.from)}</span>
+            <span class="ml-1 text-[17px] text-muted">{unitSuffix[price.unit].trim() || 'once'}</span>
+          </p>
+        ) : (
+          <p class="mt-2 text-[clamp(26px,2.6vw,34px)] font-extrabold leading-[1.1] tracking-[-0.04em] text-ink">Quoted in writing</p>
+        )}
+        <p class="mt-3 text-[17px] leading-[1.55] text-body-deep">{resolvePrices(d.pricing.note)}</p>
+        <p class="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+          {(isWebsite || id === 'healthcare-content') && <a href="#pricing" class="prose-link text-[16.5px]">Compare the sizes <span class="go" aria-hidden="true">↓</span></a>}
+          <a href={href(isContent ? '/pricing#content' : isWebsite ? '/pricing#estimate' : '/pricing#google')} class="prose-link text-[16.5px]">
+            {isWebsite ? 'Work out your price' : 'The full price list'} <span class="go" aria-hidden="true">→</span>
+          </a>
+        </p>
+        <h3 class="mt-9 text-[19px] font-extrabold tracking-[-0.028em] text-ink">Not included</h3>
+        <ul class="mt-3 text-[16.5px] leading-[1.5] text-body-deep">
+          {d.notIncluded.map((t) => <li class="border-t border-line-strong/50 py-3">{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {id === 'website-rebuild' && (
+    <section class="bg-vivid text-ink" aria-labelledby="keep-title">
+      <div class="section shell">
+        <div class="grid gap-x-20 gap-y-10 lg:grid-cols-2">
+          {[
+            { h: 'What you keep', t: 'keep-title', items: REBUILD.keeps },
+            { h: 'What is new', t: 'new-title', items: REBUILD.isNew },
+          ].map((g) => (
+            <div>
+              <h2 id={g.t} class="text-[clamp(28px,3.2vw,42px)] font-extrabold leading-[1.05] tracking-[-0.042em]">{g.h}</h2>
+              <dl class="mt-5">
+                {g.items.map((k) => (
+                  <div class="border-t border-ink/25 py-4">
+                    <dt class="text-[19px] font-bold tracking-[-0.018em]">{k.title}</dt>
+                    <dd class="mt-1 text-[17px] leading-[1.5]">{k.text}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <div class="rounded-3xl border border-line bg-canvas p-6 sm:p-7">
-              <p class:list={['label-mono', accent.text]}>What it solves</p>
-              <p class="mt-3 text-[16px] leading-[1.62] text-body-deep">{d.solves}</p>
-            </div>
-          </div>
-          <div class="rounded-3xl border border-line bg-canvas p-6 sm:p-7">
-            <p class:list={['label-mono', accent.text]}>What you receive</p>
-            <dl class="mt-2">
-              {d.deliverables.map((item, j) => (
-                <div
-                  class:list={[
-                    'flex items-baseline justify-between gap-5 py-2 text-[15px]',
-                    j < d.deliverables.length - 1 && 'border-b border-hairline',
-                  ]}
-                >
-                  <dt class="text-muted">{item.item}</dt>
-                  <dd class="shrink-0 text-right font-semibold text-surgical">{item.status}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          ))}
         </div>
+        <h2 class="mt-14 text-[clamp(28px,3.2vw,42px)] font-extrabold leading-[1.05] tracking-[-0.042em]">How the change runs</h2>
+        <ol class="mt-6 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+          {REBUILD_STEPS.map((s, i) => (
+            <li class="border-t-2 border-ink pt-4">
+              <h3 class="text-[19px] font-extrabold leading-[1.25] tracking-[-0.028em]">{i + 1}. {s.title}</h3>
+              <p class="mt-2 text-[16.5px] leading-[1.5]">{s.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
+  )}
 
-    <!-- 3 · WHAT IT COSTS -->
-    <section id="pricing" class="band-powder" aria-labelledby="pricing-title">
+  {id === 'healthcare-websites' && (
+    <section aria-labelledby="proof-title">
       <div class="section shell">
-        {/* The drawn picture of the work beside its price: what you get, next
-            to what it costs. The same visual /pricing uses for this service. */}
-        <div class="grid items-center gap-10 lg:grid-cols-[1fr_440px] lg:gap-16">
-          <SectionHead
-            id="pricing-title"
-            label="What it costs"
-            title={isContent ? 'Published prices, counted in finished pieces.' : 'Published prices, with the scope beside them.'}
-            lede={priceNote}
-          />
-          <ServiceVisual slug={service.id} class="mx-auto max-w-[440px]" />
-        </div>
-        <div class="mt-11">
-          <ServicePricing slug={service.id} />
-        </div>
-        <p class="mt-8 max-w-[760px] text-[15px] leading-[1.6] text-muted">
-          {isContent
-            ? 'Send one sample video and we confirm what it involves and what it costs before we start.'
-            : 'Your exact figure is fixed in writing after the free review, and it does not move unless the scope does.'}
-          {' '}<a href={href(isContent ? '/pricing#content' : '/pricing')} class="prose-link">See the full price list <span class="go" aria-hidden="true">→</span></a>
+        <SectionHead
+          wide
+          id="proof-title"
+          title="One we built. Switch the language."
+          lede={`${WEBSITE_CLIENT.name}, ${WEBSITE_CLIENT.place}. Twelve treatment pages, each written in English and again in Gujarati.`}
+        />
+        <ClientStage class="mt-9" />
+        <p class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
+          <a href={href(WEBSITE_CLIENT.caseStudy!)} class="prose-link text-[17px]">Read how it was made <span class="go" aria-hidden="true">→</span></a>
+          <a href={WEBSITE_CLIENT.url} rel="noopener" class="prose-link text-[17px]">Open the live site <span class="go" aria-hidden="true">→</span></a>
         </p>
       </div>
     </section>
+  )}
 
-    <!-- 4 · WHAT IS NOT INCLUDED, stated with the same weight as what is -->
-    {notIncluded.length > 0 && (
-      <section class="bg-surface" aria-labelledby="excludes-title">
-        <div class="section-tight shell grid gap-8 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-16">
-          <SectionHead
-            id="excludes-title"
-            label="Not included"
-            title="What this does not include."
-            lede="Written as plainly as what it does, so nothing turns up later as a surprise."
-          />
-          <ul class="grid content-start gap-x-10 border-t border-line text-[16px] leading-[1.55] text-body sm:grid-cols-2">
-            {notIncluded.map((line) => (
-              <li class="flex gap-3 border-b border-hairline py-3">
-                <span class="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-line-strong" aria-hidden="true"></span>
-                <span>{line}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )}
-
-    <!-- 5 · HOW IT WORKS : the service's own diagram -->
-    <section class="bg-canvas" aria-labelledby="process-title">
+  {isContent && (
+    <section class="band-panel overflow-clip" aria-labelledby="proof-title">
       <div class="section shell">
-        <h2 id="process-title" class="sr-only">How it works</h2>
-        <ServiceDiagram slug={service.id} class="reveal" />
+        <SectionHead
+          dark
+          wide
+          id="proof-title"
+          title="How we explain things"
+          lede="Six slides from a carousel we made for ourselves, from our own count of clinics on Google."
+        />
+        <div class="mt-8"><CarouselReader slides={REVIEWS_CAROUSEL.slice(0, 6)} label="Six slides about Google reviews" /></div>
+        <p class="mt-8 max-w-[760px] text-[17px] leading-[1.6] text-panel-text">
+          We make content for {CONTENT_CLIENTS.map((c, i) => (
+            <Fragment>{i > 0 && ' and '}<a href={c.url} rel="noopener" class="link-accent">{c.name}</a></Fragment>
+          ))} in Mehsana. Their work is on their own Instagram.
+          {' '}<a href={href('/work#content')} class="link-accent">More of our posts <span class="go" aria-hidden="true">→</span></a>
+        </p>
       </div>
     </section>
+  )}
 
-    <!-- 6 · IN DETAIL : the page's own argument, for the reader who wants it -->
-    <section class="band-mist" aria-label="In detail">
-      <div class="section shell">
-        <div class="prose-ci">
-          <Content />
-        </div>
+  {id === 'local-seo' && (
+    <section aria-labelledby="market-title">
+      <div class="section shell grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <SectionHead
+          id="market-title"
+          title="What you are up against, by city"
+          lede="We counted clinics on Google in eight cities. The more reviews the usual clinic has, the longer it takes to stand out. Your city’s page says what we would do first."
+        />
+        <CityReviews />
       </div>
     </section>
+  )}
 
-    <!-- 7 · REAL WORK : never a sample -->
-    {proof === 'website' && caseStudy && (
-      <section class="bg-surface" aria-labelledby="proof-title">
-        <div class="section shell grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-          <Image
-            src={caseStudy.data.cover}
-            alt={caseStudy.data.coverAlt}
-            widths={[480, 720, 960, 1280]}
-            sizes="(min-width: 1440px) 620px, (min-width: 1024px) 46vw, 92vw"
-            loading="lazy"
-            class="aspect-[16/10] w-full rounded-2xl border border-line bg-surface object-cover object-top shadow-card"
-          />
-          <div>
-            <p class="flex flex-wrap gap-1.5">
-              <span class="chip bg-ink text-surface">Real client project</span>
-              <span class="chip border border-line bg-surface text-body-deep">Website + Google · Mehsana</span>
-            </p>
-            <h2 id="proof-title" class="mt-5 text-[clamp(24px,2.8vw,34px)] font-extrabold leading-[1.12] tracking-[-0.035em] text-ink">
-              {caseStudy.data.client}
-            </h2>
-            <p class="mt-4 max-w-[560px] text-[17px] leading-[1.62] text-body">{caseStudy.data.summary}</p>
-            <p class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href={href('/work/pramukh-dental')} class="btn-primary px-6 py-3.5 text-[16px]">Read the case study</a>
-              {caseStudy.data.url && (
-                <a href={caseStudy.data.url} rel="noopener" class="prose-link text-[16px]">Open the live site <span class="go" aria-hidden="true">→</span></a>
-              )}
-            </p>
-          </div>
-        </div>
-      </section>
-    )}
-    {proof === 'content' && (
-      <section class="bg-surface" aria-labelledby="proof-title">
-        <div class="section-tight shell">
-          <SectionHead
-            id="proof-title"
-            label="Real work"
-            title="Practices in Mehsana we make content for."
-            lede="Their reels and posts are on their own Instagram, exactly as they were published."
-          />
-          <ul class="mt-9 grid gap-4 sm:grid-cols-2">
-            {CONTENT_CLIENTS.map((c) => (
-              <li class="flex flex-col overflow-hidden rounded-3xl border border-line bg-canvas">
-                <span class:list={['accent-bar block h-1 w-full', ACCENTS[c.accent].bar]} aria-hidden="true"></span>
-                <div class="flex flex-1 flex-col p-6 sm:p-7">
-                  <p class="flex flex-wrap gap-1.5">
-                    <span class="chip bg-ink text-surface">Client work</span>
-                    <span class:list={['chip', ACCENTS[c.accent].chip]}>{c.pillar}</span>
-                  </p>
-                  <h3 class="mt-4 text-[20px] font-extrabold leading-[1.2] tracking-[-0.025em] text-ink">{c.name}</h3>
-                  <p class="mt-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-faint">{c.place}</p>
-                  <p class="mt-3 text-[15px] leading-[1.6] text-body">{c.work}</p>
-                  <p class="mt-auto pt-5">
-                    <a href={c.url} rel="noopener" class="prose-link text-[15px]">{c.linkText} <span class="go" aria-hidden="true">→</span></a>
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )}
+  {(isWebsite || id === 'healthcare-content') && (
+    <section id="pricing" class="band-powder" aria-labelledby="pricing-title">
+      <div class="section shell">
+        <SectionHead
+          wide
+          id="pricing-title"
+          title={isWebsite ? 'Four sizes' : 'Three packages, or one piece at a time'}
+          lede={isWebsite
+            ? 'Paid once. Your own price is fixed in writing before work starts, and it does not move unless the scope does.'
+            : 'Each package is a fixed number of finished pieces, so you know what arrives every month.'}
+        />
+        {isWebsite && <WebsitePackages class="mt-10" />}
+        {id === 'healthcare-websites' && <PackageCompare class="mt-9" />}
+        {id === 'healthcare-content' && (
+          <Fragment>
+            <ContentPackages class="mt-10" />
+            <h3 class="mb-5 mt-12 text-[26px] font-extrabold tracking-[-0.035em] text-ink">One at a time</h3>
+            <PieceList only={['reel', 'post', 'carousel', 'flyer']} class="max-w-[860px]" />
+          </Fragment>
+        )}
+      </div>
+    </section>
+  )}
 
-    {related.length > 0 && (
-      <section class="section-tight shell" aria-label="Related services">
-        <h2 class="label-mono mb-6 text-faint">Works best with</h2>
-        <div class="grid gap-4 sm:grid-cols-2 lg:max-w-[880px]">
-          {related.map((r) => (
-            <a href={href(`/services/${r.id}`)} class="card-hover block rounded-2xl border border-line bg-surface p-6.5 hover:no-underline">
-              <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">{r.data.navLabel}</h3>
-              <p class="mt-2 text-[15px] leading-[1.55] text-muted">{r.data.summary}</p>
-            </a>
+  <section class="bg-surface" aria-label="In detail">
+    <div class="section shell grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+      <nav aria-label="On this page" class="hidden lg:sticky lg:top-28 lg:block lg:self-start">
+        <ul class="grid gap-1 border-l-2 border-line text-[16px] leading-[1.4]">
+          {toc.map((h) => <li><a href={`#${h.slug}`} class="block py-1.5 pl-5 text-body-deep hover:text-surgical">{h.text}</a></li>)}
+        </ul>
+      </nav>
+      <div class="prose-ci"><Content /></div>
+    </div>
+  </section>
+
+  {isContent && (
+    <section class="bg-vivid text-ink" aria-labelledby="rules-title">
+      <div class="section-tight shell grid gap-x-20 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
+          <h2 id="rules-title" class="text-[clamp(28px,3.2vw,42px)] font-extrabold leading-[1.05] tracking-[-0.042em] text-balance">What you can publish</h2>
+          <p class="mt-4 max-w-[440px] text-[17px] leading-[1.55]">Under the national guidelines of {NMC.date}. We help you do each of these well.</p>
+          <p class="mt-6"><a href={href(NMC.guide)} class="btn-primary px-6 py-3.5 text-[16px]">Read our guide</a></p>
+        </div>
+        <dl class="grid gap-x-10 sm:grid-cols-2">
+          {NMC.canDo.map((c) => (
+            <div class="border-t border-ink/25 py-4">
+              <dt class="text-[19px] font-bold tracking-[-0.02em]">{c.title}</dt>
+              <dd class="mt-1 text-[16.5px] leading-[1.5]">{c.text}</dd>
+            </div>
           ))}
-        </div>
-      </section>
-    )}
-  </article>
+        </dl>
+      </div>
+    </section>
+  )}
 
-  <FaqSection
-    {faqs}
-    label="Questions"
-    title="Asked about this service"
+  <FaqSection {faqs} title={`Questions about ${{ website: 'a new website', rebuild: 'replacing a website', gbp: 'your listing', seo: 'local SEO', care: 'website care', content: id === 'reel-editing' ? 'reels' : 'content' }[ask.offer]}`} />
+
+  {related.length > 0 && (
+    <section class="shell" aria-labelledby="related-title">
+      <div class="border-t border-line pt-9">
+        <h2 id="related-title" class="text-[22px] font-extrabold tracking-[-0.03em] text-ink">Often asked for together</h2>
+        <ul class="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((r) => (
+            <li>
+              <a href={href(`/services/${r.id}`)} class="prose-link text-[18px]">{r.data.navLabel} <span class="go" aria-hidden="true">→</span></a>
+              <p class="mt-1 max-w-[400px] text-[16px] leading-[1.5] text-body">{r.data.suits}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <CtaPanel
+    prefill={ask.prefill}
+    offer={ask.offer}
+    nextStep={isContent
+      ? id === 'reel-editing'
+        ? { label: 'Or see the monthly packages', href: '/services/healthcare-content#pricing' }
+        : { label: 'Or start with one reel', href: '/services/reel-editing' }
+      : { label: 'Or see the work first', href: '/work' }}
   />
-
-  <CtaPanel prefill={ask.prefill} offer={ask.offer} {nextStep} />
 </BaseLayout>

@@ -1,0 +1,62 @@
+---
+/**
+ * How many Google reviews a normal clinic has, city by city: CareInflow's own
+ * count (config/city-data.ts). A chart, a table and eight internal links in
+ * one, which is why it is a real <table> with bars drawn inside it: a screen
+ * reader hears city, reviews and websites, and a search engine reads the same.
+ *
+ * `highlight` marks one city, for that city's own page.
+ */
+import { CITY_COUNTS, COUNT_METHOD, websiteShare } from '@/config/city-data';
+import { href } from '@/lib/url';
+
+interface Props {
+  highlight?: string;
+  /** Rows link to the city pages. Off on nothing today; there for a print view. */
+  linked?: boolean;
+  class?: string;
+}
+const { highlight, linked = true, class: className } = Astro.props;
+const max = Math.max(...CITY_COUNTS.map((c) => c.medianReviews));
+---
+
+<div class={className}>
+  <table class="w-full border-collapse text-left">
+    <caption class="sr-only">Google reviews and websites of the usual clinic in eight cities of Gujarat</caption>
+    <thead>
+      <tr class="text-[15px] leading-[1.4] text-muted">
+        <th scope="col" class="w-[1%] whitespace-nowrap pb-3 pr-5 font-semibold sm:pr-8">City</th>
+        <th scope="col" class="pb-3 font-semibold">Reviews on the usual clinic</th>
+        <th scope="col" class="w-[1%] pb-3 pl-5 text-right font-semibold sm:whitespace-nowrap sm:pl-8">Link to a website</th>
+      </tr>
+    </thead>
+    <tbody>
+      {CITY_COUNTS.map((c) => {
+        const on = !highlight || highlight === c.city;
+        return (
+          <tr class="border-t border-line">
+            <th scope="row" class="whitespace-nowrap py-2.5 pr-5 text-[17px] font-bold tracking-[-0.015em] text-ink sm:pr-8 sm:text-[18px]">
+              {linked && c.city !== highlight ? (
+                <a href={href(`/areas/${c.city.toLowerCase()}`)} class="inline-flex min-h-[28px] items-center text-ink underline decoration-line-strong decoration-1 underline-offset-[5px] hover:decoration-surgical">{c.city}</a>
+              ) : (
+                c.city
+              )}
+            </th>
+            <td class="py-2.5">
+              <span class="flex items-center gap-3">
+                <span
+                  class:list={['block h-7 min-w-[4px] rounded-r-md sm:h-8', on ? 'bg-vivid' : 'bg-line']}
+                  style={`width:${((c.medianReviews / max) * 82).toFixed(1)}%`}
+                  aria-hidden="true"
+                ></span>
+                <span class:list={['text-[17px] font-extrabold tabular-nums tracking-[-0.02em] sm:text-[19px]', on ? 'text-ink' : 'text-muted']}>{c.medianReviews}</span>
+              </span>
+            </td>
+            <td class:list={['py-2.5 pl-5 text-right text-[17px] font-semibold tabular-nums sm:pl-8', on ? 'text-body-deep' : 'text-muted']}>{websiteShare(c)}%</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+  <p class="mt-4 max-w-[760px] text-[14px] leading-[1.55] text-muted">{COUNT_METHOD}</p>
+</div>

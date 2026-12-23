@@ -21,13 +21,20 @@ Every page should answer a real question that healthcare practice owners may sea
 
 Avoid keyword stuffing. Avoid repeating the same phrases unnaturally. Use natural language throughout.
 
-## Local SEO Strategy
+## Cities
 
-Optimize the website primarily for **North Gujarat**, with Rajkot as the single market outside it. Primary service areas:
+Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar and Anand are the priority (founder,
+2026-12-23), then Mehsana, Palanpur, Patan, Visnagar, Unjha, Kalol and Siddhpur.
+`BUSINESS.serviceAreas` is the list, and every name on it must have a page.
 
-Mehsana · Ahmedabad · Gandhinagar · Visnagar · Unjha · Patan · Kalol · Siddhpur · Palanpur · Rajkot (Saurashtra) · North Gujarat region
+We have one address, so Google Maps will not show us in Surat. What can rank there is an
+ordinary page that says something true about Surat. Each city page therefore starts from
+our own count of its clinics (`src/config/city-data.ts`) and says what we would do first.
+No page may read like its neighbour with the name swapped. See the `careinflow-city-page`
+skill.
 
-Service pages should naturally reference relevant service areas where appropriate. Location relevance should come from valuable content, not repetitive location stuffing.
+Nothing on the site or in `robots.txt` may block a search or AI crawler (founder,
+2026-12-23).
 
 ## Target Search Intent
 
@@ -124,4 +131,4 @@ The goal is a technically outstanding foundation for long-term organic growth. R
 
 ## Chosen Stack
 
-Astro 5 · TypeScript · Tailwind CSS v4 · React islands (only where needed) · MDX · Content Collections · built-in image optimization. Static output; optimized for Cloudflare Pages; mirrored to GitHub Pages via Actions workflow (`jaidevjethi/careinflow-website`).
+Astro 5 · TypeScript · Tailwind CSS v4 · MDX · Content Collections · built-in image optimization. Static output; optimized for Cloudflare Pages; mirrored to GitHub Pages via Actions workflow (`jaidevjethi/careinflow-website`).

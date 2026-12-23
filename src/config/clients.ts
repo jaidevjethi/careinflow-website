@@ -46,8 +46,10 @@ export const CLIENTS: Client[] = [
     id: 'pramukh-dental',
     name: 'Pramukh Multispeciality Dental Clinic',
     place: 'Mehsana',
-    pillar: 'Website + Google',
-    work: "The clinic's website, in English and Gujarati, and its Google Business Profile.",
+    // The website, and no more than that here. Widen it, here and in the case
+    // study together, only with the client's agreement.
+    pillar: 'Website',
+    work: "The clinic's website, designed, written and built in English and Gujarati.",
     accent: 'web',
     websiteBuild: true,
     url: 'https://pramukhdentalclinic.com',

@@ -1,0 +1,197 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHead from '@/components/SectionHead.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import CtaPanel from '@/components/CtaPanel.astro';
+import phoneGu from '@/assets/work/pramukh-emergency-phone-gu.webp';
+import phoneEn from '@/assets/work/pramukh-emergency-phone-en.webp';
+import { BUSINESS, whatsappFor } from '@/config/site';
+import { getFaqsFor } from '@/lib/faqs';
+import { href } from '@/lib/url';
+import {
+  graph,
+  organizationSchema,
+  webSiteSchema,
+  webPageSchema,
+  breadcrumbSchema,
+  serviceSchema,
+  faqSchema,
+} from '@/lib/schema';
+
+const title = 'Websites & Reels for Clinics Outside India | CareInflow';
+const description =
+  'A healthcare-only studio in Gujarat for practices abroad: websites, reels and posts in English, Gujarati and Hindi, run in writing across time zones.';
+
+const faqs = await getFaqsFor('international');
+
+const schema = graph(
+  organizationSchema(),
+  webSiteSchema(),
+  webPageSchema({ path: '/international', title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Practices outside India', path: '/international' },
+  ]),
+  {
+    ...serviceSchema({
+      id: 'international',
+      name: 'Healthcare websites and content for practices outside India',
+      description,
+      path: '/international',
+    }),
+    areaServed: ['United Kingdom', 'United Arab Emirates', 'United States', 'Canada', 'Kenya', 'Australia'].map((name) => ({
+      '@type': 'Country',
+      name,
+    })),
+  },
+  faqSchema(faqs),
+);
+
+/*
+ * Our hours in their time, worked out from site.ts and never typed, so a
+ * change of hours cannot leave this table wrong. Fixed UTC offsets in January;
+ * the note under the table covers summer time.
+ */
+const IST = 5.5;
+const toHours = (t: string) => {
+  const [h, m] = t.split(':').map(Number);
+  return h! + m! / 60;
+};
+const opens = toHours(BUSINESS.hours.opens);
+const closes = toHours(BUSINESS.hours.closes);
+const clock = (h: number) => {
+  const x = ((h % 24) + 24) % 24;
+  const hh = Math.floor(x);
+  const mm = Math.round((x - hh) * 60);
+  return `${hh % 12 || 12}${mm ? `:${String(mm).padStart(2, '0')}` : ''}${hh < 12 ? 'am' : 'pm'}`;
+};
+const zones = [
+  { place: 'Nairobi', offset: 3 },
+  { place: 'Dubai', offset: 4 },
+  { place: 'London', offset: 0 },
+  { place: 'New York and Toronto', offset: -5 },
+  { place: 'Sydney', offset: 11 },
+].map((z) => {
+  const from = opens - IST + z.offset;
+  const to = closes - IST + z.offset;
+  // Each bar is drawn on a midnight-to-midnight day; one that runs past
+  // midnight is drawn in two parts.
+  const a = ((from % 24) + 24) % 24;
+  const b = a + (to - from);
+  const parts = b <= 24 ? [[a, b]] : [[a, 24], [0, b - 24]];
+  return { ...z, label: `${clock(from)} to ${clock(to)}`, parts };
+});
+
+const works = [
+  { title: 'Websites', text: 'New ones, built from the ground up, on the domain you own. Spelling and tone for your country.', link: '/services/healthcare-websites' },
+  { title: 'Reels and posts', text: 'You record on your phone anywhere. We edit, caption and design. In English, Gujarati or Hindi.', link: '/services/healthcare-content' },
+  { title: 'Google Business Profile', text: 'The same listing, the same rules, in every country. We work as a manager on your account.', link: '/services/google-business-profile' },
+];
+---
+
+<BaseLayout {title} {description} path="/international" {schema} prefill="abroad">
+  <PageHero
+    title="Your practice is abroad. The work is the same."
+    lede="We design websites and content only for healthcare. Everything runs in writing, so a different time zone changes very little. If your patients speak Gujarati or Hindi at home, we can write to them in it."
+  >
+    <p class="mt-8"><a href={whatsappFor('abroad')} rel="noopener" class="btn-whatsapp px-6 py-4 text-[17px]">Get a written quote</a></p>
+    <figure slot="aside" class="m-0">
+      <div class="grid grid-cols-2 gap-3 sm:gap-4">
+        <Image src={phoneEn} alt="A dental clinic’s emergency page on a phone, in English." widths={[200, 320, 480]} sizes="(min-width: 1024px) 230px, 44vw" loading="eager" fetchpriority="high" class="block h-auto w-full rounded-[22px]" />
+        <Image src={phoneGu} alt="The same page on a phone, in Gujarati." widths={[200, 320, 480]} sizes="(min-width: 1024px) 230px, 44vw" loading="eager" class="mt-[12%] block h-auto w-full rounded-[22px]" />
+      </div>
+      <figcaption class="mt-3.5 text-[14.5px] leading-[1.5] text-panel-text-dim">One page, written twice. From a client website in Gujarat.</figcaption>
+    </figure>
+  </PageHero>
+
+  <section class="bg-surface" aria-labelledby="time-title">
+    <div class="section shell grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <SectionHead
+        id="time-title"
+        title="Our working day, on your clock"
+        lede="Write whenever it suits you. This is when an answer usually comes back, Monday to Friday."
+      />
+      <div>
+        <ul class="tz">
+          {zones.map((z) => (
+            <li>
+              <p class="flex flex-wrap items-baseline justify-between gap-x-6">
+                <span class="text-[18px] font-bold tracking-[-0.018em] text-ink">{z.place}</span>
+                <span class="text-[17px] tabular-nums text-body-deep">{z.label}</span>
+              </p>
+              <span class="tz-day" aria-hidden="true">
+                {z.parts.map(([a, b]) => <i style={`left:${((a! / 24) * 100).toFixed(2)}%;width:${(((b! - a!) / 24) * 100).toFixed(2)}%`}></i>)}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 flex justify-between text-[14px] text-muted" aria-hidden="true"><span>Midnight</span><span>Noon</span><span>Midnight</span></p>
+        <p class="mt-3 text-[15px] leading-[1.55] text-muted">Times in January. In London, New York and Toronto they are an hour later in summer. In Sydney they are an hour earlier in winter there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-powder" aria-labelledby="what-title">
+    <div class="section shell">
+      <SectionHead wide id="what-title" title="What works well from here" />
+      <ul class="mt-9 grid gap-x-12 gap-y-8 lg:grid-cols-3">
+        {works.map((w) => (
+          <li class="border-t-2 border-ink pt-5">
+            <h3 class="text-[24px] font-extrabold tracking-[-0.035em] text-ink">{w.title}</h3>
+            <p class="mt-2 text-[17px] leading-[1.55] text-body-deep">{w.text}</p>
+            <p class="mt-3"><a href={href(w.link)} class="prose-link text-[16.5px]">What is included <span class="go" aria-hidden="true">→</span></a></p>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-14 grid gap-x-16 gap-y-10 lg:grid-cols-2">
+        <div>
+          <h3 class="text-[24px] font-extrabold tracking-[-0.035em] text-ink">What we need from you</h3>
+          <ul class="mt-4 text-[17px] leading-[1.55] text-body-deep">
+            {[
+              'The advertising rules your regulator sets, or the name of the regulator',
+              'Somebody clinical who approves each page before it goes live',
+              'Photographs you own, or a photographer who can follow our list',
+            ].map((t) => <li class="border-t border-line-strong/60 py-3.5">{t}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-[24px] font-extrabold tracking-[-0.035em] text-ink">What we do not do</h3>
+          <ul class="mt-4 text-[17px] leading-[1.55] text-body-deep">
+            {[
+              'Handle, store or ask for patient records, in any country',
+              'Give legal advice about advertising or privacy law',
+              'Repair or maintain a website somebody else built',
+            ].map((t) => <li class="border-t border-line-strong/60 py-3.5">{t}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection {faqs} title="Questions from outside India" />
+  <CtaPanel offer="abroad" nextStep={{ label: 'Or see the work first', href: '/work' }} />
+</BaseLayout>
+
+<style>
+  .tz {
+    display: grid;
+    gap: 18px;
+  }
+  .tz-day {
+    position: relative;
+    display: block;
+    height: 18px;
+    margin-top: 8px;
+    border-radius: 9px;
+    background: var(--color-powder);
+    overflow: hidden;
+  }
+  .tz-day i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--color-vivid);
+  }
+</style>

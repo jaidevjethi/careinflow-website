@@ -28,102 +28,89 @@ const schema = graph(
 
 <BaseLayout {title} {description} path="/privacy" {schema}>
   <PageHero
-    compact
-    label="Privacy"
-    title="We record how the site is used, not who you are."
-    lede="Written in plain language rather than legal boilerplate, because a note nobody can read is not a disclosure. It is short because there is genuinely very little to disclose."
+    title="What this website records, and what it does not."
+    lede="In plain language, because a note nobody can read tells nobody anything."
   />
 
-  <div class="border-t border-hairline bg-surface">
+  <div class="bg-surface">
     <div class="section shell">
-      <div class="prose-ci">
-        <h2>What does this website collect?</h2>
+      <div class="prose-ci mx-auto">
+        <h2>The short version</h2>
+        <ul>
+          <li>We do not ask for, receive or store patient information.</li>
+          <li>No form on this site sends anything to us. The message helper and the calculator work inside your browser and open WhatsApp with a message you can read first.</li>
+          <li>We use Microsoft Clarity to see how pages are used. It does not tell us who you are.</li>
+          <li>We do not run advertising trackers, and we have no mailing list.</li>
+        </ul>
+
+        <h2>How we see which pages work</h2>
         <p>
-          Two things, and one of them is new. The pages are static files served
-          from a hosting provider which, like every web host, keeps standard
-          technical logs such as IP addresses for security and operations. That
-          part has not changed, and it is not ours to read.
+          Microsoft Clarity records how pages are used: where people click, how
+          far they scroll, where they stop. We see it as heatmaps and as
+          recordings of visits with no name attached. We also count a few
+          actions by name, such as "WhatsApp button pressed" or "calculator
+          used". We never record what a message says, a clinic’s name or a phone
+          number, and the parts of this site where you can type are masked.
         </p>
         <p>
-          The new part is Microsoft Clarity, added in August 2026. It records
-          how this site gets used — where a page was clicked, how far it was
-          scrolled, where someone stopped reading — and shows it back to us as
-          heatmaps and anonymous session recordings. We added it because page
-          design is what we sell, and guessing at which parts of our own pages
-          work is a poor way to do that. Microsoft receives what it records as
-          well as us, and holds it under their privacy statement.
+          Clarity sets two cookies on this site, _clck and _clsk, to recognise a
+          returning browser and to join the pages of one visit together.
+          Microsoft may set others on its own domains, such as CLID and MUID,
+          which it also uses for its own products, including advertising. What
+          it receives is held under
+          {' '}<a href="https://www.microsoft.com/privacy/privacystatement" rel="noopener">Microsoft’s privacy statement</a>.
+          We do not ask visitors for cookie consent, and Microsoft says that for
+          visitors in the European Economic Area, the United Kingdom and
+          Switzerland, Clarity then runs without cookies.
         </p>
         <p>
-          What it does not collect is you. There are no forms anywhere on this
-          site — WhatsApp, the phone and a booking link are the three ways to
-          reach us, and the booking link opens someone else's page in a tab of
-          its own — so there is nothing typed here for it to capture. It records
-          no name, no email address and no phone number, and gives us no way to
-          tell whose session we are watching. It sets two cookies on this
-          domain, named _clck and _clsk, whose only job is to tell one visit
-          apart from the next.
+          If you would rather not be recorded at all, a content blocker or a
+          browser with tracking protection stops Clarity loading. Every page
+          works the same without it.
         </p>
         <p>
-          If you would rather not be recorded, most content blockers and any
-          browser with tracking protection switched on will stop it loading at
-          all. Every page here works the same way without it.
+          Our hosting company, like every other, also keeps ordinary technical
+          logs, such as IP addresses, for security.
+        </p>
+
+        <h2>When you write to us</h2>
+        <p>
+          WhatsApp and the phone reach one person at one number. We receive your
+          number and what you send, use it to reply and to do the work, and do
+          not sell or share it. WhatsApp itself is run by Meta, under Meta’s own
+          terms. Please do not send us patients’ names, reports or photographs.
         </p>
         <p>
-          Two other things on this site are not ours, and both are described
-          below: the Google Map in the footer, and the booking link.
-        </p>
-        <h2>What happens when you contact us?</h2>
-        <p>
-          WhatsApp and the phone both run through one number. When you message
-          or call, we receive your number and what you send. We use it to reply
-          and, if you engage us, to do the work. We do not sell it, share it,
-          or add you to a mailing list. There is no mailing list.
+          The <a href={BOOKING_URL} rel="noopener">booking link</a> opens
+          Calendly in a new tab. What you enter there is held by Calendly under
+          its own policy, and reaches us. Nothing from Calendly loads on this
+          site.
         </p>
         <p>
-          There is one third-party embed on this site, and it is worth naming.
-          The footer of every page carries a Google Map showing where the
-          studio is. It is set to load lazily and it sits several screens below
-          the fold, so nothing is requested from Google until you scroll near
-          it — but when you do, Google receives that request and may set its
-          own cookies, in the way it does on any page carrying a map. It is not
-          analytics: we get no report from it and learn nothing about you
-          through it. If you would rather it never loaded, a browser that
-          blocks third-party frames will stop it, and the address, the hours
-          and the directions link beside it all still work.
+          If you want your messages with us deleted, ask, and we will delete
+          them and tell you when it is done.
         </p>
+
+        <h2>The map on the contact page</h2>
         <p>
-          The third contact route is worth being clear about, because it is the
-          other place a third party is involved. The
-          {' '}<a href={BOOKING_URL} rel="noopener">booking link</a> opens
-          Calendly, a scheduling service we do not run, in a tab of its own.
-          Whatever you give it — usually a name, an email address and a time —
-          is held by Calendly under their privacy policy as well as reaching us.
-          It is a link, not an embed: nothing from Calendly loads on this site
-          unless you choose to go there, and nothing of theirs runs on the page
-          you are reading. If you would rather not use it, WhatsApp reaches the
-          same person.
+          The <a href={href('/contact')}>contact page</a> shows our studio on a
+          Google Map. It loads only when you scroll near it. When it does, Google
+          receives the request and may set its own cookies. No other page here
+          loads anything from Google.
         </p>
+
+        <h2>Work we do for clinics</h2>
         <p>
-          If you would like your contact history deleted, message us and we
-          will delete it and confirm.
+          When we look after a Google listing we see public reviews. The replies
+          we draft never confirm that somebody was a patient or mention their
+          treatment. We do not need access to patient records for anything we do,
+          and we do not accept it.
         </p>
-        <h2>Client work and patient privacy</h2>
-        <p>
-          When we manage a practice's online presence, we sometimes see
-          patient-authored content such as public reviews. We treat it with
-          the care healthcare deserves: review replies we draft never confirm
-          or reveal details of anyone's treatment, and we never request
-          access to patient records. We do not need them for anything we do.
-        </p>
+
         <h2>Questions</h2>
         <p>
-          Ask us directly on {BUSINESS.phoneDisplay}, by
-          {' '}<a href={WHATSAPP_URL} rel="noopener" class="link-whatsapp">WhatsApp</a> or
-          {' '}<a href={`tel:${BUSINESS.phone}`} class="prose-link">phone</a>. This note
-          was last updated in August 2026 and changes only when our practices do.
-          If anything here is unclear, our
-          {' '}<a href={href('/contact')} class="prose-link">contact page</a> says what
-          happens after you get in touch.
+          Ask on <a href={WHATSAPP_URL} rel="noopener" class="link-whatsapp">WhatsApp</a> or
+          call {BUSINESS.phoneDisplay}. Last updated on 23 December 2026.
         </p>
       </div>
     </div>

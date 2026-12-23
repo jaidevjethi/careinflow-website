@@ -1,125 +1,64 @@
 ---
 name: careinflow-review
-description: How to judge and iterate on the CareInflow website — the visitor to judge as, an honest rating rubric, and the change-check-capture-judge-fix loop. Use for any request to review, rate, critique, audit or check how the site looks, and after any substantive change to a page, before reporting it done.
+description: How to judge and improve the CareInflow website: who to judge as, what to check, how to score without flattery, and the loop to run before calling a change done. Use for any request to review, rate, critique, audit or check the site, and after any real change to a page.
 ---
 
-# Judging CareInflow honestly, and looping until it is right
+# Reviewing the CareInflow website
 
-This applies to **every** task in this repo, not only tasks that say "review".
-A change is not finished when the diff compiles. It is finished when a visitor
-would be better off for it, and that is a judgement someone has to actually make
-by looking at the rendered page.
+## Judge as these people, one at a time
 
-## Judge as the buyer, not as the builder
+Write down what each would say, then fix the worst thing. Do not blend them into one opinion.
 
-Not a designer. Not an engineer. Not someone who has read the design system.
+| Who | Reads on | Wants to know |
+|---|---|---|
+| **A clinic owner in Surat** | a phone, between patients | What do you make, what does it cost, is it any good? Ninety seconds |
+| **A hospital administrator in Ahmedabad** | a computer, comparing three | Can one person do this? What is excluded? Who do I hold to it? |
+| **A doctor who posts reels** | Instagram's browser | Will this get me into trouble? What do I send? |
+| **A practice with an old website** | either | My domain, my email, my place on Google |
+| **An NRI family's doctor in Leicester** | a phone | Does this work from here? |
+| **A competitor** | either | Which claim can I prove false? |
+| **Google and an AI assistant** | the source | What is this page about, what does it know that others do not? |
 
-> A clinic owner in Mehsana. Runs a four-chair dental practice or a small
-> physio setup. Has never heard of CareInflow. Is between patients, on a
-> mid-range Android, on mobile data. Has been burned by one agency already and
-> is mildly sceptical of all of them. Cares about patients walking in, not
-> about Lighthouse scores.
-
-Every rating is that person's reaction. Ask their questions, in their words:
-
-1. In five seconds, do I know what this company does and who it is for?
-2. Is the first thing my eye lands on the thing they want me to do next?
-3. Does this look more expensive than I would pay, or less?
-4. Is there a number here I cannot check, or a claim I would have to take on trust?
-5. Do I know what happens if I message them, and what it costs?
-6. Would I send this link to another doctor?
-
-If a change does not improve an answer to one of those, it is decoration.
-
-## Rating, without flattering
-
-Score out of 10: **clarity**, **visual hierarchy**, **premium feel**, **trust**,
-**conversion path**, **does it look designed**.
-
-- Never round up to be encouraging. A 6 is a 6. Most work is a 6.
-- Lead with the single worst thing, not with what is working.
-- Never give a number without having looked at the rendered page. Reading the
-  source tells you what was intended, not what shipped.
-- Say "I did not check that" rather than phrasing an assumption so it sounds
-  verified. A confident wrong rating is worse than an admitted gap.
-- Rate the thing in front of you, not the plan for it. Half-built is a low
-  score, however good the intention.
-- When the user pushes back on a rating, re-look before re-rating. Do not
-  revise a number just because they disagreed, and do not defend one that the
-  evidence does not support.
+The first question is always: **after five seconds, what does this person think the page is, and
+what would they press?**
 
 ## The loop
 
-```
-change → astro check + price guard → build → capture → judge → fix the worst thing → repeat
-```
+1. `npm run build && npm run verify`. Verify covers prices, areas, titles, links, places inside
+   pages, retired promises, and the tests for the calculator and the messages.
+2. `npx astro preview --port 4322`, then `npm run qa`: every page at five widths, then every
+   control used as a visitor would. Set `AXE` to an `axe.min.js` for the accessibility pass.
+3. **Look.** Capture the page at 390 and 1440 and open the pictures. Passing checks means nothing
+   banned was measured. It does not mean the page is good.
+4. Write the three worst things. Fix them. Go to 1.
 
-Run it until a full pass turns up nothing that would change a visitor's
-decision. Not until the diff feels big enough, and not until you are tired of
-looking. If a pass finds three things, fix them and go round again; the fix for
-one problem regularly creates the next.
+Never report from step 2 alone.
 
-**Gate on exit codes.**
+## What to look for
 
-```bash
-npx astro check > /tmp/c.log 2>&1; echo "check: $?"
-```
+- The heaviest thing on the screen is the thing you want read or pressed first.
+- Every heading could be understood by somebody who reads only headings.
+- One real thing on every screen or two: a client's page, a post, a number, a price.
+- Nothing said twice on one page. Nothing said on every page that only one needs.
+- Words a doctor's receptionist would use.
+- On a phone: the first button without scrolling, nothing sideways, and how many screens long it
+  is. Over sixteen needs a reason.
+- Gujarati is written, not translated, and marked `lang="gu"`.
 
-Grepping output for the word "error" has produced a green report over 29 real
-type errors in this repo. Read `$?`.
+## Scoring
 
-Then `npm run build` and `node scripts/check-prices.mjs`, both on exit code.
+Out of ten, against the best site you know for that job, not against last week's.
+**7 is good. 8 is hard. 9 needs proof as strong as the design.**
 
-## Looking at it properly
+- Trust and proof cannot pass 7 on design alone. They need case studies and clients' own words.
+- Results score nothing until they are measured. "It should convert" is not a score.
+- If you changed the page yourself, take one off and say why it might deserve less.
 
-Reading the HTML is not looking at it. Capture and open the image.
+## Two rules
 
-**Full-page capture** — Chrome headless against the built output:
+**Say what was checked and what was not.** If a step was skipped, name it. "I built it" never
+means "I looked at it".
 
-```bash
-"C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu \
-  --hide-scrollbars --user-data-dir="$TMP/ci-shot" --window-size=1440,8000 \
-  --virtual-time-budget=9000 --screenshot="out.png" "http://127.0.0.1:4399/"
-```
-
-Serve `dist/` on a spare port first. Chrome on Windows will not open a window
-narrower than about 500px — ask for 430 and it lays out at 500 and crops the
-screenshot back, silently slicing the right edge off. Capture phones at 500.
-
-**The squint test.** Downscale the capture to about 300px wide and back up with
-`NEAREST`. No text is legible, so what is left is pure visual weight. That is
-the heat map. The heaviest thing on the page must be the thing you want clicked
-or read first. This is how the homepage's dark "AI answer" card was caught
-out-shouting the two cards that actually sell.
-
-**Prove the click target.** `elementFromPoint` at the corners of a card tells
-you whether the whole card is really clickable or only the words look like it.
-Scroll with `behavior: 'instant'` first — this site sets `scroll-behavior:
-smooth`, so `scrollIntoView` returns before the rect has moved and every probe
-comes back `null`.
-
-**Measure colour, never eyeball it.** Contrast, and the separation between two
-section grounds, are arithmetic. Compute them. Two neutrals that look different
-in your head can be 1.06 apart, which is invisible.
-
-## Two rules that are not negotiable
-
-**Judge the deployed site.** Local `dist/` proves the build. It does not prove
-the deploy. Push, wait for the Actions run to report `success`, then look at
-`https://careinflow.com` (or the Pages mirror) before saying it is done. A dev
-server that was started from another directory has served stale HTML in this
-repo more than once.
-
-**Report what was actually verified.** If tests failed, say so with the output.
-If a step was skipped, say which. If something is done and checked, say it
-plainly with no hedging. Never let "I built it" imply "I looked at it".
-
-## What counts as finished
-
-- Nothing on the page contradicts [careinflow-voice](../careinflow-voice/SKILL.md):
-  no buzzwords, no urgency, no invented numbers, no em dashes.
-- Nothing contradicts [careinflow-design](../careinflow-design/SKILL.md):
-  midnight only as hero, one section, CTA and footer; one easing; one shadow.
-- Every price traces to `src/config/pricing.ts` and the guard passes.
-- No element crosses the viewport at 320px or at 1440px.
-- Every claim on the page is one a sceptical doctor could check.
+**Pushing `master` publishes the website.** Cloudflare deploys it by itself, and any other pushed
+branch gets a public address of its own. Neither happens without the founder saying so for that
+change. After it does, look at `https://www.careinflow.com`, not at the local copy.

@@ -1,11 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
+import CanPublish from '@/components/guide/CanPublish.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
 import { href } from '@/lib/url';
-import { topicAccent } from '@/lib/accents';
 import {
   graph,
   organizationSchema,
@@ -15,21 +14,18 @@ import {
   itemListSchema,
 } from '@/lib/schema';
 
-const title = 'Clinic Website & Local SEO Guides for Doctors';
+const title = 'Guides for Doctors: Websites, Google & Instagram | CareInflow';
 const description =
-  'Plain-language guides: how patients choose clinics online, Google Business Profile, local SEO in North Gujarat, and website speed.';
+  'Plain guides for doctors and clinics: what the 2026 NMC rules let you publish, Google Business Profile, local SEO, reviews, reels and what a website needs.';
 
 const resources = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
+const lead = resources.find((r) => r.id === 'nmc-advertising-guidelines')!;
 
-const topicLabels: Record<string, string> = {
-  patients: 'Patient behaviour',
-  'google-business-profile': 'Google Business Profile',
-  websites: 'Websites',
-  'local-seo': 'Local SEO',
-  performance: 'Performance',
-  content: 'Healthcare content',
-  strategy: 'Where to start',
-};
+const groups = [
+  { title: 'Being found', topics: ['local-seo', 'google-business-profile'] },
+  { title: 'Being chosen', topics: ['patients', 'websites', 'performance'] },
+  { title: 'Where to begin, and what to post', topics: ['strategy', 'content'] },
+].map((g) => ({ ...g, items: resources.filter((r) => r.id !== lead.id && g.topics.includes(r.data.topic)) }));
 
 const schema = graph(
   organizationSchema(),
@@ -41,61 +37,45 @@ const schema = graph(
   ]),
   itemListSchema({
     path: '/resources',
-    name: 'Guides for clinic owners',
+    name: 'Guides for doctors and clinics',
     items: resources.map((r) => ({ name: r.data.title, path: `/resources/${r.id}` })),
   }),
 );
-
-const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 ---
 
 <BaseLayout {title} {description} path="/resources" {schema}>
   <PageHero
-    label="Resources"
-    title="Guides for clinic owners: what we know, written down."
-    lede="No gated PDFs, no email capture, just plain-language guides to how patients find and judge a practice online. Read them, apply them yourself, or ask us to. All three are fine outcomes."
-    stats={[
-      { value: String(resources.length), caption: 'guides, free to read' },
-      { value: '0', caption: 'gated downloads' },
-      { value: '0', caption: 'email capture forms' },
-    ]}
-  />
+    title={lead.data.title}
+    lede="On 6 October 2026 the rules on advertising by doctors changed. We read the notice and wrote down what it leaves open to you: twenty ideas, with the clause behind each."
+  >
+    <p class="mt-8"><a href={href(`/resources/${lead.id}`)} class="btn-accent px-6 py-4 text-[17px]">Read the guide</a></p>
+    <CanPublish slot="aside" />
+  </PageHero>
 
-  <section class="band-mist" aria-label="Articles">
-    <div class="section shell reveal-group grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-      {resources.map((r) => (
-        <a
-          href={href(`/resources/${r.id}`)}
-          class="card-hover flex flex-col overflow-hidden rounded-3xl border border-line bg-canvas hover:no-underline"
-        >
-          {r.data.image && (
-            <div class="card-media border-b border-line">
-              <Image
-                src={r.data.image}
-                alt={r.data.imageAlt ?? ''}
-                widths={[420, 840]}
-                sizes="(min-width: 1280px) 420px, 92vw"
-                loading="lazy"
-                class="aspect-[16/9] w-full object-cover"
-              />
-            </div>
-          )}
-          <div class:list={['flex items-center justify-between gap-3 px-7 py-5', topicAccent(r.data.topic).tint]}>
-            <span class:list={['label-mono', topicAccent(r.data.topic).text]}>{topicLabels[r.data.topic]}</span>
-            <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{r.data.minutesRead} min</span>
-          </div>
-          <span class:list={['accent-bar block h-1 w-full', topicAccent(r.data.topic).bar]} aria-hidden="true"></span>
-          <div class="flex flex-1 flex-col p-7">
-          <h2 class="text-[20px] font-extrabold leading-[1.2] tracking-[-0.025em] text-ink">{r.data.title}</h2>
-          <p class="mt-3 text-[15px] leading-[1.6] text-body">{r.data.description}</p>
-          <p class="mt-auto pt-5 font-mono text-[11px] uppercase tracking-[0.08em] text-faint">
-            {dateFmt.format(r.data.publishDate)}
-          </p>
-          </div>
-        </a>
-      ))}
+  <section class="bg-surface" aria-labelledby="all-title">
+    <div class="section shell">
+      <h2 id="all-title" class="text-[clamp(30px,3.7vw,50px)] font-extrabold leading-[1.05] tracking-[-0.042em] text-ink">All our guides</h2>
+      <p class="mt-4 max-w-[640px] text-[18px] leading-[1.6] text-body">Free to read, with nothing to sign up for. Follow them yourself, hand them to your reception, or ask us to do it.</p>
+      <div class="mt-12 grid gap-14">
+        {groups.map((g) => (
+          <section class="grid gap-x-16 gap-y-4 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+            <h3 class="text-[24px] font-extrabold leading-[1.2] tracking-[-0.035em] text-surgical">{g.title}</h3>
+            <ul>
+              {g.items.map((r) => (
+                <li class="border-t border-line py-6">
+                  <h4 class="text-[21px] font-extrabold leading-[1.25] tracking-[-0.03em]">
+                    <a href={href(`/resources/${r.id}`)} class="text-ink hover:underline hover:underline-offset-4">{r.data.title}</a>
+                  </h4>
+                  <p class="mt-1.5 max-w-[640px] text-[17px] leading-[1.55] text-body">{r.data.description}</p>
+                  <p class="mt-1.5 text-[15px] text-muted">{r.data.minutesRead} minutes</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </div>
   </section>
 
-  <CtaPanel />
+  <CtaPanel offer="review" nextStep={{ label: 'Or see what we do', href: '/services' }} />
 </BaseLayout>

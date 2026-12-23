@@ -111,6 +111,13 @@ description, landing URL — prepare and send the image files, and give the
   not have. A rating in markup that a visitor cannot see is fabrication however
   common it is.
 - **Ranking guarantees.** Nobody can honestly make one.
+- **"Get every patient to leave a review", for a doctor in India.** Since 6 October 2026 a
+  doctor on the medical register may not request or share reviews for promotion on social media
+  (NMC guidelines, 3.2). The notice does not name Google, and it has not been clarified. Tell
+  the client to ask their council. Answering reviews well is open to everybody. Dentists and
+  physiotherapists have their own councils. See the `careinflow-business-rules` skill.
+- **Filling in the questions and answers.** Google has been replacing that section with an AI
+  "Ask" button that answers from the listing, the website and the reviews. Put the facts there.
 - **Neighbourhood and landmark pages** that are one page rewritten with the place
   name swapped. That is a doorway page. A location page must say something the
   others do not or it is worse than not existing.
@@ -118,8 +125,8 @@ description, landing URL — prepare and send the image files, and give the
 ## Images: check every one before it goes on a live listing
 
 Marketing image libraries are full of invented clinics, invented staff and
-fabricated metrics. On the site they usually sit behind an ILLUSTRATIVE label. A
-Business Profile card has no such label.
+fabricated metrics. In this repo, everything in `src/assets/editorial` and
+`src/assets/mockups` was made by an image model and none of it may go on a listing.
 
 **Open and look at every image before uploading.** Reject any that contains:
 

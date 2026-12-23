@@ -1,401 +1,547 @@
 ---
 /**
- * Price estimator.
+ * The price calculator.
  *
- * Three rules it has to keep:
+ * It asks where the practice is starting from before it asks anything else,
+ * because that decides what CareInflow can do for it: a website somebody else
+ * built can be replaced or left alone, never repaired (config/policy.ts). The
+ * rules and the arithmetic live in lib/estimate.ts, with no interface in them,
+ * and scripts/estimate.test.mjs checks the combinations.
  *
- * 1. Every rate comes from `src/config/pricing.ts`. They are serialised into
- *    the JSON block below and read back by the script, so this component
- *    cannot invent a figure and the price guard still covers the whole site.
- *    (They used to arrive via `define:vars`, which forces `is:inline` and so
- *    forced `'unsafe-inline'` into the site's script-src. A data island costs
- *    nothing and lets the header drop it.)
- * 2. It produces an estimate, never a quote. The studio's whole position is
- *    that the real number is fixed in writing after the free review, so the
- *    output says so and the action underneath it is the WhatsApp message.
- * 3. Hand-written JavaScript, about 2KB, no framework. Without it the fieldsets
- *    still render and the published price list is directly below, so nobody
- *    loses access to a number.
+ * Four things it must keep doing:
+ *
+ * 1. Every figure comes from pricing.ts, through estimate-rates.ts and the
+ *    JSON block at the bottom. Nothing is typed here.
+ * 2. Nothing monthly is chosen for the visitor. The one before this opened
+ *    with the monthly plan already ticked.
+ * 3. Work with no published price is listed as quoted, and money paid to
+ *    another company is listed apart. Neither is ever shown as zero or free.
+ * 4. It arrives with its first answer already in the page, so nothing jumps.
+ *    Without scripts it is hidden, and the visitor gets a sentence and the
+ *    price lists on the rest of the page.
  */
-import { BUILDS, CONTENT_PACKAGES, GOOGLE_CARE, ONE_TIME_ITEMS, PLANS, PRICE_PREFIX, rupees } from '@/config/pricing';
+import {
+  BUILDS,
+  CONTENT_INTRO_MONTHS,
+  CONTENT_PACKAGES,
+  GOOGLE_CARE,
+  LISTING_CARE,
+  WEBSITE_CARE,
+  packageLabel,
+  rupees,
+} from '@/config/pricing';
 import { WHATSAPP_URL } from '@/config/site';
+import { ALLOWED, MAX_EXTRA_PAGES, estimate, estimateMessage } from '@/lib/estimate';
+import { ESTIMATE_RATES } from '@/lib/estimate-rates';
 
-const extraPage = ONE_TIME_ITEMS.find((i) => i.item.startsWith('Extra treatment'))!;
-const gujarati = ONE_TIME_ITEMS.find((i) => i.item.startsWith('Gujarati version'))!;
-const gbpRebuild = ONE_TIME_ITEMS.find((i) => i.item.startsWith('Google Business Profile rebuild'))!;
-const takeover = ONE_TIME_ITEMS.find((i) => i.item.startsWith('Website takeover audit'))!;
-
-/** Everything the script needs, straight from the config. */
-const rates = {
-  builds: Object.fromEntries(BUILDS.map((b) => [b.id, b.from])),
-  plans: Object.fromEntries(PLANS.filter((p) => p.monthly).map((p) => [p.id, p.monthly])),
-  content: Object.fromEntries(CONTENT_PACKAGES.map((p) => [p.id, p.monthly])),
-  extraPage: extraPage.price,
-  gujarati: gujarati.price,
-  gbpRebuild: gbpRebuild.price,
-  takeover: takeover.price,
-  whatsapp: WHATSAPP_URL,
-};
-
-const buildOptions = [
-  ...BUILDS.map((b) => ({
-    value: b.id,
-    label: b.name,
-    // The custom package has a floor, so the note says so rather than
-    // implying the estimate lands anywhere near the final figure.
-    note: b.custom ? `${b.pages} — quoted, this is the floor` : b.pages,
-    price: b.from,
-  })),
-  { value: 'none', label: 'I already have a website', note: 'Keep it, and we work on what it does', price: 0 },
+const situations = [
+  { value: 'first', label: 'We need our first website', note: 'Or a new clinic is about to open.' },
+  { value: 'replace', label: 'We have a website and want a new one', note: 'You keep your domain. We build the new site from the ground up.' },
+  { value: 'no-website', label: 'We only want content, or help on Google', note: 'Your website stays as it is, whoever built it.' },
+  { value: 'our-site', label: 'CareInflow built our website', note: 'Add pages, content or monthly care.' },
 ];
 
-/*
- * Only the plans with a published figure. Website Care is priced to the site,
- * so an estimate cannot include it without inventing a number; a line under
- * the fieldset says so instead.
- */
-const planOptions = [
-  { value: 'none', label: 'Nothing monthly', note: 'Build only, and you manage it afterwards', price: 0 },
-  ...PLANS.filter((p) => p.monthly).map((p) => ({ value: p.id, label: p.name, note: p.summary, price: p.monthly ?? 0 })),
-];
+const none = { value: 'none', label: 'Not now', note: '', price: '' };
 
-/*
- * Content each month, at the regular price — the one that runs. The note
- * carries the introductory rate as a sentence with both figures in it, the
- * way every other place on the site states it.
- */
 const contentOptions = [
-  { value: 'none', label: 'No content', note: 'Websites and Google only', price: 0 },
+  none,
   ...CONTENT_PACKAGES.map((p) => ({
     value: p.id,
-    label: p.name,
-    note: `${p.reels} reels, ${p.posts} posts${p.carousels ? `, ${p.carousels} carousel${p.carousels > 1 ? 's' : ''}` : ''}. ${rupees(p.intro)} for your first three billed months, then ${rupees(p.monthly)}.`,
-    price: p.monthly,
+    label: packageLabel(p),
+    note: p.name,
+    price: `${rupees(p.monthly)} a month`,
   })),
 ];
+
+const careOptions = [
+  { ...none, label: 'Nothing monthly' },
+  { value: 'google', label: GOOGLE_CARE.name, note: 'Your listing, local search and small changes to the site.', price: `${rupees(GOOGLE_CARE.monthly)} a month` },
+  { value: 'website', label: WEBSITE_CARE.name, note: 'The website alone, kept current.', price: 'Quoted' },
+  { value: 'listing', label: LISTING_CARE.name, note: 'The Google side only. Your website is not touched.', price: 'Quoted' },
+];
+
+/*
+ * The first answer is worked out here, at build time, so the page arrives with
+ * the calculator already showing it and nothing moves when the script starts.
+ */
+const first = estimate(ESTIMATE_RATES, { situation: 'first' });
+const rules = ALLOWED.first;
+
+const data = { rates: ESTIMATE_RATES, whatsapp: WHATSAPP_URL, months: CONTENT_INTRO_MONTHS };
 ---
 
-<section id="estimate" class="section border-t border-hairline bg-canvas" aria-labelledby="estimator-title">
-  <div class="shell">
-    <div class="tick-rule mb-3.5" aria-hidden="true"></div>
-    <p class="label-mono mb-5 text-surgical">Work out a rough number</p>
-    <h2
-      id="estimator-title"
-      class="max-w-[760px] text-[clamp(26px,3.4vw,38px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-ink"
-    >
-      Build the shape of your practice and see where it lands
-    </h2>
-    <p class="mt-4 max-w-[640px] text-[16px] leading-[1.62] text-body">
-      This adds up the published prices on this page. It is an estimate against
-      the scope you pick, not a quote. Your real figure gets fixed in writing
-      after the free review, and it does not move unless the scope does.
-    </p>
+<section id="estimate" class="band-powder" aria-labelledby="estimator-title">
+  <div class="section shell">
+    <div class="max-w-[760px]">
+      <h2 id="estimator-title" class="text-[clamp(30px,3.7vw,50px)] font-extrabold leading-[1.05] tracking-[-0.04em] text-balance text-ink">
+        Work out your own price
+      </h2>
+      <p class="mt-5 max-w-[640px] text-[18px] leading-[1.6] text-body">
+        Pick what fits and the published prices add up beside it. It is a guide,
+        not a quote. Yours comes in writing.
+      </p>
+    </div>
 
-    <form
-      id="ci-estimator"
-      class="mt-11 grid items-start gap-6 lg:grid-cols-[1fr_380px] lg:gap-10"
-      novalidate
-    >
-      <div class="grid gap-5">
-        <fieldset class="rounded-3xl border border-line bg-surface p-7">
-          <legend class="label-mono px-1 text-faint" style="letter-spacing:0.12em">
-            The website
-          </legend>
-          <div class="mt-4 grid gap-2.5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-            {buildOptions.map((o, i) => (
-              <label
-                class:list={[
-                  'card-hover flex cursor-pointer items-start gap-x-3.5 rounded-2xl border border-line bg-canvas p-4 has-checked:border-surgical has-checked:bg-surgical-tint',
-                  o.value === 'none' && 'md:col-span-2 lg:col-span-1 xl:col-span-2',
-                ]}
-              >
-                <input
-                  type="radio"
-                  name="build"
-                  value={o.value}
-                  data-price={o.price}
-                  data-label={o.label}
-                  checked={i === 0}
-                  class="mt-1 size-4 shrink-0 accent-[var(--color-surgical)]"
-                />
-                <span class="min-w-0">
-                  <span class="block text-[16px] font-bold tracking-[-0.01em] text-ink">
-                    {o.label}
-                  </span>
-                  <span class="mt-0.5 block text-[14px] leading-[1.5] text-muted">{o.note}</span>
-                  <span class="mt-1.5 block font-mono text-[12px] text-surgical">
-                    {o.price ? `${PRICE_PREFIX} ${rupees(o.price)}` : 'no build'}
-                  </span>
-                </span>
+    <noscript>
+      <style is:inline>#estimator{display:none!important}</style>
+      <p class="mt-8 max-w-[640px] rounded-2xl bg-surface p-6 text-[17px] leading-[1.6] text-body-deep">
+        The calculator needs JavaScript, which is off in your browser. Every price
+        it uses is listed on this page, and we will add them up for you if you
+        message us.
+      </p>
+    </noscript>
+
+    <form id="estimator" class="est" novalidate>
+      <div class="grid gap-9">
+        <fieldset>
+          <legend>Where are you starting from?</legend>
+          <div class="est-options sm:grid-cols-2">
+            {situations.map((o, i) => (
+              <label class="choice">
+                <input type="radio" name="situation" value={o.value} checked={i === 0} />
+                <span><b>{o.label}</b><small>{o.note}</small></span>
               </label>
             ))}
           </div>
+        </fieldset>
 
-          <div class="mt-6 grid gap-4 border-t border-hairline pt-5 sm:grid-cols-2">
-            <label class="block">
-              <span class="block text-[15px] font-semibold text-body-deep">
-                Extra treatment pages
-              </span>
-              <span class="mt-0.5 block text-[14px] leading-[1.5] text-muted">
-                Beyond the pages included above, {rupees(extraPage.price)} each
-              </span>
-              <input
-                type="number"
-                name="extraPages"
-                min="0"
-                max="20"
-                value="0"
-                inputmode="numeric"
-                class="mt-2.5 w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-[16px] text-ink"
-              />
-            </label>
-            <label class="flex cursor-pointer items-start gap-3 self-end rounded-xl border border-line bg-canvas p-3.5 transition-colors duration-200 ease-instrument has-checked:border-surgical has-checked:bg-surgical-tint">
-              <input
-                type="checkbox"
-                name="gujarati"
-                data-price={gujarati.price}
-                class="mt-0.5 size-4 shrink-0 accent-[var(--color-surgical)]"
-              />
-              <span class="min-w-0 text-[15px] leading-[1.5] text-body-deep">
-                Also in Gujarati
-                <span class="mt-0.5 block font-mono text-[11px] text-surgical">
-                  from {rupees(gujarati.price)}
-                </span>
-              </span>
-            </label>
+        <fieldset data-for="build">
+          <legend>How big should the website be?</legend>
+          <p class="est-hint">Count the treatments you want patients to find you for, then add about four pages.</p>
+          <div class="est-options">
+            {BUILDS.map((b, i) => (
+              <label class="choice">
+                <input type="radio" name="build" value={b.id} checked={i === 0} />
+                <span><b>{b.pageLimit ? `Up to ${b.pageLimit} pages` : 'Several doctors, departments or branches'}</b><small>{b.name}</small></span>
+                <span class="choice-price">from {rupees(b.from)}</span>
+              </label>
+            ))}
           </div>
+        </fieldset>
 
-          <div id="ci-existing" hidden class="mt-4 grid gap-2.5 border-t border-hairline pt-5">
-            <p class="text-[14px] leading-[1.55] text-muted">
-              Two things worth doing on a site someone else built:
-            </p>
-            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-canvas p-3.5 transition-colors duration-200 ease-instrument has-checked:border-surgical has-checked:bg-surgical-tint">
-              <input type="checkbox" name="takeover" data-price={takeover.price} class="mt-0.5 size-4 shrink-0 accent-[var(--color-surgical)]" />
-              <span class="min-w-0 text-[15px] leading-[1.5] text-body-deep">
-                Website takeover audit
-                <span class="mt-0.5 block font-mono text-[11px] text-surgical">{rupees(takeover.price)}</span>
+        <fieldset data-for="domain">
+          <legend>Do you own a domain name?</legend>
+          <p class="est-hint">The address people type, such as yourclinic.com.</p>
+          <div class="est-options sm:grid-cols-2">
+            <label class="choice"><input type="radio" name="domain" value="have" checked /><span><b>Yes, we have one</b></span></label>
+            <label class="choice"><input type="radio" name="domain" value="need" /><span><b>No, or not sure</b></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset data-for="extras">
+          <legend>Anything to add?</legend>
+          <div class="est-options">
+            <div class="choice" data-for="extraPages">
+              <span class="col-span-2"><b id="est-pages-label">Extra pages</b><small>For more treatments or doctors, {rupees(ESTIMATE_RATES.extraPage)} each</small></span>
+              <span class="est-stepper">
+                <button type="button" data-step="-1" aria-label="One page fewer">−</button>
+                <input type="number" name="extraPages" min="0" max={MAX_EXTRA_PAGES} value="0" inputmode="numeric" aria-labelledby="est-pages-label" />
+                <button type="button" data-step="1" aria-label="One page more">+</button>
               </span>
+            </div>
+            <label class="choice" data-for="gujarati">
+              <input type="checkbox" name="gujarati" />
+              <span><b>A full Gujarati version</b><small>Written properly, not machine-translated</small></span>
+              <span class="choice-price" data-gujarati-price>from {rupees(ESTIMATE_RATES.gujarati)}</span>
             </label>
-            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-canvas p-3.5 transition-colors duration-200 ease-instrument has-checked:border-surgical has-checked:bg-surgical-tint">
-              <input type="checkbox" name="gbpRebuild" data-price={gbpRebuild.price} class="mt-0.5 size-4 shrink-0 accent-[var(--color-surgical)]" />
-              <span class="min-w-0 text-[15px] leading-[1.5] text-body-deep">
-                Google Business Profile rebuild
-                <span class="mt-0.5 block font-mono text-[11px] text-surgical">{rupees(gbpRebuild.price)}</span>
-              </span>
+            <label class="choice" data-for="gbpRebuild" hidden={!rules.gbpRebuild}>
+              <input type="checkbox" name="gbpRebuild" />
+              <span><b>Google listing rebuild</b><small>Category, services, hours, photos and details made right</small></span>
+              <span class="choice-price">{rupees(ESTIMATE_RATES.gbpRebuild)}</span>
             </label>
           </div>
         </fieldset>
 
-        <fieldset class="rounded-3xl border border-line bg-surface p-7">
-          <legend class="label-mono px-1 text-faint" style="letter-spacing:0.12em">
-            Every month after
-          </legend>
-          <div class="mt-4 grid gap-2.5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-            {planOptions.map((o) => (
-              <label class="card-hover flex cursor-pointer items-start gap-x-3.5 rounded-2xl border border-line bg-canvas p-4 has-checked:border-surgical has-checked:bg-surgical-tint">
-                <input
-                  type="radio"
-                  name="plan"
-                  value={o.value}
-                  data-price={o.price}
-                  data-label={o.label}
-                  checked={o.value === GOOGLE_CARE.id}
-                  class="mt-1 size-4 shrink-0 accent-[var(--color-surgical)]"
-                />
-                <span class="min-w-0">
-                  <span class="block text-[16px] font-bold tracking-[-0.01em] text-ink">
-                    {o.label}
-                  </span>
-                  <span class="mt-0.5 block text-[14px] leading-[1.5] text-muted">{o.note}</span>
-                  <span class="mt-1.5 block font-mono text-[12px] text-surgical">
-                    {o.price ? `${rupees(o.price)}/mo` : 'nothing'}
-                  </span>
-                </span>
+        <fieldset>
+          <legend>Reels and posts every month?</legend>
+          <div class="est-options sm:grid-cols-2">
+            {contentOptions.map((o) => (
+              <label class="choice">
+                <input type="radio" name="content" value={o.value} checked={o.value === 'none'} />
+                <span><b>{o.label}</b>{o.price && <small>{o.note}, {o.price}</small>}</span>
               </label>
             ))}
           </div>
-          <p class="mt-3 text-[14px] leading-[1.55] text-muted">
-            Website Care, for the website alone, is priced to your site, so it
-            is not in this estimate.
-          </p>
+        </fieldset>
 
-          <p class="label-mono mt-6 border-t border-hairline pt-5 text-faint" style="letter-spacing:0.12em">
-            Healthcare content
-          </p>
-          <div class="mt-3 grid gap-2.5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" role="radiogroup" aria-label="Healthcare content each month">
-            {contentOptions.map((o) => (
-              <label class="card-hover flex cursor-pointer items-start gap-x-3.5 rounded-2xl border border-line bg-canvas p-4 has-checked:border-surgical has-checked:bg-surgical-tint">
-                <input
-                  type="radio"
-                  name="content"
-                  value={o.value}
-                  data-price={o.price}
-                  data-label={o.label}
-                  checked={o.value === 'none'}
-                  class="mt-1 size-4 shrink-0 accent-[var(--color-surgical)]"
-                />
-                <span class="min-w-0">
-                  <span class="block text-[16px] font-bold tracking-[-0.01em] text-ink">
-                    {o.label}
-                  </span>
-                  <span class="mt-0.5 block text-[14px] leading-[1.5] text-muted">{o.note}</span>
-                  <span class="mt-1.5 block font-mono text-[12px] text-surgical">
-                    {o.price ? `${rupees(o.price)}/mo` : 'nothing'}
-                  </span>
-                </span>
+        <fieldset>
+          <legend>Someone to look after it afterwards?</legend>
+          <div class="est-options">
+            {careOptions.map((o) => (
+              <label class="choice" data-care={o.value} hidden={!rules.care.some((c) => c === o.value)}>
+                <input type="radio" name="care" value={o.value} checked={o.value === 'none'} />
+                <span><b>{o.label}</b>{o.note && <small>{o.note}</small>}</span>
+                {o.price && <span class="choice-price">{o.price}</span>}
               </label>
             ))}
           </div>
         </fieldset>
       </div>
 
-      <output
-        for="ci-estimator"
-        id="ci-result"
-        aria-live="polite"
-        class="top-24 block rounded-3xl border border-line bg-surface p-7 shadow-card lg:sticky"
-      >
-        <p class="label-mono text-faint" style="letter-spacing:0.12em">Roughly</p>
-
-        <p class="mt-5">
-          <span id="ci-once" class="numeral block text-[clamp(30px,3.6vw,42px)] text-ink">
-            {rupees(BUILDS[0]!.from)}
-          </span>
-          <span class="mt-1 block font-mono text-[11px] uppercase tracking-[0.08em] text-surgical">
-            one time, to build it
-          </span>
+      <div class="est-result" id="est-result">
+        <h3 class="text-[22px] font-extrabold tracking-[-0.03em] text-surface">Your estimate</h3>
+        <p class="sr-only" role="status" data-status></p>
+        <div class="mt-5" data-once-block>
+          <p class="est-total" data-once>from {rupees(first.onceTotal)}</p>
+          <p class="est-unit">once</p>
+          <ul data-once-lines>
+            {first.once.map((l) => <li class="est-line"><span>{l.label}</span><b>{l.from ? 'from ' : ''}{rupees(l.amount)}</b>{l.note && <small>{l.note}</small>}</li>)}
+          </ul>
+        </div>
+        <div class="mt-6" data-monthly-block hidden>
+          <p class="est-total" data-monthly></p>
+          <p class="est-unit">a month</p>
+          <ul data-monthly-lines></ul>
+        </div>
+        <p class="mt-5 text-[17px] leading-[1.55] text-panel-text" data-empty hidden>Pick something and its price appears here.</p>
+        <div class="est-group" data-quoted-block hidden={first.quoted.length === 0}><h4>Quoted for you in writing</h4><ul data-quoted></ul></div>
+        <div class="est-group" data-others-block><h4>You pay other companies for</h4><ul data-others>{first.paidToOthers.map((t) => <li>{t}</li>)}</ul></div>
+        <div class="est-group" data-included-block><h4>Already in the price</h4><ul data-included>{first.included.map((t) => <li>{t}</li>)}</ul></div>
+        <a href={`${WHATSAPP_URL}?text=${encodeURIComponent(estimateMessage(first, rupees))}`} rel="noopener" class="btn-whatsapp mt-7 w-full justify-center px-6 py-4 text-[17px]" data-send>Send this on WhatsApp</a>
+        <p class="mt-3.5 text-[14px] leading-[1.55] text-panel-text-dim">
+          Opens WhatsApp with these choices written out. You can change the message before you send it. Prices exclude GST.
         </p>
-
-        <p class="mt-6 border-t border-line pt-5">
-          <span id="ci-monthly" class="numeral block text-[clamp(30px,3.6vw,42px)] text-ink">
-            {rupees(GOOGLE_CARE.monthly)}
-          </span>
-          <span class="mt-1 block font-mono text-[11px] uppercase tracking-[0.08em] text-surgical">
-            a month, after launch
-          </span>
-        </p>
-
-        <p id="ci-breakdown" class="mt-5 border-t border-hairline pt-4 text-[14px] leading-[1.6] text-muted"></p>
-
-        <p class="mt-5 border-t border-line pt-4 text-[14px] leading-[1.6] text-muted">
-          An estimate against the scope above. Your number is fixed in writing
-          after the free review, and sometimes it comes out lower.
-        </p>
-
-        <a id="ci-whatsapp" href={WHATSAPP_URL} rel="noopener" class="btn-primary mt-5 w-full justify-center px-6 py-3.5 text-[16px]">
-          Send this and get the real figure
-        </a>
-      </output>
+      </div>
     </form>
   </div>
 </section>
 
-{/* A data island, not a script: JSON in a non-executable type is inert, so no
-    CSP allowance is needed to read it. */}
-<script id="ci-rates" type="application/json" set:html={JSON.stringify(rates)} is:inline />
+{/* A data island, not a script: JSON in a non-executable type is inert, so the
+    content security policy needs no exception to read it. */}
+<script id="est-data" type="application/json" set:html={JSON.stringify(data)} is:inline />
+
+<style>
+  .est {
+    display: grid;
+    gap: 36px;
+    margin-top: 40px;
+  }
+  .est[hidden] {
+    display: none;
+  }
+  .est fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .est fieldset[hidden],
+  .est .choice[hidden] {
+    display: none;
+  }
+  .est legend {
+    padding: 0;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+  }
+  .est-hint {
+    margin-top: 4px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-body);
+  }
+  .est-options {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .choice {
+    position: relative;
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 14px;
+    min-height: 60px;
+    padding: 13px 18px;
+    border-radius: 12px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    transition: box-shadow var(--duration-hover) linear;
+  }
+  label.choice {
+    cursor: pointer;
+  }
+  .choice b {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+  }
+  .choice small {
+    display: block;
+    margin-top: 2px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+  .choice-price {
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--color-ink);
+  }
+  .choice > input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--color-surgical);
+  }
+  .choice:has(> input:checked) {
+    box-shadow: inset 0 0 0 2px var(--color-surgical);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    label.choice:hover:not(:has(:checked)) {
+      box-shadow: inset 0 0 0 1px var(--color-line-strong);
+    }
+  }
+  .choice:has(> input:focus-visible) {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .choice > input:focus-visible {
+    outline: none;
+    box-shadow: none !important;
+  }
+  .est-stepper {
+    display: inline-flex;
+    align-items: stretch;
+    border-radius: 10px;
+    background: var(--color-powder);
+  }
+  .est-stepper button {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .est-stepper button:disabled {
+    color: var(--color-muted);
+    opacity: 0.55;
+    cursor: default;
+  }
+  .est-stepper input {
+    width: 42px;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+    appearance: textfield;
+  }
+  .est-stepper input::-webkit-inner-spin-button {
+    appearance: none;
+  }
+  .est-result {
+    align-self: start;
+    border-radius: 16px;
+    background: var(--color-panel);
+    padding: 26px 22px 24px;
+    color: var(--color-surface);
+  }
+  .est-total {
+    font-size: clamp(34px, 3.4vw, 44px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+  }
+  .est-unit {
+    margin-top: 2px;
+    font-size: 15px;
+    color: var(--color-panel-text-dim);
+  }
+  .est-result ul {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--color-panel-text);
+  }
+  .est-group {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-panel-line);
+  }
+  .est-group h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-panel-accent);
+  }
+  .est-group ul {
+    margin-top: 6px;
+    gap: 5px;
+    font-size: 15.5px;
+  }
+  .est-result [hidden] {
+    display: none;
+  }
+  .est-result :global(.est-line) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 14px;
+  }
+  .est-result :global(.est-line b) {
+    font-weight: 700;
+    color: var(--color-surface);
+    font-variant-numeric: tabular-nums;
+  }
+  .est-result :global(.est-line small) {
+    grid-column: 1 / -1;
+    font-size: 14.5px;
+    color: var(--color-panel-text-dim);
+  }
+  @media (min-width: 40rem) {
+    .est-result {
+      padding: 32px 32px 30px;
+    }
+  }
+  @media (min-width: 64rem) {
+    .est {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+      gap: 56px;
+    }
+    .est-result {
+      position: sticky;
+      top: 96px;
+    }
+  }
+</style>
 
 <script>
-  (() => {
-    const form = document.getElementById('ci-estimator') as HTMLFormElement | null;
-    if (!form) return;
-    const ratesEl = document.getElementById('ci-rates');
-    if (!ratesEl?.textContent) return;
-    const rates = JSON.parse(ratesEl.textContent);
+  import { ALLOWED, MAX_EXTRA_PAGES, estimate, estimateMessage, type Line, type Rates, type Selection } from '@/lib/estimate';
 
-    const once = document.getElementById('ci-once');
-    const monthly = document.getElementById('ci-monthly');
-    const breakdown = document.getElementById('ci-breakdown');
-    const wa = document.getElementById('ci-whatsapp') as HTMLAnchorElement | null;
-    const existing = document.getElementById('ci-existing');
-    if (!once || !monthly || !breakdown || !wa || !existing) return;
+  const form = document.querySelector<HTMLFormElement>('#estimator');
+  const json = document.querySelector('#est-data')?.textContent;
 
-    // Indian digit grouping, same as rupees() on the server.
+  if (form && json) {
+    const { rates, whatsapp, months } = JSON.parse(json) as { rates: Rates; whatsapp: string; months: number };
     const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
-    const money = (n: number) => '₹' + inr.format(n);
-
-    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | null;
-
-    const num = (name: string) => Number(field(name)?.value) || 0;
-    const checked = (name: string) => {
-      const el = field(name);
-      return el?.checked ? Number(el.dataset.price) || 0 : 0;
-    };
-    const radio = (name: string) => {
-      const el = form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
-      return el
-        ? { value: el.value, price: Number(el.dataset.price) || 0, label: el.dataset.label || '' }
-        : { value: 'none', price: 0, label: '' };
-    };
-
-    /*
-     * A total that changes settles into place, so the visitor sees the number
-     * answer the choice they just made. Only when it actually changed, never
-     * on load, never under reduced motion. 200ms on the one easing: the JS
-     * mirror of --duration-hover and --ease-instrument in global.css, written
-     * out because reading the tokens back cost more bytes than the effect.
-     */
+    const money = (n: number) => `₹${inr.format(n)}`;
+    const $ = <T extends HTMLElement>(sel: string) => form.querySelector<T>(sel)!;
+    const pages = $<HTMLInputElement>('[name=extraPages]');
+    const status = $('[data-status]');
     const still = matchMedia('(prefers-reduced-motion: reduce)');
-    let ready = false;
-    const show = (el: HTMLElement, text: string) => {
+    let started = false;
+
+    const read = (): Partial<Selection> => {
+      const d = new FormData(form);
+      return {
+        situation: d.get('situation') as Selection['situation'],
+        build: String(d.get('build') ?? ''),
+        extraPages: Number(d.get('extraPages')),
+        gujarati: d.has('gujarati'),
+        domain: d.get('domain') as Selection['domain'],
+        gbpRebuild: d.has('gbpRebuild'),
+        content: String(d.get('content') ?? 'none'),
+        care: d.get('care') as Selection['care'],
+      };
+    };
+
+    /** Totals settle into place when they change, and only then. */
+    const total = (el: HTMLElement, text: string) => {
       if (el.textContent === text) return;
       el.textContent = text;
-      if (ready && !still.matches) {
-        el.animate([{ opacity: 0.4, translate: '0 4px' }, { opacity: 1, translate: 'none' }], {
-          duration: 200,
-          easing: 'cubic-bezier(.22,1,.36,1)',
-        });
+      if (started && !still.matches) {
+        el.animate([{ opacity: 0.4, translate: '0 4px' }, { opacity: 1, translate: 'none' }], { duration: 200, easing: 'cubic-bezier(.22,1,.36,1)' });
       }
     };
 
-    // An arrow assigned to a const, not a hoisted `function`, so the null
-    // guard above still narrows these five elements inside the closure.
-    const update = () => {
-      const build = radio('build');
-      const plan = radio('plan');
-      const content = radio('content');
-      const hasBuild = build.value !== 'none';
+    const lines = (ul: HTMLElement, items: Line[]) =>
+      ul.replaceChildren(
+        ...items.map((l) => {
+          const li = document.createElement('li');
+          li.className = 'est-line';
+          const name = document.createElement('span');
+          name.textContent = l.label;
+          const amount = document.createElement('b');
+          amount.textContent = `${l.from ? 'from ' : ''}${money(l.amount)}`;
+          li.append(name, amount);
+          if (l.note) {
+            const note = document.createElement('small');
+            note.textContent = l.note.startsWith('intro:')
+              ? `${money(Number(l.note.slice(6)))} a month for your first ${months} billed months`
+              : l.note;
+            li.append(note);
+          }
+          return li;
+        }),
+      );
 
-      // The takeover and rebuild options only make sense without a new build.
-      existing.hidden = hasBuild;
-      if (hasBuild) {
-        for (const n of ['takeover', 'gbpRebuild']) {
-          const el = field(n);
-          if (el) el.checked = false;
-        }
+    const list = (name: string, items: string[]) => {
+      $(`[data-${name}-block]`).hidden = items.length === 0;
+      $(`[data-${name}]`).replaceChildren(
+        ...items.map((t) => Object.assign(document.createElement('li'), { textContent: t })),
+      );
+    };
+
+    const update = () => {
+      const e = estimate(rates, read());
+      const s = e.selection;
+      const rules = ALLOWED[s.situation];
+      const agreed = rates.builds[s.build]?.custom === true;
+
+      /* Only questions that apply are on the page, for a screen reader too. */
+      const show: Record<string, boolean> = {
+        build: rules.build,
+        domain: rules.domain,
+        extraPages: rules.extraPages && !agreed,
+        gujarati: rules.gujarati,
+        gbpRebuild: rules.gbpRebuild,
+        extras: true,
+      };
+      for (const el of form.querySelectorAll<HTMLElement>('[data-for]')) el.hidden = !show[el.dataset.for!];
+      for (const el of form.querySelectorAll<HTMLElement>('[data-care]')) {
+        el.hidden = !rules.care.some((c) => c === el.dataset.care);
+      }
+      const care = $<HTMLInputElement>(`[name=care][value=${s.care}]`);
+      if (!care.checked) care.checked = true;
+
+      $('[data-gujarati-price]').textContent = agreed ? 'Quoted' : `from ${money(rates.gujarati)}`;
+      if (document.activeElement !== pages) pages.value = String(s.extraPages);
+      for (const b of form.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+        b.disabled = b.dataset.step === '1' ? s.extraPages >= MAX_EXTRA_PAGES : s.extraPages <= 0;
       }
 
-      const pages = Math.max(0, Math.min(20, num('extraPages')));
-      const pagesCost = pages * rates.extraPage;
+      const once = `${e.onceIsFrom ? 'from ' : ''}${money(e.onceTotal)}`;
+      $('[data-once-block]').hidden = !e.once.length;
+      total($('[data-once]'), once);
+      lines($('[data-once-lines]'), e.once);
+      $('[data-monthly-block]').hidden = !e.monthly.length;
+      total($('[data-monthly]'), money(e.monthlyTotal));
+      lines($('[data-monthly-lines]'), e.monthly);
+      $('[data-empty]').hidden = e.once.length + e.monthly.length + e.quoted.length > 0;
+      list('quoted', e.quoted);
+      list('others', e.paidToOthers);
+      list('included', e.included);
 
-      const oneTime =
-        build.price + pagesCost + checked('gujarati') + checked('takeover') + checked('gbpRebuild');
-      const perMonth = plan.price + content.price;
-
-      show(once, oneTime ? money(oneTime) : 'Nothing');
-      show(monthly, perMonth ? money(perMonth) : 'Nothing');
-
-      const parts: string[] = [];
-      // The package names already say "Website", so nothing is appended.
-      if (hasBuild) parts.push(build.label);
-      if (pages) parts.push(`${pages} extra page${pages > 1 ? 's' : ''}`);
-      if (checked('gujarati')) parts.push('Gujarati version');
-      if (checked('takeover')) parts.push('takeover audit');
-      if (checked('gbpRebuild')) parts.push('listing rebuild');
-      if (plan.price) parts.push(`${plan.label} every month`);
-      if (content.price) parts.push(`${content.label} every month`);
-      breakdown.textContent = parts.length ? 'Includes: ' + parts.join(', ') + '.' : '';
-
-      const message =
-        "Hi CareInflow. I used the estimator on your pricing page. " +
-        (parts.length ? 'I picked: ' + parts.join(', ') + '. ' : '') +
-        `That came to ${money(oneTime)} one time and ${money(perMonth)} a month. ` +
-        'I would like a free digital review first. Clinic name: ';
-      wa.href = rates.whatsapp + '?text=' + encodeURIComponent(message);
+      status.textContent = started
+        ? [e.once.length ? `${once} once` : '', e.monthly.length ? `${money(e.monthlyTotal)} a month` : ''].filter(Boolean).join(', ')
+        : '';
+      $<HTMLAnchorElement>('[data-send]').href = `${whatsapp}?text=${encodeURIComponent(estimateMessage(e, money))}`;
     };
 
     form.addEventListener('input', update);
-    form.addEventListener('change', update);
+    pages.addEventListener('blur', update);
+    form.addEventListener('submit', (ev) => ev.preventDefault());
+    for (const b of form.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+      b.addEventListener('click', () => {
+        pages.value = String(Math.min(MAX_EXTRA_PAGES, Math.max(0, (Number(pages.value) || 0) + Number(b.dataset.step))));
+        update();
+      });
+    }
     update();
-    ready = true;
-  })();
+    started = true;
+  }
 </script>

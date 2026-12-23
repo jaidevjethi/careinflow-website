@@ -1,13 +1,18 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { Image } from 'astro:assets';
 import PageHero from '@/components/PageHero.astro';
+import SectionHead from '@/components/SectionHead.astro';
+import RoadMap from '@/components/RoadMap.astro';
+import CityReviews from '@/components/CityReviews.astro';
+import CitySpecialties from '@/components/CitySpecialties.astro';
+import PriceTable from '@/components/PriceTable.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
-import CtaStrip from '@/components/CtaStrip.astro';
+import { COUNTED_ON, ROAD, SPECIALTY_COUNTS, cityCount } from '@/config/city-data';
+import { REACH } from '@/config/policy';
+import { BUSINESS, whatsappFor, whatsappWithMessage } from '@/config/site';
 import { resolveFaqs } from '@/lib/faqs';
-import { BUSINESS } from '@/config/site';
 import { href } from '@/lib/url';
 import {
   graph,
@@ -24,41 +29,34 @@ export async function getStaticPaths() {
   return areas.map((area) => ({ params: { slug: area.id }, props: { area } }));
 }
 
+/*
+ * A CITY PAGE, 2026-12-23. It earns its place by saying something about the
+ * city that only this site can: our own count of its clinics, specialty by
+ * specialty, and what we would do first there. Five smaller towns have no
+ * count and say what is particular about them in words.
+ *
+ * It opens on value. Until this date every one of these pages opened by
+ * explaining that we are not based there, which is true, and is now one line
+ * with a distance in it.
+ */
+
 const { area } = Astro.props;
 const { Content } = await render(area);
 const { data } = area;
+const city = data.city;
 
 const path = `/areas/${area.id}`;
 const title = `${data.seoTitle ?? data.title} | CareInflow`;
 const description = data.description;
 const faqs = resolveFaqs(data.faqs);
 
-/**
- * The positioning line lives here rather than in nine frontmatter files, so it
- * reads identically on every area page and cannot drift. The second chip is
- * the town-specific one.
- */
-const areaChips = [
-  'Healthcare practices only',
-  data.isHomeBase ? 'Our studio is here' : 'A place we serve, not a place we staff',
-];
+const count = cityCount(city);
+const bySpecialty = SPECIALTY_COUNTS[city];
+const km = ROAD.find((s) => s.city === city)!.km;
 
-/*
- * Six, not every other town. With ten areas this block listed nine on every
- * area page — four and a half rows of near-identical cards between the body
- * and the closing ask, and an odd one stranded in a two-column grid. Six
- * divides evenly at two columns and at three, and `/areas` is one link away
- * for anyone who wants the rest.
- *
- * Ordered by `order`, so the studio town and the largest markets are the ones
- * that always appear.
- */
-const OTHERS_SHOWN = 6;
-
-const others = (await getCollection('areas'))
-  .filter((a) => a.id !== area.id)
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, OTHERS_SHOWN);
+const askHere = data.isHomeBase
+  ? whatsappFor('quote')
+  : whatsappWithMessage(`Hi CareInflow. Our practice is in ${city} and we'd like a written quote. What we need: `);
 
 /**
  * `Service` with `areaServed`, never a second `LocalBusiness`. There is one
@@ -71,117 +69,93 @@ const schema = graph(
   webPageSchema({ path, title, description }),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'Service areas', path: '/areas' },
+    { name: 'Cities', path: '/areas' },
     { name: data.navLabel, path },
   ]),
   {
     ...serviceSchema({
       id: `area-${area.id}`,
-      name: `Healthcare website design and local SEO in ${data.city}`,
+      name: `Clinic websites, local SEO and healthcare content in ${city}`,
       description,
       path,
     }),
-    areaServed: { '@type': 'City', name: data.city },
+    areaServed: { '@type': 'City', name: city, containedInPlace: { '@type': 'State', name: 'Gujarat' } },
   },
   faqSchema(faqs),
 );
 ---
 
 <BaseLayout {title} {description} {path} {schema}>
-  <article>
-    <PageHero
-      breadcrumb={{ label: 'All service areas', href: href('/areas') }}
-      label={`Service area · ${data.city}`}
-      title={data.title}
-      lede={data.summary}
-      chips={areaChips}
-    >
-      <Image
-        slot="aside"
-        src={data.image}
-        alt={data.imageAlt}
-        widths={[400, 600, 800]}
-        sizes="(min-width: 1024px) 400px, 92vw"
-        loading="eager"
-        fetchpriority="high"
-        class="aspect-[3/2] w-full rounded-3xl border border-panel-line object-cover"
-      />
-    </PageHero>
+  <PageHero breadcrumb={{ label: 'All cities', href: href('/areas') }} title={data.title} lede={data.summary}>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a href={askHere} rel="noopener" class="btn-whatsapp px-6 py-4 text-[17px]">Get a written quote</a>
+      <a href={href('/contact#review')} class="btn-on-dark px-6 py-[15px] text-[17px]">Ask for a free review</a>
+    </div>
+    <RoadMap highlight={city} dark slot="aside" class="max-lg:hidden lg:ml-auto" />
+  </PageHero>
 
-    <!-- WHAT THIS MARKET IS LIKE -->
-    <section class="band-powder" aria-labelledby="market-title">
-      <div class="section shell">
-        <div class="tick-rule mb-3.5" aria-hidden="true"></div>
-        <p class="label-mono mb-5 text-surgical">The market here</p>
-        <h2
-          id="market-title"
-          class="max-w-[700px] text-[clamp(26px,3.4vw,38px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-ink"
-        >
-          What is different about clinic search in {data.city}?
-        </h2>
-        <div class="mt-10 grid gap-4 sm:grid-cols-2">
-          {data.marketNotes.map((m) => (
-            <div class="rounded-2xl border border-line bg-canvas p-6">
-              <h3 class="label-mono mb-2.5 text-surgical">{m.label}</h3>
-              <p class="text-[16px] leading-[1.6] text-body">{m.note}</p>
-            </div>
-          ))}
+  {count && bySpecialty ? (
+    <section class="bg-surface" aria-labelledby="count-title">
+      <div class="section shell grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
+          <SectionHead
+            id="count-title"
+            title={`What we counted in ${city}`}
+            lede={`${count.clinics} clinics that Google showed for specialty searches here on ${COUNTED_ON}.`}
+          />
+          <dl class="mt-7">
+            {data.marketNotes.map((m) => (
+              <div class="border-t border-line py-4">
+                <dt class="text-[18px] font-bold tracking-[-0.018em] text-ink">{m.label}</dt>
+                <dd class="mt-0.5 text-[17px] leading-[1.5] text-body">{m.note}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div>
+          <CitySpecialties {city} />
+          <h3 class="mb-3 mt-12 text-[21px] font-extrabold tracking-[-0.03em] text-ink">Beside the other cities</h3>
+          <CityReviews highlight={city} />
         </div>
       </div>
     </section>
-
-    <div class="section shell grid items-start gap-14 lg:grid-cols-[1fr_400px] lg:gap-20">
-      <div class="prose-ci">
-        <Content />
+  ) : (
+    <section class="bg-surface" aria-labelledby="count-title">
+      <div class="section-tight shell">
+        <h2 id="count-title" class="sr-only">What is particular about {city}</h2>
+        <dl class="grid gap-x-12 gap-y-7 sm:grid-cols-3">
+          {data.marketNotes.map((m) => (
+            <div class="border-t-2 border-vivid pt-4">
+              <dt class="text-[20px] font-extrabold leading-[1.25] tracking-[-0.028em] text-ink">{m.label}</dt>
+              <dd class="mt-1.5 text-[17px] leading-[1.55] text-body">{m.note}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
+    </section>
+  )}
 
-      <aside class="top-24 rounded-3xl border border-line bg-surface p-7 lg:sticky">
-        <h2 class="label-mono mb-4 text-faint" style="letter-spacing:0.12em">Where we are</h2>
-        <address class="text-[15px] not-italic leading-[1.7] text-body">
-          {BUSINESS.name}<br />
-          {BUSINESS.address.street},<br />
-          {BUSINESS.address.locality}, {BUSINESS.address.region} {BUSINESS.address.postalCode}
-        </address>
-        <p class="mt-4 text-[14px] leading-[1.6] text-muted">
-          One studio, and this is it. We serve
-          {' '}{BUSINESS.serviceAreas.slice(0, -1).join(', ')} and
-          {' '}{BUSINESS.serviceAreas.at(-1)}, and further where the work suits
-          it. Those are places we serve, not places we sit.
-        </p>
-        <p class="mt-5 border-t border-line pt-4 text-[14px] leading-[1.6] text-muted">
-          Prices do not change by town, see the
-          <a href={href('/pricing')} class="prose-link">full price list</a>.
+  <section class="band-powder" aria-label={`Working with practices in ${city}`}>
+    <div class="section shell grid gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <div class="prose-ci"><Content /></div>
+      <aside class="lg:sticky lg:top-28 lg:self-start">
+        <div class="rounded-2xl bg-surface p-6 sm:p-8">
+          <h2 class="text-[22px] font-extrabold tracking-[-0.03em] text-ink">The same prices in every city</h2>
+          <PriceTable class="mt-4" />
+          <p class="mt-4"><a href={href('/pricing#estimate')} class="prose-link text-[16.5px]">Work out your own <span class="go" aria-hidden="true">→</span></a></p>
+        </div>
+        <p class="mt-5 px-1 text-[16px] leading-[1.6] text-body">
+          {data.isHomeBase ? (
+            <Fragment>Our studio is at {BUSINESS.address.street}, {BUSINESS.address.locality}. {REACH.photos}</Fragment>
+          ) : (
+            <Fragment>Our studio is in Mehsana, about {km} km from {city}. {REACH.how} {REACH.photos}</Fragment>
+          )}
         </p>
       </aside>
     </div>
+  </section>
 
-    {others.length > 0 && (
-      <section
-        class="section shell"
-        aria-label="Other service areas"
-      >
-        <h2 class="label-mono mb-6 text-faint">Also serving</h2>
-        <div class="grid gap-4 sm:grid-cols-2 lg:max-w-[880px]">
-          {others.map((a) => (
-            <a
-              href={href(`/areas/${a.id}`)}
-              class="card-hover block rounded-2xl border border-line bg-surface p-6.5 hover:no-underline"
-            >
-              <h3 class="text-lg font-bold tracking-[-0.02em] text-ink">{a.data.city}</h3>
-              <p class="mt-2 text-[15px] leading-[1.55] text-muted">{a.data.summary}</p>
-            </a>
-          ))}
-        </div>
-        <p class="mt-6 text-[16px] leading-[1.62] text-body">
-          <a href={href('/areas')} class="prose-link">Every town we work in <span class="go" aria-hidden="true">→</span></a>
-        </p>
-      </section>
-    )}
-  </article>
+  <FaqSection {faqs} title={`Questions from ${city}`} />
 
-  <CtaStrip />
-
-  <FaqSection {faqs} label={`${data.city} · Questions`} title={`Asked about working in ${data.city}`} />
-
-  <CtaPanel nextStep={{ label: 'See what it costs', href: '/pricing' }} />
+  <CtaPanel nextStep={{ label: 'Or see the work first', href: '/work' }} />
 </BaseLayout>

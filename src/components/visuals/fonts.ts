@@ -8,6 +8,3 @@
  * phone a patient holds here already has one of these.
  */
 export const GU = "'Noto Sans Gujarati', 'Nirmala UI', 'Shruti', 'Gujarati Sangam MN', sans-serif";
-
-/** The mono labels, as a style attribute — SVG presentation attributes cannot read var(). */
-export const MONO = 'font-family: var(--font-mono)';

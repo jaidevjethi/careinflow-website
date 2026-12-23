@@ -37,7 +37,9 @@ const pack = (id: string) => CONTENT_PACKAGES.find((p) => p.id === id)!;
  * Removing a token is how a repricing finds its own stale copy:
  * `resolvePrices()` throws on an unknown one, so a page still quoting a
  * product that no longer exists fails the build rather than the client.
- * `{{social}}` went that way on 2026-10-08, with the plan it named.
+ * `{{social}}` went that way on 2026-10-08, with the plan it named, and
+ * `{{takeoverAudit}}` on 2026-12-23, when CareInflow stopped taking over websites
+ * somebody else built.
  */
 export const PRICE_TOKENS = {
   /* The four website packages */
@@ -68,7 +70,6 @@ export const PRICE_TOKENS = {
 
   /* One-time */
   gbpRebuild: oneTime('Google Business Profile rebuild').price,
-  takeoverAudit: oneTime('Website takeover audit').price,
   extraPage: oneTime('Extra treatment').price,
   gujarati: oneTime('Gujarati version').price,
 } as const satisfies Record<string, number>;

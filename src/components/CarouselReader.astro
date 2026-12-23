@@ -1,0 +1,89 @@
+---
+/**
+ * A whole carousel, readable where it stands. Slides sit in a row that swipes
+ * on a phone, scrolls with a trackpad or the arrow keys, and gets two buttons
+ * where there is a mouse and scripts run. Without scripts the row still
+ * scrolls; the buttons simply are not there.
+ */
+import { Image } from 'astro:assets';
+import type { Slide } from '@/config/content-work';
+
+interface Props {
+  slides: Slide[];
+  /** Names the scrolling region. */
+  label: string;
+}
+const { slides, label } = Astro.props;
+---
+
+<div data-carousel>
+  <div class="mb-4 hidden justify-end gap-2" data-carousel-buttons>
+    {(['Back', 'Next']).map((name) => (
+      <button type="button" data-dir={name === 'Back' ? '-1' : '1'} class="btn-on-dark size-12" aria-label={name === 'Back' ? 'Earlier slides' : 'Later slides'}>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" class={name === 'Back' ? 'rotate-180' : undefined}>
+          <path d="M3 9h11M10 5l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    ))}
+  </div>
+  <div class="carousel-row" tabindex="0" role="region" aria-label={label} data-carousel-row data-scroll-x>
+    <ol class="flex w-max gap-4">
+      {slides.map((s) => (
+        <li class="w-[min(74vw,320px)] shrink-0 snap-start">
+          <Image src={s.src} alt={s.alt} widths={[320, 480, 640]} sizes="(min-width: 440px) 320px, 74vw" loading="lazy" class="block h-auto w-full rounded-xl" />
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>
+
+<style>
+  .carousel-row {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-panel-line-alt) transparent;
+    padding-bottom: 14px;
+    /* Runs to the right edge of the window, so it is plain there is more. */
+    margin-right: calc(-1 * var(--bleed, 20px));
+    padding-right: var(--bleed, 20px);
+  }
+  @media (min-width: 40rem) {
+    .carousel-row {
+      --bleed: 40px;
+    }
+  }
+  @media (min-width: 80rem) {
+    .carousel-row {
+      --bleed: max(80px, calc((100vw - 1440px) / 2 + 80px));
+    }
+  }
+  .carousel-row:focus-visible {
+    outline: 2px solid var(--color-surface);
+    outline-offset: 4px;
+    box-shadow: none !important;
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    const row = root.querySelector<HTMLElement>('[data-carousel-row]');
+    const bar = root.querySelector<HTMLElement>('[data-carousel-buttons]');
+    if (!row || !bar || !matchMedia('(hover: hover) and (pointer: fine)').matches) continue;
+    bar.classList.replace('hidden', 'flex');
+    const sync = () => {
+      for (const b of bar.querySelectorAll('button')) {
+        const end = b.dataset.dir === '1' ? row.scrollLeft + row.clientWidth >= row.scrollWidth - 4 : row.scrollLeft <= 4;
+        b.toggleAttribute('disabled', end);
+        b.style.opacity = end ? '0.35' : '';
+      }
+    };
+    bar.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest('button');
+      if (b) row.scrollBy({ left: Number(b.dataset.dir) * Math.min(672, row.clientWidth * 0.8) });
+    });
+    row.addEventListener('scroll', sync, { passive: true });
+    sync();
+  }
+</script>

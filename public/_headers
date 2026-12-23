@@ -15,12 +15,9 @@
   # style-src keeps it: Astro inlines critical CSS and Tailwind emits a few
   # arbitrary-value styles as attributes, neither of which can be hashed from
   # a static build.
-  # frame-src is the one frame this site embeds: the Google Map at the bottom
-  # of the footer. It is lazy — loading="lazy", several screens below the fold,
-  # see MapPanel.astro — so nothing is requested from Google until a visitor
-  # scrolls near it. (This comment used to say the map was on /contact and only
-  # loaded after a button press. It is in the footer of every page, and it is
-  # not gated.)
+  # frame-src is the one frame this site embeds: the Google Map on /contact.
+  # It is lazy, so nothing is requested from Google until somebody scrolls near
+  # it. See MapPanel.astro.
   # Nothing else is framed, and frame-ancestors 'none' still means nothing may
   # frame us.
   #

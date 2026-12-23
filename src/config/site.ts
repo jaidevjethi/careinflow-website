@@ -35,8 +35,7 @@ export const IS_CANONICAL_HOST = import.meta.env.SITE === CANONICAL_HOST;
 export const BUSINESS = {
   name: 'CareInflow',
   legalName: 'CareInflow',
-  tagline:
-    'Healthcare-focused web design and digital growth studio in Mehsana, Gujarat',
+  tagline: 'Websites, content and Google profiles for clinics and hospitals',
   founder: 'Jaidev Jethi',
   /**
    * WhatsApp is the route the site pushes first — it is how clinic owners here
@@ -92,28 +91,31 @@ export const BUSINESS = {
     closes: '19:30',
   },
   /**
-   * Areas served, Mehsana first (home base), then roughly outward.
+   * Cities and towns served, largest healthcare markets first.
    *
-   * Rajkot is last and deliberately so: it is Saurashtra rather than North
-   * Gujarat and around 250km out, which makes it the one name here a reader
-   * might reasonably query. Its page says so in the opening line.
+   * The order is a decision, not geography (founder, 2026-12-23): CareInflow
+   * wants to be found by practices across Gujarat, not only near the studio.
+   * It used to open with Mehsana and run outward, and Surat and Vadodara, two
+   * of the three biggest markets in the state, were not on it at all.
    *
-   * Every name in this list must have a page at `/areas/<lowercased>` — the
-   * footer links all of them unconditionally, so a name added here before its
-   * page exists is a dead link on every page of the site. `check-areas.mjs`
-   * fails the build on exactly that.
+   * Places served, never places staffed: there is one studio, in Mehsana.
+   * Every name here must have a page at `/areas/<lowercased>`, because the
+   * footer links all of them. `check-areas.mjs` fails the build otherwise.
    */
   serviceAreas: [
-    'Mehsana',
     'Ahmedabad',
+    'Surat',
+    'Vadodara',
+    'Rajkot',
     'Gandhinagar',
+    'Anand',
+    'Mehsana',
+    'Palanpur',
+    'Patan',
     'Visnagar',
     'Unjha',
-    'Patan',
     'Kalol',
     'Siddhpur',
-    'Palanpur',
-    'Rajkot',
   ],
 } as const;
 
@@ -218,33 +220,32 @@ export const whatsappWithMessage = (text: string): string =>
   `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 
 /**
- * Context-specific WhatsApp prefills. Each page opens the conversation with
- * the message that matches what the visitor was just reading.
+ * WhatsApp openings. Each page starts the conversation with the message that
+ * matches what the visitor was just reading, short enough to read before
+ * sending, and ends where they type.
+ *
+ * Nothing personal is ever put in one: these are URLs. No patient details, and
+ * nothing a page has learned about the visitor.
  */
 export const PREFILLS = {
-  default:
-    "Hi CareInflow. I would like a free digital review of my practice. Clinic name: ",
-  website:
-    "Hi CareInflow. I would like the free review, with a focus on my clinic's website. Clinic name: ",
-  gbp:
-    "Hi CareInflow. I would like the free review, with a focus on my Google listing. Clinic name: ",
-  seo:
-    "Hi CareInflow. I would like the free review, with a focus on how patients find my clinic in search. Clinic name: ",
-  care:
-    "Hi CareInflow. My clinic already has a website and I would like to talk about maintaining it. Clinic name: ",
-  pricing:
-    "Hi CareInflow. I would like a quote in writing, starting with the free review. Clinic name: ",
-  work:
-    "Hi CareInflow. I saw your work and I would like a free digital review for my own practice. Clinic name: ",
-  /** The monthly content packages: a conversation, not yet a clip. */
-  content:
-    "Hi CareInflow. I would like to talk about healthcare content (reels and posts) for my practice. Clinic name: ",
-  /**
-   * The sample-video offer. Sets up the one thing the visitor sends next — the
-   * topic and the clip — so the reply can say what the edit involves.
-   */
-  reel:
-    "Hi CareInflow. I have a video I would like turned into a reel. I will send the topic and a sample clip here. Clinic name: ",
+  default: "Hi CareInflow. I'd like the free digital review for my clinic. Clinic name and city: ",
+  /** The main ask, sitewide. */
+  quote: "Hi CareInflow. I'd like a written quote. What we need: ",
+  website: "Hi CareInflow. I'd like a written quote for a new website. Clinic name and city: ",
+  rebuild:
+    "Hi CareInflow. We already have a website and want a completely new one on the same domain. Our website is: ",
+  opening: "Hi CareInflow. We are opening a new clinic and need a website and a Google listing. City and opening month: ",
+  gbp: "Hi CareInflow. I'd like help with my clinic's Google listing. Clinic name and city: ",
+  seo: "Hi CareInflow. I'd like to ask about Local SEO & Google Care. Clinic name and city: ",
+  /** For websites CareInflow built. The page it sits on says so. */
+  care: "Hi CareInflow. You built our website and I'd like to ask about Website Care. Clinic name: ",
+  pricing: "Hi CareInflow. I'd like a written quote. What we need: ",
+  work: "Hi CareInflow. I've seen your work and I'd like a written quote. Clinic name and city: ",
+  content: "Hi CareInflow. I'd like a quote for reels and posts. Clinic name and city: ",
+  /** The sample-video offer: the next thing they send is the clip. */
+  reel: "Hi CareInflow. I have a video I'd like turned into a reel. I'll send the topic and the clip here. Clinic name: ",
+  domain: "Hi CareInflow. I have a question about my domain and website: ",
+  abroad: "Hi CareInflow. My practice is outside India and I'd like a written quote. Country, and what we need: ",
 } as const;
 
 export type PrefillKey = keyof typeof PREFILLS;
@@ -253,49 +254,45 @@ export const whatsappFor = (key: PrefillKey = 'default'): string =>
   whatsappWithMessage(PREFILLS[key]);
 
 /*
- * The portfolio is labelled "Portfolio" and lives at /work/. The mismatch is
- * deliberate: those URLs are indexed and carry Search Console history, and a
- * path rename would make each of them re-earn its position through a 301 for
- * something no visitor reads. Change the label here, never the href.
+ * "Work", at /work/. It was labelled "Portfolio" until 2026-12-23. Change the
+ * label if you must, never the path: those URLs are indexed.
  *
- * Services opens the menu below instead of linking straight to /services.
- * Method left the header when the menu arrived: five services had become one
- * word in the bar, and the bar still needed room for them. It lives in the
- * footer's Studio column, which is where a visitor looks for how a studio works.
+ * Services opens the menu below rather than linking straight to /services.
  */
 export const NAV_ITEMS = [
   { label: 'Services', href: '/services' },
-  { label: 'Portfolio', href: '/work' },
+  { label: 'Work', href: '/work' },
   { label: 'Pricing', href: '/pricing' },
-  { label: 'Resources', href: '/resources' },
   { label: 'About', href: '/about' },
+  { label: 'Resources', href: '/resources' },
 ] as const;
 
 /**
  * The Services menu: every service page, grouped by the three things the
- * studio does, in the homepage's order. Each note says what the service is in
- * a phrase, so a doctor can choose without opening six pages.
+ * studio does. Websites lead: they are the larger project, and what most
+ * practices arrive looking for.
  */
 export const SERVICE_MENU = [
   {
-    group: 'Content',
-    items: [
-      { label: 'Healthcare content', href: '/services/healthcare-content', note: 'Reels, posts and carousels from your footage' },
-      { label: 'Reel editing', href: '/services/reel-editing', note: 'One reel at a time, in Gujarati or English' },
-    ],
-  },
-  {
     group: 'Websites',
     items: [
-      { label: 'Healthcare websites', href: '/services/healthcare-websites', note: 'Designed around your practice, in four packages' },
-      { label: 'Website care', href: '/services/website-care', note: 'Updates and upkeep after launch' },
+      { label: 'Healthcare websites', href: '/services/healthcare-websites', note: 'New websites for clinics and hospitals' },
+      { label: 'Replace your website', href: '/services/website-rebuild', note: 'A new one, on the domain you own' },
+      { label: 'Website care', href: '/services/website-care', note: 'Upkeep, for websites we built' },
     ],
   },
   {
-    group: 'Google & local search',
+    group: 'Content',
     items: [
-      { label: 'Google Business Profile', href: '/services/google-business-profile', note: 'Your listing, rebuilt and kept right' },
-      { label: 'Local SEO', href: '/services/local-seo', note: 'Found for each treatment, in your town' },
+      { label: 'Healthcare content', href: '/services/healthcare-content', note: 'Reels, posts and carousels each month' },
+      { label: 'Reel editing', href: '/services/reel-editing', note: 'One reel at a time' },
+    ],
+  },
+  {
+    group: 'Google',
+    items: [
+      { label: 'Google Business Profile', href: '/services/google-business-profile', note: 'Your listing, set up or rebuilt' },
+      { label: 'Local SEO', href: '/services/local-seo', note: 'Monthly work on being found' },
     ],
   },
 ] as const;
@@ -305,58 +302,42 @@ export const FOOTER_GROUPS = [
     title: 'Services',
     links: [
       { label: 'Healthcare websites', href: '/services/healthcare-websites' },
-      { label: 'Local SEO', href: '/services/local-seo' },
-      { label: 'Google Business Profile', href: '/services/google-business-profile' },
-      { label: 'Ongoing website care', href: '/services/website-care' },
+      { label: 'Replace your website', href: '/services/website-rebuild' },
       { label: 'Healthcare content', href: '/services/healthcare-content' },
+      { label: 'Reel editing', href: '/services/reel-editing' },
+      { label: 'Google Business Profile', href: '/services/google-business-profile' },
+      { label: 'Local SEO', href: '/services/local-seo' },
+      { label: 'Website care', href: '/services/website-care' },
     ],
   },
   {
-    title: 'Specialties',
+    title: 'By specialty',
     links: [
+      { label: 'Hospitals', href: '/specialties/multi-specialty-hospitals' },
       { label: 'Dental clinics', href: '/specialties/dental-clinics' },
+      { label: 'Skin clinics', href: '/specialties/dermatology-clinics' },
       { label: 'Physiotherapy', href: '/specialties/physiotherapy-clinics' },
-      { label: 'Dermatology', href: '/specialties/dermatology-clinics' },
+      { label: 'Diagnostic centres', href: '/specialties/diagnostic-centres' },
       { label: 'All specialties', href: '/specialties' },
-    ],
-  },
-  {
-    title: 'Where we work',
-    /*
-     * Four markets and the index, deliberately — not all ten. The "Towns we
-     * serve" band lower in the footer links every one of them, so repeating
-     * the full list here would say the same thing twice and leave this column
-     * more than twice the length of the four beside it.
-     *
-     * Rajkot joins the three because it is the newest market and the one with
-     * the least internal linking pointing at it; a nav slot is worth more to
-     * it than to Patan, which the band and the neighbouring area pages already
-     * carry. Five links matches the Services and Answers columns either side.
-     */
-    links: [
-      { label: 'Mehsana', href: '/areas/mehsana' },
-      { label: 'Ahmedabad', href: '/areas/ahmedabad' },
-      { label: 'Gandhinagar', href: '/areas/gandhinagar' },
-      { label: 'Rajkot', href: '/areas/rajkot' },
-      { label: 'All service areas', href: '/areas' },
     ],
   },
   {
     title: 'Studio',
     links: [
-      { label: 'About', href: '/about' },
-      { label: 'Method', href: '/process' },
-      { label: 'Portfolio', href: '/work' },
+      { label: 'Work', href: '/work' },
       { label: 'Pricing', href: '/pricing' },
+      { label: 'About', href: '/about' },
+      { label: 'How a project runs', href: '/process' },
+      { label: 'Your domain and accounts', href: '/website-ownership' },
     ],
   },
   {
-    title: 'Answers',
+    title: 'Help',
     links: [
-      { label: 'Free review', href: '/contact' },
-      { label: 'Resources', href: '/resources' },
-      { label: 'Questions', href: '/faq' },
       { label: 'Contact', href: '/contact' },
+      { label: 'Questions', href: '/faq' },
+      { label: 'Resources', href: '/resources' },
+      { label: 'Practices outside India', href: '/international' },
       { label: 'Privacy', href: '/privacy' },
     ],
   },

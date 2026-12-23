@@ -1,17 +1,13 @@
 ---
-import { getFaqsFor } from '@/lib/faqs';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHero from '@/components/PageHero.astro';
-import studioImage from '@/assets/editorial/founder-working.webp';
-import founderImage from '@/assets/jaidev-jethi.jpg';
 import SectionHead from '@/components/SectionHead.astro';
-import Figure from '@/components/Figure.astro';
-import gujaratMap from '@/assets/editorial/gujarat-map.webp';
-import studioTeam from '@/assets/editorial/about-studio-team.webp';
 import FaqSection from '@/components/FaqSection.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
-import { BUSINESS, CANONICAL_HOST } from '@/config/site';
+import portrait from '@/assets/jaidev-jethi-portrait.webp';
+import { NMC } from '@/config/policy';
+import { BUSINESS, CANONICAL_HOST, GBP_URL, whatsappFor } from '@/config/site';
+import { getFaqsFor } from '@/lib/faqs';
 import { href } from '@/lib/url';
 import {
   graph,
@@ -23,15 +19,15 @@ import {
   faqSchema,
 } from '@/lib/schema';
 
-const title = 'About CareInflow, a Healthcare-Only Studio in Mehsana';
+const title = 'About Jaidev Jethi and CareInflow, Mehsana';
 const description =
-  'Why a studio that works only with healthcare practices does the work better, and who does it: founder Jaidev Jethi, ex-Microsoft, from Mehsana.';
+  'CareInflow is Jaidev Jethi: one person in Mehsana who designs, writes and builds websites and content for clinics and hospitals, and answers the messages.';
 
 const faqs = await getFaqsFor('about');
 
 const schema = graph(
   organizationSchema(),
-  founderSchema(new URL(founderImage.src, CANONICAL_HOST).href),
+  founderSchema(new URL(portrait.src, CANONICAL_HOST).href),
   webSiteSchema(),
   webPageSchema({ path: '/about', title, description, type: 'AboutPage' }),
   breadcrumbSchema([
@@ -41,186 +37,124 @@ const schema = graph(
   faqSchema(faqs),
 );
 
-/**
- * Four numbers a practice owner can actually check against us later. These
- * were load references and an accessibility grade, which are things we owe
- * the build, not promises the person reading has any way to judge.
+/*
+ * In the founder's own voice, because the person is what a clinic is buying.
+ * Every fact here was already on the site and is his. Do not add to his story:
+ * no dates, employers or motives he has not given.
  */
-const standards = [
-  { value: 'Only', caption: 'healthcare, nothing else' },
-  { value: 'Yours', caption: 'accounts, from day one' },
-  { value: 'Fixed', caption: 'price, agreed in writing' },
-  { value: 'Never', caption: 'a template sold as bespoke' },
+const path = [
+  { t: 'Gujarat', d: 'I studied information technology and web development, and began building websites.' },
+  { t: 'Canada', d: 'I studied cybersecurity, then spent 15 months supporting Microsoft Azure customers at Sherweb, a Microsoft partner.' },
+  { t: 'Mehsana', d: 'I came home and started CareInflow in 2026, for healthcare and nothing else.' },
 ];
 
-const notList = [
-  'an advertising agency',
-  'a general social-media or creative agency',
-  'an app development company',
-  'an IT consultancy',
+const means = [
+  { t: 'You talk to the person doing the work', d: 'The first message, the words, the design, the build and the answer on a Tuesday afternoon all come from me. Nothing is passed along and nothing gets lost.' },
+  { t: 'You are told what I cannot do', d: 'I do not promise the same day, or a place on Google. I tell you when something will be ready, and what it can and cannot do for you.' },
+  { t: 'You are not stuck with me', d: 'Your domain, hosting, listing and website are in your name from the start, with notes another developer can follow. If I were not here tomorrow, your website would be.' },
 ];
 ---
 
 <BaseLayout {title} {description} path="/about" {schema}>
-  <PageHero
-    label="About the studio"
-    title="A healthcare-only studio in Mehsana, and the person who runs it."
-    lede="CareInflow exists because good clinics are routinely represented badly online. We make the content, the website and the Google presence a healthcare practice deserves, with the same professionalism patients meet inside it. Clinics are the only work this studio takes, so every practice gets the benefit of the last one."
-    stats={standards.map((s) => ({ value: s.value, caption: s.caption }))}
-  >
-    {/* The one hero whose source is portrait (900x1117) rather than the 3:2
-        every other editorial image uses, so a landscape band will always crop
-        it. The answer is to crop it well rather than to pretend otherwise:
-        his face sits 9–43% down the frame, so the crop is pulled up and keeps
-        it. Do not remove the object-position here — centred, it cuts the top
-        of his head off. */}
-    <figure slot="aside" class="m-0">
-      <Image
-        src={studioImage}
-        alt="Jaidev Jethi working at a wooden desk in the Mehsana studio, laptop open and a printed page beside it."
-        widths={[400, 600, 800]}
-        sizes="(min-width: 1024px) 400px, 92vw"
-        loading="eager"
-        fetchpriority="high"
-        class="aspect-[3/2] w-full rounded-3xl border border-panel-line object-cover object-[50%_15%]"
-      />
-      <figcaption class="mt-3 font-mono text-[11px] uppercase leading-[1.6] tracking-[0.06em] text-panel-text-faint">
-        The studio in Mehsana, where every build is made.
-      </figcaption>
-    </figure>
-  </PageHero>
-
-  <section class="band-mist" aria-labelledby="founder-title">
-    <div class="section shell grid items-start gap-14 lg:grid-cols-[1fr_400px] lg:gap-20">
-      <div>
-        <div class="mb-10 grid gap-7 sm:grid-cols-[190px_1fr] sm:items-start sm:gap-8">
-          <figure class="m-0">
-            <Image
-              src={founderImage}
-              alt="Jaidev Jethi, founder of CareInflow, holding a tablet in a clinic corridor."
-              widths={[190, 380]}
-              sizes="(min-width: 640px) 190px, 60vw"
-              loading="lazy"
-              class="aspect-[4/5] w-full rounded-3xl border border-line bg-surface object-cover object-top"
-            />
-          </figure>
-          <div>
-            <p class="label-mono text-faint" style="letter-spacing:0.12em">Founder</p>
-            <p class="mt-2 text-[24px] font-extrabold tracking-[-0.03em] text-ink">{BUSINESS.founder}</p>
-            <p class="mt-3 max-w-[46ch] text-[16px] leading-[1.65] text-body">
-              Web developer, then cybersecurity student in Canada, then more
-              than a year at Microsoft. Now making websites and healthcare
-              content for clinics in Gujarat: the work he came home to do.
-            </p>
-            <p class="mt-4 flex flex-wrap gap-x-5 gap-y-1.5">
-              <a href={href('/process')} class="prose-link text-[15px]">How the work runs <span class="go" aria-hidden="true">→</span></a>
-              <a href={href('/work')} class="prose-link text-[15px]">See the portfolio <span class="go" aria-hidden="true">→</span></a>
-            </p>
-          </div>
-        </div>
-
-        <div class="prose-ci">
-          <h2 id="founder-title">Who runs CareInflow?</h2>
-          <p>
-            CareInflow was started by <strong>{BUSINESS.founder}</strong>. He
-            studied information technology and web development in Gujarat.
-            He then studied cybersecurity in Canada, and worked at Microsoft
-            for more than a year. That is where he learned what professional
-            engineering standards look like from the inside.
-          </p>
-          <p>
-            He could have stayed abroad. He came back to Gujarat to build
-            something of his own instead.
-          </p>
-          <p>
-            The problem he chose is easy to see. Many practices here give
-            excellent care, but their websites are old, generic or broken.
-            Patients notice that gap before they ever meet the doctor.
-          </p>
-          <p>
-            So he kept CareInflow to healthcare only, instead of opening one
-            more general web agency. Doing one kind of work again and again is
-            how the work gets genuinely good: the same reason specialists
-            exist in medicine.
-          </p>
-          <Figure
-            src={studioTeam}
-            alt="Work in progress on two screens in the studio: a clinic page being laid out on one, the code behind it on the other."
-            caption="One kind of client, built over and over"
-            maxWidth={680}
-          />
-          <h2>What do we promise, and what do we refuse?</h2>
-          <p>
-            Our standards are published, because published standards are
-            harder to quietly drop: speed measured against a stated reference,
-            accessibility on every build, every account registered in your
-            name, and honest answers even when they cost us the project. The
-            <a href={href('/process')}>method page</a> shows how a build runs week
-            by week, and the <a href={href('/work')}>portfolio</a> shows what we
-            have shipped, in full, with the reasoning behind every decision.
-          </p>
-        </div>
-      </div>
-
-      <aside class="top-24 grid gap-4 lg:sticky">
-        <div class="rounded-3xl border border-line bg-canvas p-7">
-          <h2 class="label-mono mb-5 text-faint" style="letter-spacing:0.12em">Standards held</h2>
-          <dl class="grid gap-5">
-            {standards.map((s) => (
-              <div class="border-b border-hairline pb-4 last:border-b-0 last:pb-0">
-                <dd class="text-[24px] font-extrabold tracking-[-0.04em] text-ink">{s.value}</dd>
-                <dt class="mt-0.5 text-[14px] text-muted">{s.caption}</dt>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div class="rounded-3xl border border-line bg-canvas p-7">
-          <h2 class="label-mono mb-4 text-faint" style="letter-spacing:0.12em">What CareInflow is not</h2>
-          <ul class="grid gap-2 text-[15px] leading-[1.6] text-muted">
-            {notList.map((n) => (
-              <li>· not {n}</li>
-            ))}
-          </ul>
-          <p class="mt-4 border-t border-hairline pt-4 text-[14px] leading-[1.6] text-muted">
-            Healthcare websites, healthcare content, Google Business Profile,
-            local SEO and ongoing care, for healthcare practices. That is the
-            whole list.
-          </p>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  {/* This section closed the page on a heading, a paragraph and a button, at
-      the tail of the longest prose run on /about (1.5 screens). The photograph
-      is the section's own subject — the visit, and the person you actually
-      deal with — so it earns the slot rather than filling it. */}
-  <section class="section shell">
-    <div class="grid items-center gap-12 lg:grid-cols-[1fr_460px] lg:gap-16">
-      <div>
-        <SectionHead
-          label="Where we are today"
-          title="Based in Mehsana. Working with clinics anywhere."
-          lede="Every practice gets fixed terms in writing and direct access to the person doing the work. We are near enough to visit clinics across Gujarat and photograph them properly, and everything except the photography works just as well at a distance."
-        />
-        <p class="mt-7">
-          <a href={href('/contact')} class="btn-secondary px-6 py-3.5 text-[16px]">Start with a free review</a>
+  <section class="panel-depth overflow-clip pt-10 sm:pt-16" aria-labelledby="about-title">
+    <div class="shell grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+      <div class="lg:pb-20">
+        <h1 id="about-title" class="text-[clamp(38px,5vw,72px)] font-extrabold leading-[0.99] tracking-[-0.05em] text-balance text-surface">
+          I’m Jaidev. I make what patients see before they meet you.
+        </h1>
+        <p class="mt-7 max-w-[600px] text-[19px] leading-[1.6] text-panel-text sm:text-[21px]">
+          CareInflow is my studio in Mehsana. I write, design and build the work
+          myself, and I answer the messages. There is nobody in between.
+        </p>
+        <p class="mt-8 flex flex-wrap gap-3">
+          <a href={whatsappFor('quote')} rel="noopener" class="btn-whatsapp px-6 py-4 text-[17px]">Message me</a>
+          <a href={href('/work')} class="btn-on-dark px-6 py-[15px] text-[17px]">See the work</a>
         </p>
       </div>
-      <Figure
-        src={gujaratMap}
-        alt="An illustrated map of North Gujarat with Mehsana lit at the centre and lines running out to Patan, Visnagar, Gandhinagar and Ahmedabad."
-        caption="Mehsana at the centre, and the towns it reaches"
-        maxWidth={460}
-      />
+      <div class="rounded-t-3xl bg-vivid px-6 pt-8 sm:px-10">
+        <Image
+          src={portrait}
+          alt="Jaidev Jethi, founder of CareInflow."
+          widths={[320, 480, 640]}
+          sizes="(min-width: 1024px) 420px, 80vw"
+          loading="eager"
+          fetchpriority="high"
+          class="mx-auto block h-auto w-full max-w-[420px]"
+        />
+      </div>
     </div>
   </section>
 
-  <FaqSection
-    {faqs}
-    label="Questions about the studio"
-    title="Questions about the studio"
-  />
+  <section class="bg-surface" aria-labelledby="path-title">
+    <div class="section shell">
+      <SectionHead id="path-title" title="How I got here" />
+      <ol class="mt-9 grid gap-x-10 gap-y-8 lg:grid-cols-3">
+        {path.map((p) => (
+          <li class="border-t-2 border-ink pt-5">
+            <h3 class="text-[26px] font-extrabold tracking-[-0.038em] text-ink">{p.t}</h3>
+            <p class="mt-2 text-[17.5px] leading-[1.6] text-body-deep">{p.d}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-10 max-w-[760px] text-[19px] leading-[1.65] text-body-deep">
+        Many practices here give excellent care and look careless online. Patients
+        see that gap before they ever meet the doctor. I wanted to work on it, and
+        only on it, because doing one kind of work again and again is how it gets
+        good. Doctors specialise for the same reason.
+      </p>
+    </div>
+  </section>
 
-  <CtaPanel nextStep={{ label: 'See the portfolio', href: '/work' }} />
+  <section class="band-powder" aria-labelledby="means-title">
+    <div class="section shell grid gap-x-20 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <SectionHead id="means-title" title="What one person means for you" />
+      <dl>
+        {means.map((m) => (
+          <div class="border-t border-line-strong py-6">
+            <dt class="text-[23px] font-extrabold leading-[1.2] tracking-[-0.034em] text-ink">{m.t}</dt>
+            <dd class="mt-2 max-w-[620px] text-[17.5px] leading-[1.6] text-body-deep">{m.d}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="bg-vivid text-ink" aria-labelledby="only-title">
+    <div class="section shell grid gap-x-20 gap-y-8 lg:grid-cols-2">
+      <div>
+        <h2 id="only-title" class="text-[clamp(30px,3.7vw,50px)] font-extrabold leading-[1.05] tracking-[-0.042em] text-balance">{NMC.headline}</h2>
+      </div>
+      <div class="text-[18px] leading-[1.6]">
+        <p>{NMC.line}</p>
+        <p class="mt-4">
+          I read the notice itself and wrote down what it leaves open to you.
+          {' '}<a href={href(NMC.guide)} class="font-bold underline underline-offset-4">Twenty things you can publish</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface" aria-labelledby="judge-title">
+    <div class="section shell grid gap-x-20 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <SectionHead id="judge-title" title="Judge it for yourself" lede="I would rather show you things than describe them." />
+      <ul class="text-[19px] leading-[1.5]">
+        {[
+          { l: 'A live website for a dental clinic, in two languages', h: href('/work/pramukh-dental') },
+          { l: 'Our posts, in English, Gujarati and Hindi', h: href('/work#content') },
+          { l: 'What clients and visitors wrote about us on Google', h: GBP_URL, out: true },
+          { l: 'Our prices, before you ask', h: href('/pricing') },
+          { l: `The studio, at ${BUSINESS.address.street}, ${BUSINESS.address.locality}`, h: href('/contact') },
+        ].map((x) => (
+          <li class="border-t border-line">
+            <a href={x.h} rel={x.out ? 'noopener' : undefined} class="flex items-baseline justify-between gap-6 py-4.5 font-bold tracking-[-0.018em] text-ink hover:text-surgical">
+              {x.l}<span class="go shrink-0 text-surgical" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FaqSection {faqs} title="Questions about the studio" />
+  <CtaPanel nextStep={{ label: 'Or see how a project runs', href: '/process' }} />
 </BaseLayout>

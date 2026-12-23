@@ -1,122 +1,78 @@
 ---
+/**
+ * The footer: who this is, how to reach them, where everything lives.
+ *
+ * The Google map used to load here on every page. It is on /contact now, where
+ * somebody is looking for it, so the other fifty pages load nothing from
+ * Google. The address, the listing link and the structured data are unchanged.
+ */
 import {
   BUSINESS,
   BOOKING_URL,
   FOOTER_GROUPS,
+  GBP_URL,
   HOURS_LABEL,
-  WHATSAPP_URL,
-  INSTAGRAM_URL,
   INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  WHATSAPP_URL,
 } from '@/config/site';
+import { REACH } from '@/config/policy';
 import { href } from '@/lib/url';
-import MapPanel from '@/components/MapPanel.astro';
 
 const year = new Date().getFullYear();
 
-/**
- * Every town in `serviceAreas` has a page, so every town links.
- *
- * This was a hand-kept map of the three towns that had pages, with the rest
- * falling through to plain text — correct when it was written, and silently
- * wrong once the other six pages existed. Deriving the slug means the list
- * cannot fall behind the content again.
- */
-const areaHref = (city: string) => `/areas/${city.toLowerCase()}`;
-
-/**
- * The three ways to reach the studio, in the order they are meant to be used.
- *
- * This block is deliberately quiet. `CtaPanel` sits directly above the footer
- * on every page and makes the ask in full, so repeating it here at the same
- * weight would be the same pitch twice in one screen. What the footer owes a
- * reader who has scrolled this far is the details, laid out so they can be
- * scanned — not another attempt to convert them.
- */
-const ROUTES = [
-  {
-    label: 'WhatsApp',
-    value: BUSINESS.phoneDisplay,
-    note: 'Usually answered the same day',
-    url: WHATSAPP_URL,
-    class: 'link-whatsapp-dark',
-  },
-  {
-    label: 'Phone',
-    value: `Call ${BUSINESS.phoneDisplay}`,
-    note: HOURS_LABEL,
-    url: `tel:${BUSINESS.phone}`,
-    class: 'text-panel-text hover:text-surface',
-  },
-  {
-    label: 'Meeting',
-    value: 'Book a time to talk',
-    note: 'Online, at a time you pick',
-    url: BOOKING_URL,
-    class: 'text-panel-accent hover:text-surface',
-    /* Calendly is somebody else's page and is never framed on ours, so every
-       link to it leaves in a tab of its own — same as the two controls on
-       /contact. WhatsApp and tel: are handed to an app, not a tab, so they do
-       not take this. */
-    newTab: true,
-  },
-];
+/** Every name in serviceAreas has a page (check-areas.mjs), so every name links. */
+const areaHref = (city: string) => href(`/areas/${city.toLowerCase()}`);
 ---
 
-{/*
-  FOUR BANDS, each one holding things of comparable height.
-
-  This footer measured 1306px — 1.8 screens — for a reason worth recording.
-  One column stacked six blocks (brand, tagline, three routes, address,
-  Instagram, and a 300px map) to 890px, and the five nav columns stretched to
-  match it. Each of those held about 150px of links inside an 890px box, so
-  the widest part of the footer was roughly 740px of nothing, five times over.
-
-  The map was the cause. A tall element at the bottom of a stack sets the
-  height of every column beside it, so it now sits in a band with the address
-  and the contact routes — content of its own scale — and the navigation row
-  is free to be exactly as tall as its links.
-
-  `items-start` throughout, because stretching is what produced the dead space.
-*/}
 <footer class="panel-depth">
-  <div class="section shell">
-
-    {/* BAND 1 — who we are, and everything you can navigate to. Both halves
-        are short, so this row is now set by the tallest nav column. */}
-    <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,260px)_1fr] lg:gap-20">
+  <div class="shell pb-12 pt-16 sm:pt-20">
+    <div class="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
       <div>
-        <div class="mb-4 flex items-center gap-2.5">
-          <img
-            src={href('/logo-light.svg')}
-            alt=""
-            width="28"
-            height="26"
-            loading="lazy"
-            decoding="async"
-            class="block h-6 w-auto"
-          />
-          <span class="text-lg font-extrabold tracking-[-0.03em] text-surface">CareInflow</span>
-        </div>
-        <p class="text-sm leading-[1.7] text-panel-text-faint">
-          Websites, local SEO, and Google Business Profile management, for
-          healthcare practices and nothing else.
+        <a href={href('/')} class="inline-flex items-center gap-3 hover:no-underline" aria-label="CareInflow, home">
+          <img src={href('/logo-light.svg')} alt="" width="34" height="32" loading="lazy" decoding="async" class="block h-8 w-auto" />
+          <span class="text-[24px] font-extrabold tracking-[-0.035em] text-surface">CareInflow</span>
+        </a>
+        <p class="mt-5 max-w-[400px] text-[17px] leading-[1.55] text-panel-text">
+          Websites, reels and posts, and Google profiles for clinics and hospitals.
+          {' '}{REACH.short}
+        </p>
+        <dl class="mt-7 grid gap-4 text-[16px]">
+          <div>
+            <dt class="meta text-panel-text-dim">WhatsApp and phone</dt>
+            <dd class="mt-0.5 flex flex-wrap gap-x-5">
+              <a href={WHATSAPP_URL} rel="noopener" class="link-whatsapp-dark inline-flex min-h-[28px] items-center">{BUSINESS.phoneDisplay}</a>
+              <a href={`tel:${BUSINESS.phone}`} class="inline-flex min-h-[28px] items-center font-semibold text-panel-text hover:text-surface">Call</a>
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[28px] items-center font-semibold text-panel-text hover:text-surface">Book a call</a>
+            </dd>
+            <dd class="meta text-panel-text-dim">{HOURS_LABEL}, India time</dd>
+          </div>
+          <div>
+            <dt class="meta text-panel-text-dim">Studio</dt>
+            <dd class="mt-0.5">
+              <address class="not-italic leading-[1.55] text-panel-text">
+                {BUSINESS.address.street}, {BUSINESS.address.locality},<br />
+                {BUSINESS.address.region} {BUSINESS.address.postalCode}, India
+              </address>
+            </dd>
+          </div>
+        </dl>
+        <p class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[16px]">
+            <a href={INSTAGRAM_URL} rel="noopener" class="inline-flex min-h-[28px] items-center font-semibold text-panel-text hover:text-surface">
+              <span class="sr-only">Instagram: </span>{INSTAGRAM_HANDLE}
+            </a>
+            <a href={GBP_URL} rel="noopener" class="inline-flex min-h-[28px] items-center font-semibold text-panel-text hover:text-surface">Google reviews and map</a>
         </p>
       </div>
 
-      <nav
-        aria-label="Footer"
-        class="grid grid-cols-2 items-start gap-x-10 gap-y-11 sm:grid-cols-3 sm:gap-x-14 xl:grid-cols-5 xl:gap-x-10"
-      >
+      <nav aria-label="Footer" class="grid grid-cols-2 items-start gap-x-8 gap-y-10 sm:grid-cols-4">
         {FOOTER_GROUPS.map((group) => (
           <div>
-            <h2 class="label-mono mb-4 text-panel-text-faint">{group.title}</h2>
-            <ul class="flex flex-col gap-1.5">
+            <h2 class="label-text mb-3 text-panel-accent">{group.title}</h2>
+            <ul class="grid gap-0.5">
               {group.links.map((link) => (
                 <li>
-                  <a
-                    href={href(link.href)}
-                    class="inline-flex min-h-[24px] items-center text-sm text-panel-text-dim hover:text-surface"
-                  >
+                  <a href={href(link.href)} class="inline-flex min-h-[30px] items-center text-[15.5px] leading-[1.35] text-panel-text hover:text-surface">
                     {link.label}
                   </a>
                 </li>
@@ -127,125 +83,25 @@ const ROUTES = [
       </nav>
     </div>
 
-    {/* BAND 2 — how to reach the studio, where it is, and the map, side by
-        side. Three things of similar height, which is why the map belongs
-        here rather than at the foot of a column. */}
-    {/* Two columns from sm, three from lg. Left at one column the three blocks
-        stack, and on a 768 tablet that alone added 235px of footer. */}
-    <div class="mt-10 grid items-start gap-x-10 gap-y-9 border-t border-panel-divider pt-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-[minmax(0,260px)_minmax(0,1fr)_minmax(0,380px)] lg:gap-x-20 lg:pt-10">
-      <div>
-        {/* Each route carries what a reader actually wants to know before
-            using it: how fast it is answered, when someone picks up, what
-            happens after. A bare list of three links answers none of that. */}
-        <h2 class="label-mono mb-3.5 text-panel-text-faint">Reach us</h2>
-        <ul class="grid gap-3.5">
-          {ROUTES.map((route) => (
-            <li class="grid gap-0.5">
-              <a
-                href={route.url}
-                target={route.newTab ? '_blank' : undefined}
-                rel={route.newTab ? 'noopener noreferrer' : 'noopener'}
-                class:list={[
-                  'inline-flex min-h-[24px] w-fit items-center text-[15px] font-semibold',
-                  route.class,
-                ]}
-              >
-                {route.value}
-              </a>
-              <span class="text-[13px] leading-[1.5] text-panel-text-faint">{route.note}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div>
-        <h2 class="label-mono mb-3.5 text-panel-text-faint">The studio</h2>
-        <address class="text-sm not-italic leading-[1.7] text-panel-text-faint">
-          {BUSINESS.address.street},<br />
-          {BUSINESS.address.locality}, {BUSINESS.address.region} {BUSINESS.address.postalCode}, India
-        </address>
-        <p class="mt-2 text-[13px] leading-[1.5] text-panel-text-faint">
-          One studio, and no branch offices anywhere.
-        </p>
-
-        {/*
-          A profile, kept out of "Reach us" beside it on purpose — that list is
-          three ways to reach the studio and the count is stated as a fact on
-          other pages. Instagram is somewhere to look at the work, not a way to
-          get an answer.
-
-          It takes the site's own `a-social` accent rather than Instagram's
-          brand colours, none of which survive this ground: their pink measures
-          3.61 on midnight and their purple 3.07, both under AA, and their
-          orange clears it only by being warm, which this palette bans.
-        */}
-        <h2 class="label-mono mb-3 mt-8 text-panel-text-faint">Elsewhere</h2>
-        <a
-          href={INSTAGRAM_URL}
-          rel="noopener"
-          class="inline-flex min-h-[24px] w-fit items-center gap-2 text-[15px] font-semibold text-a-social-vivid hover:text-surface"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" />
-            <circle cx="12" cy="12" r="4" />
-            <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
-          </svg>
-          {INSTAGRAM_HANDLE}
-        </a>
-        <span class="mt-0.5 block text-[13px] leading-[1.5] text-panel-text-faint">
-          Work in progress, and finished builds
-        </span>
-      </div>
-
-      {/* Lazy, and several screens below the fold on every page, so a reader
-          who never reaches the footer never requests anything from Google.
-          A fixed aspect reserves the space, so it cannot shift the page.
-
-          Hidden on a phone. It cost about 280px at the bottom of every page on
-          the site, and a map a reader has to pinch is worse than the address
-          and the directions link sitting right above it, both of which open the
-          reader's own maps app on a tap. It returns at sm, where it sits beside
-          the studio details instead of under them. */}
-      <MapPanel class="hidden sm:col-span-2 sm:block lg:col-span-1" onPanel />
+    <div class="mt-14 border-t border-panel-line pt-7">
+      <h2 class="label-text text-panel-accent">Cities and towns we work with</h2>
+      <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-0.5">
+        {BUSINESS.serviceAreas.map((city) => (
+          <li>
+            <a href={areaHref(city)} class="inline-flex min-h-[30px] items-center text-[15.5px] text-panel-text hover:text-surface">{city}</a>
+          </li>
+        ))}
+      </ul>
     </div>
 
-    {/* The towns used to run as one unbroken mono line, which read as a list
-        of keywords rather than a list of places. Labelled and given room, it
-        reads as what it is: where the work happens. */}
-    <div class="mt-10 grid gap-5 border-t border-panel-divider pt-8 lg:mt-14 lg:grid-cols-[minmax(0,260px)_1fr] lg:gap-20 lg:pt-10">
-      {/* Not "Where we work" — that is already a nav group heading above, and
-          two identical headings in one landmark is a maze to anyone browsing
-          by heading. */}
-      <h2 class="label-mono text-panel-text-faint">Towns we serve</h2>
-      <div>
-        {/* A wrapping list rather than inline text with separator spans. Those
-            spans carried their own padding, so at 320px a separator left
-            behind at the end of a line pushed 15px past the viewport. Flex gap
-            wraps cleanly and a list of places is a list. */}
-        <ul class="flex flex-wrap items-center gap-x-1 gap-y-0.5 text-sm text-panel-text-faint">
-          {BUSINESS.serviceAreas.map((city, i) => (
-            <li class="flex items-center">
-              {i > 0 && (
-                <span class="pr-1 text-panel-line-alt" aria-hidden="true">·</span>
-              )}
-              <a
-                href={href(areaHref(city))}
-                class="inline-flex min-h-[24px] items-center text-panel-text-dim hover:text-surface"
-              >
-                {city}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p class="mt-1.5 text-[13px] leading-[1.6] text-panel-text-faint">
-          Places we serve, not places we staff. Based in Mehsana, and further
-          afield where the work suits it.
-        </p>
-      </div>
+    <div class="mt-8 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2 border-t border-panel-line pt-6 text-[14px] leading-[1.6] text-panel-text-dim">
+      <p>© {year} {BUSINESS.name}. Designed and built by hand in {BUSINESS.address.locality}.</p>
+      {/* Microsoft asks sites that run Clarity to say so on the page, not only
+          in the policy. One plain sentence does it. */}
+      <p>
+        We use Microsoft Clarity to see how this site is used.
+        {' '}<a href={href('/privacy')} class="font-semibold text-panel-text underline underline-offset-4 hover:text-surface">What it records</a>
+      </p>
     </div>
-
-    <p class="mt-9 border-t border-panel-divider pt-6 text-[14px] leading-[1.7] text-panel-text-faint">
-      © {year} {BUSINESS.name}. Built by hand in Mehsana, and this site is our own best evidence.
-    </p>
   </div>
 </footer>

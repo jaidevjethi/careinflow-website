@@ -1,0 +1,16 @@
+---
+/** Google categories by specialty, read from the specialty pages so the two never differ. */
+import { getCollection } from 'astro:content';
+import { href } from '@/lib/url';
+
+const rows = (await getCollection('specialties')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<div class="not-prose my-8 border-t border-line-strong">
+  {rows.map((r) => (
+    <p class="m-0 grid gap-x-6 gap-y-0.5 border-b border-line py-3 text-[16.5px] leading-[1.5] sm:grid-cols-[180px_minmax(0,1fr)]">
+      <a href={href(`/specialties/${r.id}`)} class="font-bold text-ink underline decoration-line-strong decoration-1 underline-offset-4">{r.data.navLabel}</a>
+      <span class="text-body-deep">{r.data.gbpCategories.join(', ')}</span>
+    </p>
+  ))}
+</div>

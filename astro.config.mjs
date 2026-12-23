@@ -103,7 +103,12 @@ export default defineConfig({
       assetsInlineLimit: 0,
     },
   },
+  /*
+   * All styles travel inside the page. Most visits here are one or two pages on
+   * a phone, and a separate stylesheet is a second round trip before anything
+   * can be drawn. Compressed, the whole sheet is about 10KB.
+   */
   build: {
-    inlineStylesheets: 'auto',
+    inlineStylesheets: 'always',
   },
 });

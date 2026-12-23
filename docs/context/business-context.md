@@ -1,35 +1,26 @@
 # CareInflow — Business Context Specification
 
 > Source of truth for what CareInflow is, what it sells, who it serves, and how it speaks.
+> What it takes on, and what stays the client's: [business-policy.md](business-policy.md).
 > Companion docs: [website-strategy.md](website-strategy.md) · [technical-seo-spec.md](technical-seo-spec.md) · [proof-library.md](proof-library.md) · design: [../design/careinflow-design-system.dc.html](../design/careinflow-design-system.dc.html)
 
 ## Business Overview
 
-CareInflow is a healthcare-only digital studio in Mehsana, Gujarat.
-
-It helps doctors and clinics build a trustworthy digital presence through
-healthcare content, websites, Google and local search. The specialisation is
-the client — healthcare practices, and nobody else — not a production medium.
+CareInflow is a studio in Mehsana, Gujarat, that works only for healthcare. It
+designs what patients see before they visit: new websites, reels and posts, and
+Google profiles, for clinics and hospitals across Gujarat, the rest of India and
+abroad.
 
 It started in 2026 and is run by its founder, Jaidev Jethi. That is said
 plainly and never apologised for: a practice works directly with the person
 doing the work, not with an account manager.
 
-## The three pillars
+## The three kinds of work
 
-They work together, and a practice can start with any one of them.
-
-```
-Doctor has knowledge and footage
-  → CareInflow turns it into reels, posts and carousels   (content: the easy front door)
-  → the doctor comes to trust the studio
-  → the gaps in the website and Google listing become visible
-  → a website and local-search foundation                  (the higher-value project)
-  → Local SEO & Google Care continues after launch         (the recurring work)
-```
-
-**Sell the thing the practice actually needs.** A content client is never
-pushed into a website; a website client is never pushed into content.
+A practice can start with any one of them. **Sell the thing it actually needs.** A
+content client is never pushed into a website, and a website client is never pushed
+into content. Websites are the larger project, content the easy front door, Google the
+work every practice can use whoever built its website.
 
 ### 1. Healthcare content
 
@@ -56,27 +47,24 @@ No claim is ever made about reach, followers, leads, patients or revenue.
 
 ### 2. Healthcare websites
 
-Custom websites for healthcare practices: a page per treatment, written for a
-worried patient, fast on a mid-range Android, with WhatsApp and tap-to-call on
-every page. Four packages (Foundation, Practice, Growth, Multi-Doctor /
-Multi-Location). Every one ships with the local-search foundation and the
-Google listing set up, and starts with an audit of the listing.
+**New websites only**, since 23 December 2026. A practice that already has one keeps
+its domain and gets a completely new site. We do not repair, finish, take over or
+maintain a site somebody else built. The whole rule is in
+[business-policy.md](business-policy.md).
 
-### 3. Google & local search
+Four sizes: up to 5 pages, 10, 18, or agreed in the scope for hospitals and several
+branches. A page limit is a limit: promise "your main treatments", never "a page for
+every treatment". The Google listing is checked before each project and set up or
+rebuilt with it.
 
-- **Google Business Profile rebuild**, one-time: setup or rebuild, categories,
-  services, business information, hours, photos and profile sections, questions,
-  a review-response workflow and local-search groundwork. The practice keeps
-  ownership of its profile.
-- **Local SEO & Google Care**, monthly: the profile maintained, review replies
-  drafted for approval, search queries watched, website content updates, one new
-  treatment page a month, speed checks and a monthly report.
-- **Website Care**, monthly and priced to scope, for a practice that wants its
-  website looked after without the Google work.
+### 3. Google
 
-The objective is the groundwork that decides whether a practice can compete in
-local search. Ranking depends on relevance, distance, prominence, competition,
-reviews, time, website quality and profile quality, and nothing guarantees it.
+- **Google Business Profile rebuild**, once, for any practice.
+- **Local SEO & Google Care**, monthly, for websites we built.
+- **Google listing care**, monthly, for everybody else. Quoted: no figure is approved.
+- **Website Care**, monthly and quoted, for websites we built.
+
+Ranking depends on relevance, distance and prominence, and nothing guarantees it.
 
 ## What CareInflow does NOT sell
 
@@ -103,13 +91,14 @@ in [proof-library.md](proof-library.md).
 
 | Practice | What was trusted to CareInflow | Public link |
 |---|---|---|
-| Pramukh Multispeciality Dental Clinic | Website and Google Business Profile | pramukhdentalclinic.com, plus a full case study at /work/pramukh-dental/ |
+| Pramukh Multispeciality Dental Clinic | The website | pramukhdentalclinic.com, plus a case study at /work/pramukh-dental/ |
 | Akshar Wellness | Healthcare content: reels, posts, clinic creatives, flyers | instagram.com/akshar_360_wellness |
 | Sadbhav Physiotherapy Clinic | Healthcare reels | instagram.com/sadbhav_physiotherapy_clinic |
 
 "Akshar Wellness" is the public name the owner confirmed on 2026-10-08. Do not
-rename it. The portfolio's three other websites (Lavanya, Gati, Divyam) are
-samples with no business behind them and are labelled as samples everywhere.
+rename it. Gati is shown on /work as a sample. Lavanya and Divyam are older samples:
+their addresses stay online and are linked in one line, because they were made before
+the October 2026 rules and one is not healthcare.
 
 ## Target Customers
 
@@ -133,6 +122,10 @@ samples with no business behind them and are labelled as samples everywhere.
 - Healthcare startups
 - Medical consultants
 
+**Where:** Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar and Anand first, since that is
+where the larger practices are (founder, 2026-12-23), then the North Gujarat towns, the
+rest of India, and abroad.
+
 **Good enquiries over many enquiries.** The site should filter as well as
 attract. A practice that values healthcare specialisation, clear scope, reliable
 turnaround and ongoing content is a better client than one asking for thirty
@@ -153,7 +146,7 @@ communication with the founder.
 Rules that hold the list together:
 
 - Published figures are **starting points** for the scope described on the
-  page. The exact number is fixed in writing after the free review.
+  page. The exact number is fixed in writing before work starts.
 - **No discounts, no offers, with one exception**: the content packages'
   introductory rate for a new client's first three billed months. It is shown
   beside the regular price, never alone, and never as a saving or a deadline.
@@ -212,14 +205,13 @@ popular"), no promise about outcomes, no urgency. The full rules are in the
 
 ## Healthcare content integrity
 
-Part of how the work is done, not marketing theatre:
-
-- No invented patient results, fabricated testimonials or unsupported medical claims.
-- No identifying patient information, and no clinical images, without clear written consent.
-- No claim that a treatment works for everyone, and no fake before/after outcomes.
-- Patient testimonial videos need the patient's written consent; we do not add claims the patient did not make.
-- The doctor approves every piece for medical accuracy before it is published.
-- Where a professional advertising rule is discussed in copy, the current rule is verified first.
+- No invented results, testimonials or medical claims.
+- Nothing that identifies a patient.
+- For doctors on the medical register: no testimonials and no before-and-after pictures
+  as promotion, whatever the patient has agreed to
+  ([business-policy.md](business-policy.md), section 7).
+- The doctor approves every piece before it is published.
+- Before a rule is described in copy, read the rule itself, that day.
 
 ## Brand mark
 
@@ -230,33 +222,19 @@ The logo is the interlocking "C" monogram supplied by the founder
 
 ## Founder portrait
 
-Jaidev's portrait (`src/assets/jaidev-jethi.jpg`) appears on the About page
-beside the founder story and in a homepage strip, and is referenced by the
-Person schema. Framing stays "thoughtful technologist", never celebrity.
+`src/assets/jaidev-jethi-portrait.webp`, on the homepage, the About page and in the
+Person schema. Framing stays "the person who does the work", never celebrity.
 
-## Funnel
+## How people start
 
-Two offers, both on WhatsApp, both landing on `/contact`:
+One enquiry page, `/contact`, and WhatsApp behind every button:
 
-1. **The free digital review** of a practice's website, Google listing and local
-   search, returned within two working days. The default everywhere.
-2. **The sample-video reply**: send the topic and one clip, get back what the
-   edit would involve, the turnaround and the price. Free to ask; the editing is
-   never free.
+1. **A written quote.** The main ask everywhere.
+2. **The free review**, at `/contact/#review`. A first look, with edges.
+3. **A sample clip**, at `/contact/#content`. The reply is free, the editing is not.
 
-(`/free-review` was a second page competing for the same conversion and now
-redirects.) No gated downloads, and no discovery call *before* the review — the
-review comes first, and the conversation happens once there is something in the
-reader's hand to talk about.
-
-Since 2026-08-26 there is a second way into the review. Booking is a button in
-the `/contact` hero and a section of its own, opening Calendly in a new tab for
-visitors who would rather talk before reading anything. It does not replace the
-review and is never placed above it. Nothing of Calendly's loads on this site,
-so "no forms" still holds here — the form is on their page, not ours.
-
-Every ask carries the honest escape hatch — if the answer is "change nothing",
-we say so.
+A call can be booked and is never required. Nothing typed on the site is sent to us;
+the message is written in the visitor's browser and goes when they press send.
 
 ## Business Facts
 

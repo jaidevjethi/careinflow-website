@@ -1,0 +1,163 @@
+---
+/**
+ * How far the studio is from you, drawn as the road that joins the places we
+ * work: Palanpur to Surat, with the towns that sit off it on short branches.
+ * It answers
+ * the question a doctor in Surat has about a studio in Mehsana, and every stop
+ * is a link.
+ *
+ * A diagram, not a map: the order is real, the spacing is even.
+ */
+import { ROAD } from '@/config/city-data';
+import { href } from '@/lib/url';
+
+interface Props {
+  /** The city whose page this is on. */
+  highlight?: string;
+  dark?: boolean;
+  class?: string;
+}
+const { highlight, dark = false, class: className } = Astro.props;
+---
+
+<ol class:list={['road', dark && 'road-dark', className]} aria-label="Places we work, north to south, with the distance from our studio">
+  {ROAD.map((s) => {
+    const studio = s.km === 0;
+    const on = s.city === highlight;
+    return (
+      <li class:list={[s.spur && 'spur', studio && 'studio', on && 'on']}>
+        <span class="road-name">
+          {on ? <strong>{s.city}</strong> : <a href={href(`/areas/${s.city.toLowerCase()}`)}>{s.city}</a>}
+        </span>
+        <span class="road-km">{studio ? 'Our studio' : `about ${s.km} km`}</span>
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .road {
+    --line: var(--color-line-strong);
+    --stop: var(--color-surgical);
+    --hole: var(--color-surface);
+    --text: var(--color-ink);
+    --soft: var(--color-muted);
+    display: grid;
+    width: 100%;
+    max-width: 460px;
+  }
+  .road-dark {
+    --line: var(--color-panel-line-alt);
+    --stop: var(--color-panel-accent);
+    --hole: var(--color-panel);
+    --text: var(--color-panel-text);
+    --soft: var(--color-panel-text-dim);
+  }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    min-height: 38px;
+    padding-left: 44px;
+    font-size: 17px;
+    line-height: 1.25;
+    color: var(--text);
+  }
+  /* The road itself. */
+  li::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--line);
+  }
+  li:first-child::before {
+    top: 50%;
+  }
+  li:last-child::before {
+    bottom: 50%;
+  }
+  /* The stop. */
+  li::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    border: 4px solid var(--stop);
+    border-radius: 50%;
+    background: var(--hole);
+  }
+  .spur {
+    padding-left: 72px;
+  }
+  .spur::after {
+    left: 15px;
+    top: 50%;
+    width: 42px;
+    height: 16px;
+    border: 0;
+    border-radius: 0;
+    background:
+      radial-gradient(circle at 34px 50%, var(--hole) 0 3.5px, var(--stop) 4px 7.5px, transparent 8px),
+      linear-gradient(var(--line) 0 0) 0 50% / 28px 4px no-repeat;
+  }
+  .road-name :global(a) {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    font-weight: 600;
+    color: inherit;
+  }
+  .road-km {
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    color: var(--soft);
+  }
+  .studio {
+    min-height: 50px;
+  }
+  .studio::after {
+    left: 0;
+    width: 26px;
+    height: 26px;
+    margin-top: -13px;
+    border-width: 0;
+    background: var(--color-vivid);
+  }
+  .studio .road-km {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .on {
+    min-height: 58px;
+    font-size: 26px;
+    letter-spacing: -0.035em;
+  }
+  .on strong {
+    font-weight: 800;
+  }
+  .road-dark .on strong {
+    color: var(--color-surface);
+  }
+  .on .road-km {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .on:not(.spur):not(.studio)::after {
+    left: 1px;
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
+    border-width: 6px;
+    border-color: var(--color-vivid);
+  }
+</style>

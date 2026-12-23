@@ -1,0 +1,38 @@
+---
+/** One city's count, specialty by specialty. Real <table>, bars drawn inside it. */
+import { SPECIALTY_COUNTS } from '@/config/city-data';
+
+interface Props {
+  city: string;
+  class?: string;
+}
+const { city, class: className } = Astro.props;
+const rows = SPECIALTY_COUNTS[city];
+if (!rows) throw new Error(`No specialty count for "${city}" in city-data.ts`);
+const max = Math.max(...rows.map((r) => r.median));
+---
+
+<table class:list={['w-full table-fixed border-collapse text-left', className]}>
+  <caption class="sr-only">Google reviews and websites by specialty in {city}</caption>
+  <thead>
+    <tr class="text-[15px] leading-[1.4] text-muted">
+      <th scope="col" class="w-[36%] pb-3 pr-3 align-bottom font-semibold sm:w-[34%] sm:pr-4">Specialty</th>
+      <th scope="col" class="pb-3 align-bottom font-semibold">Reviews on the usual clinic</th>
+      <th scope="col" class="w-[22%] pb-3 pl-3 text-right align-bottom font-semibold sm:w-[24%] sm:pl-4">Have a website</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr class="border-t border-line">
+        <th scope="row" class="py-3 pr-3 text-[16px] font-bold sm:pr-4 sm:text-[17px] leading-[1.3] tracking-[-0.015em] text-ink">{r.name}</th>
+        <td class="py-3">
+          <span class="flex items-center gap-3">
+            <span class="block h-7 min-w-[4px] rounded-r-md bg-vivid" style={`width:${((r.median / max) * 66).toFixed(1)}%`} aria-hidden="true"></span>
+            <span class="text-[17px] font-extrabold tabular-nums tracking-[-0.02em] text-ink">{r.median}</span>
+          </span>
+        </td>
+        <td class="whitespace-nowrap py-3 pl-3 text-right text-[15.5px] sm:pl-4 sm:text-[16px] font-semibold tabular-nums text-body-deep">{r.withWebsite} of {r.clinics}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

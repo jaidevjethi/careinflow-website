@@ -1,131 +1,137 @@
 [
   {
-    "id": "why-healthcare-only",
-    "question": "Why does CareInflow only work with healthcare practices?",
-    "answer": "Because doing one kind of work makes the work better. A studio that builds for a restaurant one month and a clinic the next never learns either properly. Working only with dental, dermatology, physiotherapy, eye, orthopaedic, paediatric, gynaecology, cosmetic and mental health practices means we learn the patterns once: how patients search, what worries them, what earns their trust. Every practice we take on gets the benefit of the last one.",
+    "id": "what-does-it-cost",
+    "question": "What does a clinic website cost?",
+    "answer": "A new website starts at {{buildPractice}} for up to 5 pages, {{buildGoogle}} for up to 10 and {{buildSeo}} for up to 18. A site for several doctors, departments or branches starts at {{buildMulti}}. An extra page is {{extraPage}}. Your own price is fixed in writing before any work starts.",
     "pages": [
-      "faq",
       "home",
-      "about",
+      "faq",
       "services",
-      "specialties"
+      "contact"
     ],
     "order": 1
   },
   {
-    "id": "new-studio",
-    "question": "How established is CareInflow?",
-    "answer": "CareInflow started in 2026, and we would rather tell you that than let you work it out. What is not new is the standard behind it: the founder built websites in Gujarat, studied cybersecurity in Canada and spent more than a year at Microsoft before starting this. And every engagement is arranged so that a young studio is our risk to carry rather than yours. The price is fixed in writing before work begins. The domain, hosting, code and every account are in your name from day one, so if we ever part ways you lose nothing. Monthly plans run month to month with no lock-in. You talk to the person building your site, not an account manager. The portfolio shows what we have shipped, in full, and the free review shows you how we think before you have paid anything.",
+    "id": "already-have-website",
+    "question": "We already have a website. Can you work on it?",
+    "answer": "We build new websites rather than change ones other people built. If yours needs replacing, we build a completely new one and put it on the domain you already own. We look at what the current site does well first, so useful pages, addresses and photographs are not lost. If your site is fine as it is, we can still rebuild your Google listing or make your reels and posts.",
     "pages": [
+      "home",
       "faq",
-      "about",
       "pricing",
+      "services",
       "contact"
     ],
     "order": 2
   },
   {
-    "id": "what-does-it-cost",
-    "question": "What does a clinic website cost?",
-    "answer": "Our prices are published, so you do not have to ask. There are four website packages, and what separates them is how much of your local search we take responsibility for. The Foundation Website is {{buildPractice}}. The Practice Website, with a page per treatment and your Google listing rebuilt and matched to it, is {{buildGoogle}}, and it is the one we recommend for most practices. The Growth Website, built around the treatments you want to compete for, is {{buildSeo}}. A multi-doctor or multi-location practice starts at {{buildMulti}} and is quoted rather than packaged. After launch, Local SEO and Google Care is {{careGoogle}} a month. Healthcare content is priced separately: a reel is {{reel}}, and monthly packages start at {{contentStarter}}. Those are starting points for a described scope. Your exact number is fixed in writing after the free review, and sometimes the honest answer is 'less than you expected'.",
+    "id": "do-we-need-a-call",
+    "question": "Do we have to get on a call?",
+    "answer": "No. The work runs in writing: your brief, the quote, the words for each page and your approvals, on WhatsApp or email. If you prefer to talk, you can call or book a time, but it is never a condition.",
     "pages": [
-      "faq",
-      "pricing",
-      "contact",
-      "services"
-    ],
-    "order": 3
-  },
-  {
-    "id": "why-premium",
-    "question": "Why not use a cheap website builder or a freelancer?",
-    "answer": "You can, and for some practices that is genuinely enough. What you are paying us for is a different thing from the building. A freelancer will build you pages; we plan the path a worried patient takes from a search to a message, write every page to answer what they actually came with, and match the site to how your practice already looks and sounds. That layer is what decides whether a website earns anything, and it is why our sites cost more than a template and less than an agency charges for the same work.",
-    "pages": [
-      "faq",
-      "pricing",
-      "services"
-    ],
-    "order": 4
-  },
-  {
-    "id": "how-long",
-    "question": "How long does the whole process take?",
-    "answer": "A typical practice website takes four weeks: study, structure and words, design and build, then launch and measurement. Google Business Profile work runs alongside. We agree the timeline in writing before starting, and if something will take longer we say so at week one, not week four.",
-    "pages": [
-      "faq",
-      "process",
       "home",
-      "services"
-    ],
-    "order": 5
-  },
-  {
-    "id": "after-launch",
-    "question": "What happens after my website launches?",
-    "answer": "Whatever you choose. Local SEO and Google Care is {{careGoogle}} a month: your Google listing maintained, every review answered, the searches patients use watched, changes to your website, one new treatment page written and published each month, and a written report. For the website alone there is Website Care, a monthly plan priced to your site. Every package except the Foundation Website includes 90 days of support after launch before any of that starts. Without a plan you still own everything. Domain, hosting, code and accounts are in your name from day one, and that is written into every agreement.",
-    "pages": [
-      "faq",
-      "process",
-      "services"
-    ],
-    "order": 6
-  },
-  {
-    "id": "ranking-guarantee",
-    "question": "Will my clinic rank number one on Google?",
-    "answer": "We do not promise rankings, and we would be careful with anyone who does. Where a clinic appears depends on relevance, distance and prominence: how closely the practice matches the search, how far the patient is, and how well known the practice is, which takes in its reviews, the quality of its website and Google listing, the competition nearby, and time. None of that is something an agency can promise. What we control, and commit to in writing, is the groundwork that decides whether your clinic can compete: real pages for real searches, a properly maintained Google Business Profile, valid structured data, and speed that passes Google's own measurements.",
-    "pages": [
-      "faq",
-      "home"
-    ],
-    "order": 7
-  },
-  {
-    "id": "current-site-good-enough",
-    "question": "My clinic already has a website. Is that not enough?",
-    "answer": "Maybe, and the free review will tell you honestly. Before that, check three things tonight on your own phone. How long your site takes to load on mobile data. Whether your Google listing shows the right hours and recent photographs. Whether searching a treatment you offer brings up your site at all. Most practices find at least one surprise.",
-    "pages": [
-      "faq",
-      "home",
-      "contact"
-    ],
-    "order": 8
-  },
-  {
-    "id": "do-you-do-apps",
-    "question": "Do you build apps, do branding, or run advertising?",
-    "answer": "No. We are not an advertising agency, a branding studio or an app developer, and none of those is part of what we sell. We do healthcare websites, healthcare content, Google Business Profile, local SEO and ongoing care, for healthcare practices only. Those are what we are good at, and we would rather stay good at them.",
-    "pages": [
-      "faq",
-      "about"
-    ],
-    "order": 9
-  },
-  {
-    "id": "how-to-start",
-    "question": "How do we start?",
-    "answer": "Send your clinic's name on WhatsApp. Within two working days you get a free digital review of what a patient currently sees: your listing, your site, your search results, and the three clinics ranking above you. If the answer is 'change nothing', we will say that. If there is work worth doing, we talk it through for about an hour, on WhatsApp or a call or a meeting you book, whichever suits you. You will have read the review by then, so it is a conversation about your practice rather than a pitch. Then the review becomes the plan we quote against.",
-    "pages": [
       "faq",
       "contact",
       "process"
     ],
-    "order": 10
+    "order": 3
+  },
+  {
+    "id": "own-the-site",
+    "question": "Who owns the website and the accounts?",
+    "answer": "You do. The domain, hosting, Google listing and Search Console are in your name, and the finished website is yours. If you stop working with us, all of it stays with you, and we hand over the files and notes another developer would need.",
+    "pages": [
+      "home",
+      "faq",
+      "pricing",
+      "process",
+      "ownership"
+    ],
+    "order": 4
+  },
+  {
+    "id": "only-content",
+    "question": "Can we get only reels and posts?",
+    "answer": "Yes. A single reel is {{reel}} and monthly packages start at {{contentStarter}}. You record on your phone; we do the editing, captions, cover and text. You do not need a website from us. We do not post on your account or run ads.",
+    "pages": [
+      "home",
+      "faq",
+      "services",
+      "contact"
+    ],
+    "order": 5
   },
   {
     "id": "where-based",
-    "question": "Where is CareInflow based, and do you only work locally?",
-    "answer": "We work from F-27, Platinum Plaza, Radhanpur Rd, Mehsana, Gujarat 384005. Our clients are across Gujarat: Mehsana, Ahmedabad, Gandhinagar, Visnagar, Unjha, Patan, Kalol, Siddhpur, Palanpur and Rajkot, plus further afield where the work suits it. Photography is the one part that needs us in the room, so we come to you and arrange it as a proper visit. Everything else works just as well at a distance.",
+    "question": "Where are you, and do you work with clinics in other cities?",
+    "answer": "Our studio is at F-27, Platinum Plaza, Radhanpur Rd, Mehsana, Gujarat 384005. We take on practices in Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar and the rest of Gujarat, across India, and outside it. The work runs in writing, so it goes the same way in every city. If you need photographs, we give you a shot list for a photographer near you, or quote a visit.",
     "pages": [
+      "home",
       "faq",
       "contact"
+    ],
+    "order": 6
+  },
+  {
+    "id": "keep-domain",
+    "question": "Can we keep our domain name and email?",
+    "answer": "Yes to both. We connect the new website to the domain you own, and your email stays where it is. Before anything changes we write down every setting your email depends on. If a page address has to change, the old one is redirected to the new one.",
+    "pages": [
+      "faq",
+      "pricing",
+      "ownership",
+      "process"
+    ],
+    "order": 7
+  },
+  {
+    "id": "which-size",
+    "question": "Which website size do we need?",
+    "answer": "Count the treatments you want patients to find you for, then add about four pages for home, doctors, first visit and contact. A single doctor often fits in 5 pages. A clinic with five or six main treatments usually needs 10. If you are between two sizes, start with the smaller one and add a page when you need it.",
+    "pages": [
+      "faq",
+      "pricing",
+      "services"
+    ],
+    "order": 8
+  },
+  {
+    "id": "how-long",
+    "question": "How long does a website take?",
+    "answer": "Usually three weeks for 5 pages, four to five for 10, and six to seven for 18. A hospital or multi-branch site gets its own timeline in the scope. What decides it most is how quickly the words are approved, so we write them first.",
+    "pages": [
+      "faq",
+      "process",
+      "services"
+    ],
+    "order": 9
+  },
+  {
+    "id": "ranking-guarantee",
+    "question": "Will a new website put us at the top of Google?",
+    "answer": "Nobody can promise that. Google looks at how well you match the search, how far away the patient is and how well known you are; reviews, competition and time all play a part. What we control is the groundwork: the right pages, an accurate listing, and a site that opens quickly and can be read properly.",
+    "pages": [
+      "faq",
+      "pricing",
+      "services"
+    ],
+    "order": 10
+  },
+  {
+    "id": "hidden-costs",
+    "question": "What else might we have to pay for?",
+    "answer": "Three things go to other companies: your domain, your hosting if the provider charges for it, and business email if you want it. From us, an extra page is {{extraPage}} and a Gujarati version starts at {{gujarati}}. Registering a domain for you, moving email, or moving a very large old site is quoted before we start. Nothing is added unless you agree to it in writing.",
+    "pages": [
+      "faq",
+      "pricing",
+      "ownership"
     ],
     "order": 11
   },
   {
-    "id": "own-the-site",
-    "question": "Who owns the website, you or my practice?",
-    "answer": "Your practice, entirely. The domain, hosting, code, content, analytics and search accounts are all registered in your name from day one. If we ever part ways, you lose nothing and owe nothing further. We keep clients by being useful, not by holding their website hostage.",
+    "id": "payment-schedule",
+    "question": "How do payments work?",
+    "answer": "A standard website is paid half to begin and half at launch. Larger builds are paid in three parts: at the start, when you approve the design, and at launch. Monthly plans are billed in advance, and you can stop by sending a message.",
     "pages": [
       "faq",
       "pricing",
@@ -134,129 +140,134 @@
     "order": 12
   },
   {
-    "id": "keep-domain",
-    "question": "Can I keep my current domain name and email?",
-    "answer": "Yes. We build the new website and point your existing domain at it, so patients who already know your address still find you. We also set up redirects, so the pages Google has indexed keep working instead of turning into errors. Your email keeps running throughout, and we plan the switch so nothing goes down during clinic hours.",
+    "id": "gst-on-top",
+    "question": "Do the prices include GST?",
+    "answer": "Prices are in rupees and exclude GST where it applies. Your written quote shows the price, the tax and the total separately. Domain, hosting and email are paid by you to those companies directly, and we never mark them up.",
     "pages": [
-      "faq"
+      "faq",
+      "pricing"
     ],
     "order": 13
   },
   {
-    "id": "do-you-do-social",
-    "question": "Do you make social media content for clinics?",
-    "answer": "Yes, as healthcare content: reels, posts and carousels made from footage and ideas you send us, ready to publish. A single reel is {{reel}}: edited, captioned in Gujarati or English, with graphics, a cover and the caption written. Three monthly packages start at {{contentStarter}} a month, each a fixed count of reels and posts, with an introductory rate for your first three billed months. Posting, filming, ads and replying to messages are not part of our packages, and every piece stays inside the limits patient privacy sets. We do not chase follower counts or promise reach.",
-    "pages": [
-      "faq"
-    ],
-    "order": 14
-  },
-  {
-    "id": "payment-schedule",
-    "question": "Do I have to pay everything upfront?",
-    "answer": "No. A standard build is paid in two halves, one to begin and one at launch. Larger builds split into three: at the start, at design approval, and at launch. Monthly plans are billed monthly in advance and you can stop by sending a message. There is no deposit that we keep if you change your mind before work begins.",
-    "pages": [
-      "faq",
-      "pricing"
-    ],
-    "order": 15
-  },
-  {
-    "id": "gst-on-top",
-    "question": "Are the published prices inclusive of GST?",
-    "answer": "The prices on the pricing page are in Indian rupees and exclude GST where it applies. Your written scope shows the figure, the tax and the total separately, so there is nothing to work out afterwards. Domain and hosting are not marked up by us at all. You pay those directly, in your own name.",
-    "pages": [
-      "faq",
-      "pricing"
-    ],
-    "order": 16
-  },
-  {
-    "id": "packages-or-separate",
-    "question": "What is the difference between the four website packages?",
-    "answer": "How much we do for you, not how many pages you get. At {{buildPractice}} we build the website, set your Google listing up and make sure Google can find both, and we check the listing before we start. At {{buildGoogle}} we also rebuild the listing itself: the right categories, the right services, correct hours and photos, and a listing that says the same thing as your site. At {{buildSeo}} we work out which treatments patients are searching for near you, and build the site to answer those. From {{buildMulti}} we plan and build the whole thing for a practice with several doctors, departments or branches, and that one is quoted rather than sold as a package. The free review tells you which one you need, and sometimes it is a smaller one than you expected.",
-    "pages": [
-      "faq",
-      "pricing"
-    ],
-    "order": 17
-  },
-  {
-    "id": "only-google-listing",
-    "question": "What if I only want my Google listing fixed?",
-    "answer": "Then that is all we will sell you. A one-time Google Business Profile rebuild is {{gbpRebuild}}: claimed or verified, categories and services rebuilt, hours, photos, questions seeded and a review flow set up, with no monthly commitment attached. If you want it kept that way afterwards, Local SEO and Google Care is {{careGoogle}} a month and covers the listing along with the rest. If you do not, nothing changes and you owe nothing further.",
-    "pages": [
-      "faq",
-      "pricing"
-    ],
-    "order": 18
-  },
-  {
-    "id": "prices-going-up",
-    "question": "Will the price go up later?",
-    "answer": "The studio's rates will move as the work behind them does, but the price agreed at the start of your engagement is held for as long as we work together, even after our rates change. On a content package, that agreed price already includes the step from the introductory rate in your first three billed months to the regular one. There is no deadline attached to a quote, and nothing comes off the number for deciding this week instead of next.",
-    "pages": [
-      "faq",
-      "pricing"
-    ],
-    "order": 19
-  },
-  {
-    "id": "why-not-more-expensive",
-    "question": "Why is the website cheaper than the quotes I have had elsewhere?",
-    "answer": "Because we do not build the expensive kind. Our sites are hand-built and static. There is no application running behind them, nothing to break, and almost nothing to host. Agencies price a clinic website like a software project, and it is not one. What we do charge properly for is the part that decides whether the site earns anything: the path a patient takes from landing to messaging you, and the words on every page.",
-    "pages": [
-      "faq",
-      "pricing"
-    ],
-    "order": 20
-  },
-  {
-    "id": "gbp-audit-included",
-    "question": "Do you look at my Google listing before building the website?",
-    "answer": "Always, and it is included in every package including the smallest. We go through the profile line by line first: is it verified, is the name and address and phone right, is the primary category correct, does it link to the right website, are the hours and services right, are there photographs, what do the reviews say and does anyone reply, are there duplicate listings, and who is competing with you. You cannot sensibly build a site for a practice whose listing is unverified or pointing somewhere else, and finding that out after launch is finding it out too late.",
+    "id": "revisions",
+    "question": "How many changes can we ask for?",
+    "answer": "Every reel, post and carousel includes one round of changes. For a website, you approve the words before design starts and the design before it goes live, and the number of change rounds is written into your scope. Anything beyond that is quoted first.",
     "pages": [
       "faq",
       "pricing",
       "process"
     ],
+    "order": 14
+  },
+  {
+    "id": "after-launch",
+    "question": "What happens after the site goes live?",
+    "answer": "The 10-page package and larger ones include 90 days of help. After that it is up to you. Local SEO & Google Care is {{careGoogle}} a month and covers your listing, small website changes and a new treatment page each month. Website Care covers the website alone and is priced to your site. Or you run it yourself.",
+    "pages": [
+      "faq",
+      "process",
+      "services"
+    ],
+    "order": 15
+  },
+  {
+    "id": "maintain-other-sites",
+    "question": "Can you maintain a website someone else built?",
+    "answer": "No. Website Care is for sites we built, because we cannot vouch for code we did not write. For any practice, whoever built its website, we can rebuild the Google listing, look after it each month, and make reels and posts.",
+    "pages": [
+      "faq"
+    ],
+    "order": 16
+  },
+  {
+    "id": "only-google-listing",
+    "question": "Can we get only the Google listing fixed?",
+    "answer": "Yes. The one-time rebuild is {{gbpRebuild}} for any practice, whoever built your website, with nothing monthly attached. If something on your website disagrees with the listing, we tell you what it is so that your developer can correct it.",
+    "pages": [
+      "faq",
+      "services"
+    ],
+    "order": 17
+  },
+  {
+    "id": "gujarati",
+    "question": "Do you work in Gujarati?",
+    "answer": "Yes. Reels can be captioned in Gujarati or English, and a website can have a full Gujarati version from {{gujarati}}, written properly and not machine-translated. A larger site costs more, because every page is written twice.",
+    "pages": [
+      "faq",
+      "services"
+    ],
+    "order": 18
+  },
+  {
+    "id": "free-review",
+    "question": "What is in the free digital review?",
+    "answer": "We look at your Google listing, your recent reviews and your website the way a new patient would, and write you a short note within two working days: what already works, and the one or two things worth fixing first. It is a first look, not a full audit. Search research and a page plan are part of a paid project.",
+    "pages": [
+      "faq",
+      "contact"
+    ],
+    "order": 19
+  },
+  {
+    "id": "new-studio",
+    "question": "How do we know we can trust you with this?",
+    "answer": "Look before you decide. Open the website we built for a working clinic, read the posts we make, and see our reviews on Google and our prices. You deal directly with Jaidev Jethi, who started CareInflow in 2026 and does the work himself. Your price is fixed in writing, a website is paid for in parts, and the domain and accounts are in your name throughout.",
+    "pages": [
+      "faq",
+      "about",
+      "contact",
+      "pricing"
+    ],
+    "order": 20
+  },
+  {
+    "id": "new-clinic",
+    "question": "We are opening a new clinic. When should we start?",
+    "answer": "About two months before you open. Google lets you add a listing before opening day with the date on it, and a website needs three weeks or more. Both should be live when the first patient looks you up.",
+    "pages": [
+      "faq",
+      "contact"
+    ],
     "order": 21
   },
   {
-    "id": "website-and-rankings",
-    "question": "If I buy a website, will patients find me on Google?",
-    "answer": "A website is only one part of local search. Your Google Business Profile, your reviews, your competition, your location and your website all influence whether patients find you. That is why every package includes a local-search foundation and an audit of your listing. We do not guarantee rankings, and nobody honestly can. What we do is make sure the website and the Google presence are properly structured, so your practice has the strongest foundation we can actually control. If you want that foundation maintained and improved after launch, that is what the monthly plan is for.",
+    "id": "why-healthcare-only",
+    "question": "Why only healthcare?",
+    "answer": "Because what we learn carries over: what worries a patient before a first visit, how they describe a problem when they search, and what a doctor can and cannot say in public. Each project starts from what the last one taught us.",
     "pages": [
       "faq",
-      "pricing",
-      "home"
+      "about"
     ],
     "order": 22
   },
   {
-    "id": "which-service-first",
-    "question": "Which of these services does my practice need first?",
-    "answer": "It depends on what you already have. For most practices the Google Business Profile comes first, because it is the first thing many patients see and it can be corrected in days rather than weeks. The website comes next, because the listing gets you seen and the website is where the patient decides. If you already record videos and want them working for you, content is the quickest place to start, and it does not depend on the other two. The free digital review says which of these you actually need, and if the answer is that you need less than you thought, it says that.",
+    "id": "ads-apps-accounts",
+    "question": "Do you run ads, build apps or manage our accounts?",
+    "answer": "No. We design and build websites, make content, and look after Google listings. We do not run paid ads, build apps, post on your account or answer your messages.",
     "pages": [
-      "services",
-      "faq"
+      "faq",
+      "about",
+      "services"
     ],
     "order": 23
   },
   {
-    "id": "services-bought-separately",
-    "question": "Can I buy just one of these instead of a package?",
-    "answer": "Yes. A Google Business Profile rebuilt on its own is {{gbpRebuild}}, an audit of a site somebody else built is {{takeoverAudit}}, a healthcare reel is {{reel}}, and monthly content packages start at {{contentStarter}}. You do not have to buy a website to work with us. Where a combined package costs less than the parts, the pricing page states the overlap that makes it true.",
+    "id": "patient-data",
+    "question": "Do you handle patient information?",
+    "answer": "No. We never ask for patient records, and the websites we build do not store them. Enquiries go straight to your phone or WhatsApp. If your site connects to booking or records software, that account stays yours.",
     "pages": [
-      "services",
-      "faq"
+      "faq",
+      "ownership",
+      "international"
     ],
     "order": 24
   },
   {
     "id": "specialty-not-listed",
-    "question": "My specialty is not on your list. Can you still build for us?",
-    "answer": "Almost certainly yes. The listed specialties are the ones we have written a page about, not the limit of what we take on. What matters is that the practice is healthcare, because that is the only kind of work we do. The method does not change between specialties; what changes is which treatments deserve their own page and what a patient is worried about when they arrive.",
+    "question": "Our specialty is not on your list. Is that a problem?",
+    "answer": "No. The listed specialties are the ones we have written a page about. The way of working is the same. What changes is which treatments get a page and what patients are worried about when they arrive.",
     "pages": [
       "specialties",
       "faq"
@@ -265,23 +276,47 @@
   },
   {
     "id": "specialty-differences",
-    "question": "Does the website really differ between specialties?",
-    "answer": "The structure does. Dental searches are often urgent and cost-led, so prices and an immediate way to message matter most. Physiotherapy patients search a body part rather than a treatment, so the site is organised around where it hurts. Dermatology carries more comparison shopping, so the treatment pages have to do more explaining. The build quality and the method stay the same throughout.",
+    "question": "Does a website really differ between specialties?",
+    "answer": "The plan does. Dental searches are often urgent, so an immediate way to call matters most. Physiotherapy patients search for the part that hurts, so the site is organised by problem. Skin patients compare more before choosing, so treatment pages have more to explain.",
     "pages": [
-      "specialties",
-      "faq"
+      "specialties"
     ],
     "order": 26
   },
   {
-    "id": "not-only-websites",
-    "question": "Do you only build websites?",
-    "answer": "No. We work only with healthcare practices, and within that we do three kinds of work: healthcare content, which is reels, posts and carousels made from your own footage; websites; and your Google listing and local search. A practice can start with any one of them, and nobody is asked to buy a website to get content, or content to get a website. The free digital review says which one is worth doing first.",
+    "id": "abroad-price",
+    "question": "How much does it cost outside India?",
+    "answer": "The rupee prices on this site are for practices in India. For a practice abroad we send one figure in writing, after we know the size of the site or the number of pieces. You see it before you decide anything.",
     "pages": [
-      "home",
-      "services",
-      "faq"
+      "international"
     ],
     "order": 27
+  },
+  {
+    "id": "abroad-rules",
+    "question": "Do you know the advertising rules where we are?",
+    "answer": "Not as well as you do, and we will not pretend to. You tell us which rules your regulator sets, we write inside them, and you or your adviser approve every page before it goes live. We never ask for patient records in any country.",
+    "pages": [
+      "international"
+    ],
+    "order": 28
+  },
+  {
+    "id": "abroad-languages",
+    "question": "Which languages can you write in?",
+    "answer": "English, Gujarati and Hindi. If many of your patients speak Gujarati or Hindi at home, a page or a reel in their language is often worth more than another one in English.",
+    "pages": [
+      "international"
+    ],
+    "order": 29
+  },
+  {
+    "id": "abroad-photos",
+    "question": "How do photographs work if you cannot visit?",
+    "answer": "We send a shot list: which rooms, which angles, what light, who should be in them. A local photographer can follow it in a morning, and most modern phones can manage the simpler ones.",
+    "pages": [
+      "international"
+    ],
+    "order": 30
   }
 ]
