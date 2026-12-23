@@ -18,7 +18,8 @@ const title = 'Guides for Doctors: Websites, Google & Instagram | CareInflow';
 const description =
   'Plain guides for doctors and clinics: what the 2026 NMC rules let you publish, Google Business Profile, local SEO, reviews, reels and what a website needs.';
 
-const resources = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
+// By name where two share a number, so the list is the same on every machine.
+const resources = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 const lead = resources.find((r) => r.id === 'nmc-advertising-guidelines')!;
 
 const groups = [

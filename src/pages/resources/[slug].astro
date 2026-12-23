@@ -74,7 +74,7 @@ const schema = graph(
 /** Three others, the ones on the same subject first, in the order of the index. */
 const next = (await getCollection('resources'))
   .filter((r) => r.id !== resource.id)
-  .sort((a, b) => Number(b.data.topic === resource.data.topic) - Number(a.data.topic === resource.data.topic) || a.data.order - b.data.order)
+  .sort((a, b) => Number(b.data.topic === resource.data.topic) - Number(a.data.topic === resource.data.topic) || a.data.order - b.data.order || a.id.localeCompare(b.id))
   .slice(0, 3);
 
 const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });

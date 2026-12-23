@@ -72,15 +72,16 @@ const means = [
           <a href={href('/work')} class="btn-on-dark px-6 py-[15px] text-[17px]">See the work</a>
         </p>
       </div>
-      <div class="rounded-t-3xl bg-vivid px-4 pt-9 sm:px-5 sm:pt-11">
+      {/* The frame meets the shoulders, as on the homepage: no side padding. */}
+      <div class="aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-t-3xl bg-vivid pt-[9%] lg:ml-auto">
         <Image
           src={portrait}
           alt="Jaidev Jethi, founder of CareInflow, in a navy blazer and white shirt."
-          widths={[360, 480, 720, 960]}
-          sizes="(min-width: 1440px) 470px, (min-width: 1024px) 36vw, (min-width: 640px) 560px, 88vw"
+          widths={[360, 480, 739]}
+          sizes="(min-width: 500px) 460px, 92vw"
           loading="eager"
           fetchpriority="high"
-          class="mx-auto block h-auto w-full max-w-[560px]"
+          class="block h-auto w-full"
         />
       </div>
     </div>

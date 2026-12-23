@@ -306,15 +306,18 @@ const otherTowns = ['Patan', 'Visnagar', 'Unjha', 'Kalol', 'Siddhpur'];
 
   <!-- 8 · WHO DOES IT, AND WHAT STAYS YOURS -->
   <section class="bg-surface" aria-labelledby="founder-title">
-    <div class="section shell grid items-center gap-x-16 gap-y-10 lg:grid-cols-2">
-      <div class="overflow-hidden rounded-3xl bg-vivid px-4 pt-9 sm:px-6 sm:pt-12">
+    <div class="section shell grid items-center gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)]">
+      {/* The frame meets the shoulders: the photograph ends where the panel
+          does, on both sides and below. Side padding here leaves the sleeves
+          cut off in mid-air (founder, 2026-12-24). */}
+      <div class="aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-3xl bg-vivid pt-[9%]">
         <Image
           src={founderPortrait}
           alt="Jaidev Jethi, founder of CareInflow, in a navy blazer and white shirt."
-          widths={[360, 480, 720, 960]}
-          sizes="(min-width: 1440px) 560px, (min-width: 1024px) 41vw, (min-width: 640px) 580px, 88vw"
+          widths={[360, 480, 739]}
+          sizes="(min-width: 500px) 460px, 92vw"
           loading="lazy"
-          class="mx-auto block h-auto w-full max-w-[580px]"
+          class="block h-auto w-full"
         />
       </div>
       <div>

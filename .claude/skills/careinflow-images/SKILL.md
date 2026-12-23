@@ -12,9 +12,10 @@ description: Which pictures the CareInflow website may show, how to capture real
 2. **Posts CareInflow made for itself** and has already published
    (`src/config/content-work.ts`). Never anything still in the calendar.
 3. **Our own numbers,** drawn as a chart or table in the page.
-4. **The founder's portrait,** `src/assets/jaidev-jethi-portrait.webp`: cut out, down to the chest,
-   with both shoulders inside the frame and clear space around them (founder, 2026-12-24). Never crop
-   it at the sides. A panel gives it padding left and right, and lets it stand on the bottom edge.
+4. **The founder's portrait,** `src/assets/jaidev-jethi-portrait.webp`: the close one, chosen by the
+   founder over a wider version (2026-12-24). Its shoulders run off both sides, so **the frame has to
+   meet them**: full width of the panel, no padding left or right, standing on the bottom edge. With
+   space at the sides the sleeves end in mid-air and it looks badly cropped.
 5. **A drawing** of something that cannot be photographed (a listing, a month's upkeep), in
    the page's colours, with a caption that says it is a drawing.
 
