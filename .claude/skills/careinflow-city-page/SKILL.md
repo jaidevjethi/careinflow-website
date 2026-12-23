@@ -25,6 +25,20 @@ the whole site.
 
 ## What goes on it
 
+In this order, because the reader typed "website design for doctors in" and a city:
+
+1. The live website we built, on the first screen, with the price beside the button.
+2. The three things we do there, each with its price (`PRICE_TOKENS`, never typed).
+3. Our count, or what is particular about a town we have not counted.
+4. What we would do first, beside how the work runs from there.
+5. The specialties, the city's questions, one ask.
+
+The template does all of that. What you write:
+
+- **Title and headline:** "Website design and SEO for doctors in …", or for a town "Clinic website
+  design in …" and what is particular about it.
+- **`buildNote`:** what a website there has to get right, in one sentence, true of this city and not
+  of the next.
 - **Summary:** the most surprising true thing the count shows, and what it means.
 - **Four notes:** two from the count, two about how people there live, travel, work or speak.
 - **"What would we do first for a … clinic?"** A real answer, different for each city.

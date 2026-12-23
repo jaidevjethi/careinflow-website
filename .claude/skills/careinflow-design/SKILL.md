@@ -65,6 +65,8 @@ could read.
 - A section uses its width: text on one side, its picture, list or numbers on the other.
 - Neighbouring sections do not share a layout.
 - Long pages: a list of contents beside the text from `lg`.
+- A table written in Markdown becomes stacked rows on a phone, with its first cell as the heading.
+  Write cells that make sense without the column title.
 - Nothing crosses the edge from 320px to 1920px. Things that scroll sideways do it inside
   their own box, with `data-scroll-x`, a name and `tabindex="0"`.
 

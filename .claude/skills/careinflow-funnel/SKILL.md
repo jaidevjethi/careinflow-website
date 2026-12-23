@@ -28,13 +28,14 @@ invent a fourth route or a second enquiry page.
 | Hero of a service, city or specialty page | WhatsApp button with that page's message, plus one quiet button | The message names the city or specialty |
 | `/contact` | `EnquiryHelper` | Seven needs, one optional line, name, city. It writes the message in the browser |
 | `/pricing` | `PriceEstimator` | Situation first. Nothing monthly preselected. "Send this on WhatsApp" |
-| Page close | `CtaPanel` | `offer` picks the words and what happens next. One per page |
+| Page close | `CtaPanel` | `offer` picks the words and what happens next. One per page. A guide closes on the free review, on a clip if it is about content, on a website quote if its topic is `choosing` |
 | Phone and small tablet | The bar in `BaseLayout` | Two buttons. "Send a clip" on content pages, "Call" on `/contact` |
 
 ## Messages
 
 Never link a bare `wa.me`. Use `whatsappFor(key)` or `whatsappWithMessage(text)` from
-`src/config/site.ts`. A message says what they want in their own words and ends where they
+`src/config/site.ts`. The one exception is `whatsappShare(text)`: no number, for a visitor to forward
+something to a person of their own, as with the twelve questions. It is not counted as an enquiry. A message says what they want in their own words and ends where they
 type. Nothing in it promises a result.
 
 **A clinic's name never goes into a link in the page.** The helper builds the final address

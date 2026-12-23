@@ -44,6 +44,20 @@ healthcare website design · doctor website design · clinic website development
 
 Use these topics naturally where contextually relevant. Never force keywords into headings or paragraphs.
 
+Which page answers which search is in the table in [website-strategy.md](website-strategy.md),
+and `scripts/check-search.mjs` fails the build's checks when a page stops saying what it is for,
+says it too often, shares a headline with another page, or is linked from nowhere.
+
+## Telling search engines
+
+- **The sitemap's dates are real.** `src/integrations/page-dates.mjs` fingerprints the words on
+  each page and keeps the date they last changed in `src/config/page-dates.json`. Commit that file
+  with the change that altered it.
+- **Google:** Search Console. The sitemap is read by itself; ask for indexing only for the few
+  pages that matter most.
+- **Bing, and the assistants that use its results:** `node scripts/indexnow.mjs --send`, after a
+  publish and only on the founder's word. It sends our own public addresses and nothing else.
+
 ## Content Requirements
 
 Every page should include: a clear H1 · logical H2 hierarchy · supporting H3 sections · natural keyword variations · helpful explanatory content · frequently asked questions · relevant internal links · clear CTAs.

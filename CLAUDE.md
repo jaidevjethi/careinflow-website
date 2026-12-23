@@ -20,7 +20,7 @@ git. **This repository is public.**
 | | |
 |---|---|
 | `npm run dev` / `npm run build` | build goes to `dist/` |
-| `npm run verify` | after a build: areas, prices, titles and links, places inside pages, retired promises, tests |
+| `npm run verify` | after a build: areas, prices, titles and links, places inside pages, retired promises, search words, tests |
 | `npm test` | the calculator and the message helper |
 | `npx astro preview --port 4322`, then `npm run qa` | every page at five widths, then every control used |
 | `npx astro check` | types |
@@ -62,6 +62,8 @@ One source each. Import it, never retype it.
 | Name, address, phone, hours, cities, menus, WhatsApp messages | `src/config/site.ts` |
 | Real clients | `src/config/clients.ts` |
 | The count of clinics, and distances | `src/config/city-data.ts` |
+| What other agencies charge, with the date it was read | `src/config/market-prices.ts` |
+| The date each page last changed | `src/config/page-dates.json`, written by the build. Commit it |
 | Our own posts | `src/config/content-work.ts` |
 | Questions | `src/content/faqs.json`, or a page's frontmatter |
 
@@ -84,7 +86,8 @@ reach or patients. Nothing self-serving in the structured data.
 
 **Doctors' rules.** The NMC guidelines of 6 October 2026 cover what we make for doctors. Teach
 what is open to them. Never suggest a way round. Never tell a clinic to ask every patient for a
-review. Unclear means "ask your council".
+review. A registered doctor may not engage anybody "for marketing medical services" (8.1), so our
+work for one is information: teaching, announcements, facts. Unclear means "ask your council".
 
 **Pictures.** Real work, our own numbers, or a drawing that says so. Never a generated
 photograph. Nothing in `src/assets/editorial` or `src/assets/mockups` may be used on a page or a
@@ -105,6 +108,11 @@ do. Only `ink` on periwinkle, only `ink` on WhatsApp green. Nothing warm.
 
 Title at most 62 characters, description at most 158, one H1, headings in order. Every page has
 links in and out. City and specialty pages must each say something the others do not.
+
+**Say what somebody would type.** "Website design", "designer", "SEO", for doctors, clinics and
+hospitals, in their city: in the title, the headline and the first lines, once each, in a sentence
+a person would say. "Clinic websites" is not what anybody searches for. `npm run check:search`
+holds the list.
 
 ## Skills
 

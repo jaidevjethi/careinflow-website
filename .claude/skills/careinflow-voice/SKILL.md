@@ -44,6 +44,8 @@ it.
 
 | Use | Not |
 |---|---|
+| website design, website redesign | clinic websites, replacement (in a title, a headline or a link) |
+| social media for doctors, teaching | marketing (for a registered doctor: NMC, 8.1) |
 | your main treatments | every treatment you offer |
 | a written quote | consultation, discovery call |
 | Google listing, Google profile | GBP (in copy) |
@@ -68,6 +70,11 @@ ships.
 
 Title at most 62 characters with the brand, description at most 158. Name the reader and the
 thing. A city page's title names the city once.
+
+Use the words the reader would type into Google, even where another sentence would sound better:
+"Website design and SEO for doctors in Surat". Say it once in the title, once in the headline, once
+early in the text, then write normally. Never hide words for search engines, and never repeat a
+phrase down a list. `npm run check:search` measures both.
 
 ## Before and after
 

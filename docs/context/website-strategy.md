@@ -24,23 +24,31 @@ Every page should communicate competence before making claims. The visitor shoul
 
 ## User Experience Goals
 
-Every page answers one question:
+Every page has one job: it answers one question, for somebody who typed one kind of thing, and
+it leads to one next step.
 
-| Page | Question it answers |
-|---|---|
-| Homepage | "What do they make, is it any good, and what does it cost?" |
-| Work | "Can I open it?" |
-| Pricing | "What would mine cost, and what will I pay other companies?" |
-| About | "Who exactly will be doing this?" |
-| Replace your website | "What happens to my domain, my email and my place on Google?" |
-| Your domain and accounts | "Will I be locked in?" |
-| A service page | "What do I get, what do I not get, what does it cost?" |
-| A specialty page | "Do they know what my patients ask?" |
-| A city page | "Do they know my city, and what would they do first?" |
-| What doctors can publish | "What is still open to me since October 2026?" |
-| How a project runs | "What do you need from me, and when?" |
-| Practices outside India | "Does this work from here?" |
-| Contact | "What do I say?" (it writes the message) |
+| Page | What somebody typed | Question it answers | Next step |
+|---|---|---|---|
+| Homepage | clinic website design Gujarat | "What do they make, is it any good, and what does it cost?" | A written quote |
+| Website design | website design for doctors, hospital website development | "What do I get, what do I not get, what does it cost?" | A quote, with the clinic's name |
+| Website redesign | clinic website redesign | "What happens to my domain, my email and my place on Google?" | Send the current address |
+| Social media content, Reel editing | social media for doctors, reel editing for doctors | "Will it be any good, and am I allowed?" | Send one clip |
+| Google Business Profile, Local SEO | Google Business Profile setup, SEO services for doctors | "What is wrong with mine?" | Send the clinic's name |
+| A city page | website design for doctors in Surat | "Can I see one, what does it cost, and do they know my city?" | A quote that names the city |
+| A specialty page | dental clinic website design | "Do they know what my patients ask?" | A quote that names the specialty |
+| What a website costs | clinic website cost India | "What is a fair price?" | Work out your own |
+| How to choose a designer | best website designer for doctors | "How do I tell a good one?" | Ask us the twelve |
+| Pricing | clinic website price | "What would mine cost, and what will I pay other companies?" | The calculator, then a quote |
+| Work | clinic website examples | "Can I open it?" | Open the live site |
+| About | the founder's name | "Who exactly will be doing this?" | Message him |
+| Your domain and accounts | who owns my clinic's domain | "Will I be locked in?" | A quote, or nothing |
+| What doctors can publish | NMC advertising rules 2026 | "What is still open to me since October 2026?" | Reels, posts, or the free review |
+| How a project runs | (arrives from inside) | "What do you need from me, and when?" | A quote |
+| Practices outside India | website design for clinics abroad | "Does this work from here?" | A quote that names the country |
+| Contact | (arrives from inside) | "What do I say?" (it writes the message) | WhatsApp |
+
+`npm run check:search` keeps the second column true: the words are in the title, the headline and
+early in the text of each page, and nobody has overdone it.
 
 The user should never feel lost. Navigation should always make the next step obvious.
 
