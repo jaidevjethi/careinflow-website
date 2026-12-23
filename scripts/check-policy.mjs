@@ -43,6 +43,7 @@ const RULES = [
   { re: /most popular|limited[- ]time|hurry(?: up|!)|only \d+ (?:slots|spots|places) left|trusted by \d|award[- ]winning/i, why: 'No urgency, no invented popularity, no awards we do not hold.' },
   { re: /loophole|get around the (?:rules|guidelines)|bypass the (?:rules|guidelines)/i, why: 'Teach what the rules allow. Never suggest a way round them (founder, 2026-12-23).' },
   { re: /ask (?:every|all|each) patients? for (?:a |their )?(?:google )?reviews?/i, why: 'A doctor on the medical register may not request reviews for promotion on social media (NMC, 3.2). Say "ask your council first".' },
+  { re: /(?:social media|content|influencer|reel) marketing (?:for|services|agency)|we (?:can |will )?(?:market|promote) (?:you|your|doctors)/i, why: 'A registered doctor may not engage anybody "for marketing medical services" (NMC, 8.1 ii). We make information: say content, teaching, facts.' },
   { re: /about an hour of your time|one-hour (?:call|conversation)/i, why: 'The work runs in writing. A call is never required.' },
 ];
 

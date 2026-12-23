@@ -40,8 +40,12 @@ const shareImage = { url: `${CANONICAL_HOST}/og-default.png`, width: 1200, heigh
 
 const faqs = resource.data.faqs ? resolveFaqs(resource.data.faqs) : [];
 
-/* A guide about content closes on the sample clip. Every other one on the free review. */
+/*
+ * A guide about content closes on the sample clip, and one for somebody about to
+ * hire closes on a website quote. Every other one on the free review.
+ */
 const isContent = resource.data.topic === 'content';
+const isChoosing = resource.data.topic === 'choosing';
 
 const schema = graph(
   organizationSchema(),
@@ -89,7 +93,7 @@ const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long'
   imageWidth={shareImage.width}
   imageHeight={shareImage.height}
   progress
-  prefill={isContent ? 'content' : 'default'}
+  prefill={isContent ? 'content' : isChoosing ? 'website' : 'default'}
   offer={isContent ? 'content' : 'quote'}
 >
   <article>
@@ -136,9 +140,11 @@ const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long'
   </section>
 
   <CtaPanel
-    offer={isContent ? 'content' : 'review'}
+    offer={isContent ? 'content' : isChoosing ? 'website' : 'review'}
     nextStep={isContent
       ? { label: 'Or see what we make', href: '/services/healthcare-content' }
-      : { label: 'Or see what we do', href: '/services' }}
+      : isChoosing
+        ? { label: 'Or open a website we built', href: '/work' }
+        : { label: 'Or see what we do', href: '/services' }}
   />
 </BaseLayout>

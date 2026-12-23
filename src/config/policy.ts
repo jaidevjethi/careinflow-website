@@ -116,7 +116,9 @@ export const OWNERSHIP: OwnedThing[] = [
   },
   {
     item: 'Business email',
-    plain: 'An address such as reception@yourclinic.com.',
+    // No sample address with an @ in it: Cloudflare hides anything shaped like
+    // one from robots, which left a gap in this sentence for those that read it.
+    plain: 'An address that ends in your clinic’s own name, in place of a Gmail one.',
     owner: 'You',
     paidTo: 'The email provider',
     ours: 'We leave it alone. Setting up or moving email is quoted separately.',
@@ -209,9 +211,17 @@ export const REACH = {
  * advertising, in force the same day. Read from the notice itself on
  * 2026-12-23. They bind doctors on the National or a State Medical Register,
  * and clinical establishments alongside their own State law; dentists and
- * physiotherapists answer to their own councils. Three of them shape what this
+ * physiotherapists answer to their own councils. Five of them shape what this
  * site offers:
  *
+ *   - 8.1 (ii) and (xi): a registered doctor shall not "engage any third party
+ *     for marketing medical services", and nobody may do for a doctor what the
+ *     doctor may not do. 8.1 (viii) then regulates how agencies are paid. So for
+ *     a registered doctor we make information, which teaches, announces or states
+ *     a fact, and we turn down promotion. The pages say "content" and "teaching"
+ *     because that is what the work is (reread from the text, 2026-12-24).
+ *   - 8.1 (xii): no manipulating rankings or visibility to give a misleading
+ *     impression. Another reason for no bought links or reviews.
  *   - 3.2 (Explanation V): a registered doctor may not request or share
  *     patient testimonials, endorsements or reviews for professional promotion
  *     on social media. So we never sell "ask every patient for a review" as a

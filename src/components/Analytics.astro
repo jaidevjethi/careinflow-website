@@ -55,7 +55,9 @@
 
     const count = (name: string) => w.clarity('event', name);
     const LINKS: Array<[RegExp, string]> = [
-      [/^https:\/\/wa\.me\//, 'whatsapp_open'],
+      // Our own number only. The guide on choosing a designer has a wa.me link
+      // with no number in it, for forwarding the questions to somebody else.
+      [/^https:\/\/wa\.me\/\d/, 'whatsapp_open'],
       [/^tel:/, 'phone_call'],
       [/^https:\/\/calendly\.com\//, 'booking_open'],
       [/^https:\/\/(www\.)?pramukhdentalclinic\.com/, 'client_site_open'],

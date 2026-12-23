@@ -15,12 +15,14 @@ interface Props {
   /** The city whose page this is on. */
   highlight?: string;
   dark?: boolean;
+  /** Off where the map is there to choose a city from, and the distance is beside the point. */
+  distances?: boolean;
   class?: string;
 }
-const { highlight, dark = false, class: className } = Astro.props;
+const { highlight, dark = false, distances = true, class: className } = Astro.props;
 ---
 
-<ol class:list={['road', dark && 'road-dark', className]} aria-label="Places we work, north to south, with the distance from our studio">
+<ol class:list={['road', dark && 'road-dark', className]} aria-label={`Places we work, north to south${distances ? ', with the distance from our studio' : ''}`}>
   {ROAD.map((s) => {
     const studio = s.km === 0;
     const on = s.city === highlight;
@@ -29,7 +31,7 @@ const { highlight, dark = false, class: className } = Astro.props;
         <span class="road-name">
           {on ? <strong>{s.city}</strong> : <a href={href(`/areas/${s.city.toLowerCase()}`)}>{s.city}</a>}
         </span>
-        <span class="road-km">{studio ? 'Our studio' : `about ${s.km} km`}</span>
+        {(studio || distances) && <span class="road-km">{studio ? 'Our studio' : `about ${s.km} km`}</span>}
       </li>
     );
   })}

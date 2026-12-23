@@ -12,9 +12,9 @@ import { REACH } from '@/config/policy';
 import { href } from '@/lib/url';
 import { graph, organizationSchema, webSiteSchema, webPageSchema, breadcrumbSchema } from '@/lib/schema';
 
-const title = 'Clinic Websites & SEO by City in Gujarat | CareInflow';
+const title = 'Clinic Website Design by City in Gujarat | CareInflow';
 const description =
-  `What we counted on Google for ${TOTAL_CLINICS} clinics in eight Gujarat cities, and what a practice in Ahmedabad, Surat, Vadodara, Rajkot or your town could do first.`;
+  `Website design and SEO for clinics in Ahmedabad, Surat, Vadodara, Rajkot and nine more places in Gujarat, with our own count of ${TOTAL_CLINICS} clinics on Google.`;
 
 const areas = (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
 /** Named in the config with no page yet. Computed, never typed (check-areas.mjs). */
@@ -33,10 +33,10 @@ const schema = graph(
 
 <BaseLayout {title} {description} path="/areas" {schema}>
   <PageHero
-    title="Every city asks something different of a clinic."
-    lede={`We counted ${TOTAL_CLINICS} clinics on Google in eight cities of Gujarat. Find yours to see what patients there compare you with, and what we would do first.`}
+    title="Clinic website design and SEO, city by city in Gujarat"
+    lede={`Every city asks something different of a clinic. We counted ${TOTAL_CLINICS} of them on Google in eight cities. Find yours to see what patients there compare you with, and what we would do first.`}
   >
-    <RoadMap dark slot="aside" class="lg:ml-auto" />
+    <RoadMap dark distances={false} slot="aside" class="lg:ml-auto" />
   </PageHero>
 
   <section class="bg-surface" aria-labelledby="count-title">
@@ -48,7 +48,7 @@ const schema = graph(
 
   <section class="band-powder" aria-labelledby="cities-title">
     <div class="section shell">
-      <SectionHead wide id="cities-title" title="Read about yours" lede={`${REACH.short} ${REACH.how}`} />
+      <SectionHead wide id="cities-title" title="Website design for clinics in your city" lede={`${REACH.short} ${REACH.how}`} />
       <ul class="mt-10 grid gap-x-14 lg:grid-cols-2">
         {areas.map((a) => (
           <li class="border-t border-line-strong/60 py-6">
@@ -58,7 +58,7 @@ const schema = graph(
         ))}
       </ul>
       {alsoServed.length > 0 && <p class="mt-6 text-[17px] text-body">We also work in {alsoServed.join(', ')}.</p>}
-      <p class="mt-8 text-[17px] leading-[1.6] text-body">Outside Gujarat? See <a href={href('/international')} class="prose-link">practices outside India</a>, or just message us.</p>
+      <p class="mt-8 max-w-[760px] text-[17px] leading-[1.6] text-body">Elsewhere in India? The work and the prices are the same: see <a href={href('/services/healthcare-websites')} class="prose-link">website design for doctors and clinics</a>. Further away, see <a href={href('/international')} class="prose-link">practices outside India</a>.</p>
     </div>
   </section>
 

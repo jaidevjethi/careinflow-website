@@ -1010,14 +1010,16 @@
   .prose-ci ol {
     list-style: decimal;
   }
-  .prose-ci a {
+  /* Links in the text. Not buttons: this outranked .btn-primary and left dark
+     words on a dark button. */
+  .prose-ci a:not([class*='btn-']) {
     color: var(--color-surgical);
     font-weight: 600;
     /* Same inline tap padding as .prose-link: grows the hit area to the 24px
        minimum without touching the line box. */
     padding-block: 0.34rem;
   }
-  .prose-ci a:hover {
+  .prose-ci a:not([class*='btn-']):hover {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -1047,6 +1049,65 @@
    */
   .prose-ci figure {
     margin: 34px 0;
+  }
+  /*
+   * A table written in Markdown. Components bring their own. On a phone three
+   * columns are three words wide, so each row becomes a short paragraph with
+   * its first cell as the heading: write cells that make sense without the
+   * column title.
+   */
+  .prose-ci > table {
+    width: 100%;
+    margin: 6px 0 30px;
+    border-collapse: collapse;
+    font-size: 17px;
+    line-height: 1.5;
+    text-align: left;
+  }
+  .prose-ci > table :is(th, td) {
+    padding: 14px 20px 14px 0;
+    vertical-align: top;
+  }
+  .prose-ci > table :is(th, td):last-child {
+    padding-right: 0;
+  }
+  .prose-ci > table thead th {
+    padding-top: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .prose-ci > table tbody tr {
+    border-top: 1px solid var(--color-line);
+  }
+  .prose-ci > table td:first-child {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+  @media (max-width: 639px) {
+    .prose-ci > table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .prose-ci > table tbody,
+    .prose-ci > table tr {
+      display: block;
+    }
+    .prose-ci > table tr {
+      padding: 14px 0;
+    }
+    .prose-ci > table td {
+      display: block;
+      padding: 0;
+    }
+    .prose-ci > table td + td {
+      margin-top: 2px;
+    }
   }
   .prose-ci figure + h2 {
     margin-top: 44px;

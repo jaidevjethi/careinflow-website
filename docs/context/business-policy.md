@@ -87,6 +87,14 @@ registered doctors and for hospitals.
 - **Reviews and testimonials.** A registered doctor may not request or share them for
   promotion on social media (3.2). Do not tell clinics to ask every patient for a
   review. Help them answer the ones they get.
+- **Information, not marketing.** A registered doctor may not "engage any third party
+  for marketing medical services", and nobody may do for a doctor what the doctor may
+  not do (8.1). So what we make for one teaches, announces or states a fact. If somebody
+  asks for promotion, we say no and show what is open instead. A hospital has more room,
+  for factual information (8.3, 9.1). Where the line falls is not defined: "ask your
+  council".
+- **Rankings.** Nobody may manipulate rankings or visibility to give a misleading
+  impression (8.1). Correcting true facts is not that. Bought links and reviews are.
 - **Pay.** Our fee is for the work. It may never depend on how many patients it
   brings (8.1).
 - **Signature.** Name, qualification, registration status and number go on every

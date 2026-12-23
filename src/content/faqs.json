@@ -62,8 +62,20 @@
     "order": 5
   },
   {
+    "id": "agency-or-freelancer",
+    "question": "Is CareInflow an agency or a freelancer?",
+    "answer": "In size, one person: Jaidev Jethi. In range, an agency: website design and development, reels and posts, your Google listing and local SEO. The person you message is the person who does the work, so nothing is lost between a sales team and a designer. Everything is agreed in writing and handed over in your name, so your website never depends on us to stay online.",
+    "pages": [
+      "home",
+      "faq",
+      "about",
+      "services"
+    ],
+    "order": 5.5
+  },
+  {
     "id": "where-based",
-    "question": "Where are you, and do you work with clinics in other cities?",
+    "question": "Where are you, and do you design websites for clinics in other cities?",
     "answer": "Our studio is at F-27, Platinum Plaza, Radhanpur Rd, Mehsana, Gujarat 384005. We take on practices in Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar and the rest of Gujarat, across India, and outside it. The work runs in writing, so it goes the same way in every city. If you need photographs, we give you a shot list for a photographer near you, or quote a visit.",
     "pages": [
       "home",
@@ -244,8 +256,8 @@
   },
   {
     "id": "ads-apps-accounts",
-    "question": "Do you run ads, build apps or manage our accounts?",
-    "answer": "No. We design and build websites, make content, and look after Google listings. We do not run paid ads, build apps, post on your account or answer your messages.",
+    "question": "Do you do digital marketing for doctors, ads included?",
+    "answer": "We do the information side of it: website design, your Google listing, local SEO, and reels and posts that teach. We do not run paid ads, build apps, post on your account or answer your messages. Since October 2026 a registered doctor may not engage anybody to market medical services, so teaching and plain facts are the safer ground as well as the more useful one.",
     "pages": [
       "faq",
       "about",

@@ -22,6 +22,7 @@ const resources = (await getCollection('resources')).sort((a, b) => a.data.order
 const lead = resources.find((r) => r.id === 'nmc-advertising-guidelines')!;
 
 const groups = [
+  { title: 'Before you hire anybody', topics: ['choosing'] },
   { title: 'Being found', topics: ['local-seo', 'google-business-profile'] },
   { title: 'Being chosen', topics: ['patients', 'websites', 'performance'] },
   { title: 'Where to begin, and what to post', topics: ['strategy', 'content'] },
@@ -44,11 +45,13 @@ const schema = graph(
 ---
 
 <BaseLayout {title} {description} path="/resources" {schema}>
+  {/* A headline of its own, not the lead guide's: two pages with one H1 look
+      like the same page (check-search.mjs). */}
   <PageHero
-    title={lead.data.title}
-    lede="On 6 October 2026 the rules on advertising by doctors changed. We read the notice and wrote down what it leaves open to you: twenty ideas, with the clause behind each."
+    title="Guides for doctors: websites, Google and the 2026 rules"
+    lede="Start with the rules. On 6 October 2026 they changed for every registered doctor. We read the notice and wrote down what it leaves open to you: twenty ideas, with the clause behind each."
   >
-    <p class="mt-8"><a href={href(`/resources/${lead.id}`)} class="btn-accent px-6 py-4 text-[17px]">Read the guide</a></p>
+    <p class="mt-8"><a href={href(`/resources/${lead.id}`)} class="btn-accent px-6 py-4 text-[17px]">What doctors can publish now</a></p>
     <CanPublish slot="aside" />
   </PageHero>
 

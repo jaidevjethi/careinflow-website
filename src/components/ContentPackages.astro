@@ -61,7 +61,7 @@ const ask = (p: ContentPackage) =>
             <span class="ml-1 text-[16px] text-muted">a month</span>
           </p>
           <p class="mt-1.5 text-[16px] leading-[1.5] text-body-deep">{rupees(p.intro)} a month for your first {CONTENT_INTRO_MONTHS} billed months</p>
-          <a href={ask(p)} rel="noopener" aria-label={`Ask about ${p.name}`} class:list={['mt-5 w-full justify-center px-5 py-3 text-[16px]', p.recommended ? 'btn-primary' : 'btn-secondary']}>
+          <a href={ask(p)} rel="noopener" aria-label={`Ask about this: ${p.name}`} class:list={['mt-5 w-full justify-center px-5 py-3 text-[16px]', p.recommended ? 'btn-primary' : 'btn-secondary']}>
             Ask about this
           </a>
         </div>

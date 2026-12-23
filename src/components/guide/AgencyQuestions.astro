@@ -1,0 +1,151 @@
+---
+/**
+ * Twelve questions for whoever is about to build a clinic's website: what a
+ * good answer sounds like, and ours beside it.
+ *
+ * The right-hand column is a promise. Every line in it is already the rule
+ * somewhere else on the site (config/policy.ts, config/pricing.ts, the FAQs).
+ * If one of those changes, change it here too.
+ */
+import { WEBSITE_CLIENT } from '@/config/clients';
+import { NMC } from '@/config/policy';
+import { BUILDS, rupees } from '@/config/pricing';
+import { BUSINESS, CANONICAL_HOST, whatsappShare } from '@/config/site';
+import { PRICE_TOKENS } from '@/lib/prices';
+import { href } from '@/lib/url';
+
+const [five, ten, eighteen] = BUILDS;
+
+const groups = [
+  {
+    title: 'The work',
+    items: [
+      {
+        q: 'Can I open a website you built for a clinic, on my own phone?',
+        good: 'A link. A picture of a website proves very little.',
+        ours: 'Yes, in English and Gujarati.',
+        link: { label: WEBSITE_CLIENT.name, href: WEBSITE_CLIENT.url, out: true },
+      },
+      {
+        q: 'Who writes the words?',
+        good: 'They do, and a doctor on your side checks every page before it goes live.',
+        ours: 'We do, from what you tell us. Nothing medical is published until you have read it.',
+      },
+      {
+        q: 'Who exactly will do the work?',
+        good: 'A name.',
+        ours: `${BUSINESS.founder}, who also answers your messages.`,
+        link: { label: 'About him', href: href('/about') },
+      },
+    ],
+  },
+  {
+    title: 'What is yours',
+    items: [
+      {
+        q: 'Whose name will the domain be in?',
+        good: 'Yours, registered with your own email and card.',
+        ours: 'Yours. We never need your personal password.',
+      },
+      {
+        q: 'Whose account is the hosting in, and what does the second year cost?',
+        good: 'Yours, with the renewal price written down.',
+        ours: 'Yours. You pay the hosting company directly, and we add nothing to it.',
+        link: { label: 'Domains and hosting, explained', href: href('/website-ownership') },
+      },
+      {
+        q: 'What happens to the website if we stop working together?',
+        good: 'It stays online, and you get the files.',
+        ours: 'That. Nothing is switched off, and we write notes for whoever comes next.',
+      },
+    ],
+  },
+  {
+    title: 'The price',
+    items: [
+      {
+        q: 'How many pages is this price for, and what does one more cost?',
+        good: 'Two numbers.',
+        ours: `${rupees(five!.from)} for up to ${five!.pageLimit}, ${rupees(ten!.from)} for up to ${ten!.pageLimit}, ${rupees(eighteen!.from)} for up to ${eighteen!.pageLimit}. One more page is ${rupees(PRICE_TOKENS.extraPage)}.`,
+      },
+      {
+        q: 'What is not included?',
+        good: 'A list, without having to go away and check.',
+        ours: 'It is printed beside every price.',
+        link: { label: 'Our price list', href: href('/pricing') },
+      },
+      {
+        q: 'When do we pay?',
+        good: 'In parts, each tied to something you can see.',
+        ours: 'Half to begin and half at launch. A larger site is paid in three parts.',
+      },
+    ],
+  },
+  {
+    title: 'Afterwards, and the rules',
+    items: [
+      {
+        q: 'Can our own staff change timings and doctors?',
+        good: 'Yes or no, and then somebody shows you.',
+        ours: 'Yes, if you tell us at the start. Otherwise you send a message and we change it, on a monthly plan.',
+      },
+      {
+        q: 'What do you know about the 2026 rules for doctors?',
+        good: 'What is closed to a registered doctor, and what is still open.',
+        ours: 'We read the notice and wrote down twenty things you can still publish, with the clause numbers.',
+        link: { label: 'The guide', href: href(NMC.guide) },
+      },
+      {
+        q: 'What will you promise about Google?',
+        good: 'The groundwork, and no position.',
+        ours: 'No ranking and no number of patients. The right pages, a correct listing and a website that opens quickly.',
+      },
+    ],
+  },
+];
+
+let n = 0;
+const numbered = groups.map((g) => ({ ...g, items: g.items.map((i) => ({ ...i, n: ++n })) }));
+
+/** The questions alone, for forwarding. Plain text, and it says where it came from. */
+const share = whatsappShare(
+  `Twelve questions before we choose who builds the clinic website:\n\n${numbered
+    .flatMap((g) => g.items.map((i) => `${i.n}. ${i.q}`))
+    .join('\n')}\n\nFrom ${CANONICAL_HOST}/resources/how-to-choose-a-clinic-website-designer/`,
+);
+---
+
+<div class="not-prose my-9 grid gap-12">
+  {numbered.map((g) => (
+    <section>
+      <h3 class="m-0 text-[24px] font-extrabold leading-[1.2] tracking-[-0.035em] text-ink">{g.title}</h3>
+      <ol class="m-0 mt-3 list-none p-0">
+        {g.items.map((i) => (
+          <li class="m-0 border-t border-line py-5">
+            <h4 class="m-0 grid grid-cols-[34px_minmax(0,1fr)] text-[19px] font-bold leading-[1.35] tracking-[-0.018em] text-ink">
+              <span class="tabular-nums text-surgical" aria-hidden="true">{i.n}</span>{i.q}
+            </h4>
+            <dl class="m-0 mt-3 grid gap-x-8 gap-y-3 pl-[34px] sm:grid-cols-2">
+              <div>
+                <dt class="text-[15px] text-muted">A good answer</dt>
+                <dd class="m-0 mt-0.5 text-[17px] leading-[1.5] text-body-deep">{i.good}</dd>
+              </div>
+              <div>
+                <dt class="text-[15px] font-semibold text-surgical">Ours</dt>
+                <dd class="m-0 mt-0.5 text-[17px] leading-[1.5] text-ink">
+                  {i.ours}
+                  {i.link && <Fragment>{' '}<a href={i.link.href} rel={i.link.out ? 'noopener' : undefined} class="prose-link">{i.link.label}</a></Fragment>}
+                </dd>
+              </div>
+            </dl>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+  <div class="rounded-2xl bg-powder px-6 py-6 sm:px-8 sm:py-7">
+    <p class="m-0 text-[19px] font-bold leading-[1.4] tracking-[-0.018em] text-ink">Send the twelve to whoever you are thinking of hiring.</p>
+    <p class="m-0 mt-1.5 text-[16.5px] leading-[1.55] text-body-deep">It opens WhatsApp with the questions written out. You choose who gets them, and we do not see it.</p>
+    <p class="m-0 mt-4"><a href={share} rel="noopener" class="btn-primary px-6 py-3.5 text-[16px]">Forward the questions</a></p>
+  </div>
+</div>

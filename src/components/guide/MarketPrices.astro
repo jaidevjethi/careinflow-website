@@ -1,0 +1,69 @@
+---
+/**
+ * What a clinic website costs in India: what other agencies print on their own
+ * price pages, beside what we print on ours. Two sources that never mix
+ * (config/market-prices.ts and config/pricing.ts), and one date.
+ *
+ * A real <table>, because this is the thing people and assistants quote.
+ * `dark` is the short version for the first screen.
+ */
+import { BUILDS, rupees } from '@/config/pricing';
+import { READ_ON, SOURCES, marketRange } from '@/config/market-prices';
+
+interface Props {
+  dark?: boolean;
+}
+const { dark = false } = Astro.props;
+const [five, ten, eighteen, hospital] = BUILDS;
+
+const rows = [
+  { who: 'One doctor', what: '5 to 10 pages', market: marketRange('small'), ours: rupees(five!.from), size: `up to ${five!.pageLimit} pages` },
+  { who: 'A clinic', what: 'Main treatments explained, or booking', market: marketRange('clinic'), ours: rupees(ten!.from), size: `up to ${ten!.pageLimit} pages. ${rupees(eighteen!.from)} for up to ${eighteen!.pageLimit}` },
+  { who: 'A hospital', what: 'Departments and consultants', market: marketRange('hospital'), ours: rupees(hospital!.from), size: 'page count agreed first' },
+];
+const names = `${SOURCES.slice(0, -1).join(', ')} and ${SOURCES.at(-1)}`;
+---
+
+{dark ? (
+  <div class="rounded-2xl border border-panel-line-alt px-6 py-6 sm:px-8">
+    <p class="text-[19px] font-extrabold leading-[1.25] tracking-[-0.028em] text-surface">What agencies in India publish</p>
+    <dl class="mt-3">
+      {rows.map((r) => (
+        <div class="border-t border-panel-line-alt py-4">
+          <dt class="text-[16px] text-panel-text">{r.who}</dt>
+          <dd class="m-0 mt-0.5 text-[clamp(22px,2.1vw,28px)] font-extrabold tabular-nums leading-[1.2] tracking-[-0.038em] text-surface">{r.market}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="border-t border-panel-line-alt pt-4 text-[14.5px] leading-[1.5] text-panel-text-dim">Read on their own price pages, {READ_ON}. Ours are beside them, below.</p>
+  </div>
+) : (
+  <div class="not-prose my-9">
+    <table class="w-full border-collapse text-left">
+      <caption class="sr-only">Published prices of clinic and hospital websites in India, {READ_ON}</caption>
+      <thead>
+        <tr class="text-[15px] leading-[1.4] text-muted max-sm:sr-only">
+          <th scope="col" class="w-[34%] pb-3 pr-4 font-semibold">A website for</th>
+          <th scope="col" class="pb-3 pr-4 font-semibold">Other agencies publish</th>
+          <th scope="col" class="w-[30%] pb-3 font-semibold">Ours starts at</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr class="border-t border-line align-top max-sm:grid max-sm:gap-2 max-sm:py-4">
+            <th scope="row" class="py-4 pr-4 text-[18px] font-bold leading-[1.35] tracking-[-0.018em] text-ink max-sm:py-0">
+              {r.who}<span class="block text-[15.5px] font-normal tracking-normal text-body">{r.what}</span>
+            </th>
+            <td class="py-4 pr-4 text-[17px] font-semibold tabular-nums leading-[1.4] text-ink max-sm:py-0"><span class="font-normal text-body sm:hidden">Other agencies: </span>{r.market}</td>
+            <td class="py-4 text-[17px] font-semibold tabular-nums leading-[1.4] text-ink max-sm:py-0"><span class="font-normal text-body sm:hidden">Ours from: </span>{r.ours}<span class="block text-[15.5px] font-normal text-body">{r.size}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="mt-4 text-[15px] leading-[1.6] text-muted">
+      We read the public price pages of {names} on {READ_ON}. None of them is connected with us.
+      Each describes its packages in its own way, some do not say whether tax is included, and prices change, so
+      check the page before you rely on a figure. Two of the four name a price for a hospital.
+    </p>
+  </div>
+)}

@@ -35,7 +35,7 @@ export const IS_CANONICAL_HOST = import.meta.env.SITE === CANONICAL_HOST;
 export const BUSINESS = {
   name: 'CareInflow',
   legalName: 'CareInflow',
-  tagline: 'Websites, content and Google profiles for clinics and hospitals',
+  tagline: 'Website design, content and Google profiles for doctors, clinics and hospitals',
   founder: 'Jaidev Jethi',
   /**
    * WhatsApp is the route the site pushes first — it is how clinic owners here
@@ -220,6 +220,12 @@ export const whatsappWithMessage = (text: string): string =>
   `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 
 /**
+ * Opens WhatsApp on the visitor's own list of contacts, with a text to forward.
+ * Not a message to us: there is no number in it, and it is not counted as one.
+ */
+export const whatsappShare = (text: string): string => `https://wa.me/?text=${encodeURIComponent(text)}`;
+
+/**
  * WhatsApp openings. Each page starts the conversation with the message that
  * matches what the visitor was just reading, short enough to read before
  * sending, and ends where they type.
@@ -271,20 +277,26 @@ export const NAV_ITEMS = [
  * The Services menu: every service page, grouped by the three things the
  * studio does. Websites lead: they are the larger project, and what most
  * practices arrive looking for.
+ *
+ * The labels are the words a doctor would type, not ours (2026-12-24). They are
+ * also the link text on every page, which is one of the few plain signals a
+ * search engine gets about what a page is for. "Healthcare websites" and
+ * "Replace your website" said neither "design" nor "redesign", and nobody
+ * searches for them.
  */
 export const SERVICE_MENU = [
   {
     group: 'Websites',
     items: [
-      { label: 'Healthcare websites', href: '/services/healthcare-websites', note: 'New websites for clinics and hospitals' },
-      { label: 'Replace your website', href: '/services/website-rebuild', note: 'A new one, on the domain you own' },
+      { label: 'Website design', href: '/services/healthcare-websites', note: 'New websites for doctors, clinics and hospitals' },
+      { label: 'Website redesign', href: '/services/website-rebuild', note: 'A new one, on the domain you own' },
       { label: 'Website care', href: '/services/website-care', note: 'Upkeep, for websites we built' },
     ],
   },
   {
     group: 'Content',
     items: [
-      { label: 'Healthcare content', href: '/services/healthcare-content', note: 'Reels, posts and carousels each month' },
+      { label: 'Social media content', href: '/services/healthcare-content', note: 'Reels, posts and carousels each month' },
       { label: 'Reel editing', href: '/services/reel-editing', note: 'One reel at a time' },
     ],
   },
@@ -301,9 +313,9 @@ export const FOOTER_GROUPS = [
   {
     title: 'Services',
     links: [
-      { label: 'Healthcare websites', href: '/services/healthcare-websites' },
-      { label: 'Replace your website', href: '/services/website-rebuild' },
-      { label: 'Healthcare content', href: '/services/healthcare-content' },
+      { label: 'Website design', href: '/services/healthcare-websites' },
+      { label: 'Website redesign', href: '/services/website-rebuild' },
+      { label: 'Social media content', href: '/services/healthcare-content' },
       { label: 'Reel editing', href: '/services/reel-editing' },
       { label: 'Google Business Profile', href: '/services/google-business-profile' },
       { label: 'Local SEO', href: '/services/local-seo' },
@@ -313,11 +325,12 @@ export const FOOTER_GROUPS = [
   {
     title: 'By specialty',
     links: [
-      { label: 'Hospitals', href: '/specialties/multi-specialty-hospitals' },
-      { label: 'Dental clinics', href: '/specialties/dental-clinics' },
-      { label: 'Skin clinics', href: '/specialties/dermatology-clinics' },
-      { label: 'Physiotherapy', href: '/specialties/physiotherapy-clinics' },
-      { label: 'Diagnostic centres', href: '/specialties/diagnostic-centres' },
+      { label: 'Hospital websites', href: '/specialties/multi-specialty-hospitals' },
+      { label: 'Dental websites', href: '/specialties/dental-clinics' },
+      { label: 'Skin clinic websites', href: '/specialties/dermatology-clinics' },
+      { label: 'Eye clinic websites', href: '/specialties/ophthalmology-clinics' },
+      { label: 'Physiotherapy websites', href: '/specialties/physiotherapy-clinics' },
+      { label: 'Laboratory websites', href: '/specialties/diagnostic-centres' },
       { label: 'All specialties', href: '/specialties' },
     ],
   },
@@ -335,8 +348,10 @@ export const FOOTER_GROUPS = [
     title: 'Help',
     links: [
       { label: 'Contact', href: '/contact' },
+      { label: 'What a website costs', href: '/resources/clinic-website-cost-india' },
+      { label: 'How to choose a designer', href: '/resources/how-to-choose-a-clinic-website-designer' },
       { label: 'Questions', href: '/faq' },
-      { label: 'Resources', href: '/resources' },
+      { label: 'All guides', href: '/resources' },
       { label: 'Practices outside India', href: '/international' },
       { label: 'Privacy', href: '/privacy' },
     ],

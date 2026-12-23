@@ -45,6 +45,11 @@ clarified at any time.
 - Closed: testimonials and reviews requested or shared for promotion on social media (3.2),
   success rates and "best" (8.1), before-and-after pictures as promotion (8.1), bought
   engagement (8.1), unmarked AI promotion (7.2).
+- Closed to a registered doctor: engaging anybody "for marketing medical services" (8.1 ii),
+  and having a third party do what the doctor may not (8.1 xi). So our work for one is
+  information: it teaches, announces or states a fact, and a request for promotion is turned
+  down. Offer content and teaching, not marketing, because that is what it has to be. Where the
+  line falls is not defined: "ask your council".
 - Our fee may never depend on patients brought in (8.1).
 - Dentists, physiotherapists and others have their own councils.
 

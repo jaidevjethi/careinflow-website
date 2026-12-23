@@ -16,9 +16,9 @@ import {
   faqSchema,
 } from '@/lib/schema';
 
-const title = 'Websites for Hospitals and 11 Specialties | CareInflow';
+const title = 'Medical Website Design by Specialty | CareInflow';
 const description =
-  'How a website differs for hospitals, dental, skin, eye, orthopaedic, women’s and children’s clinics, physiotherapy and laboratories: by what patients ask.';
+  'Medical website design for hospitals, dentists, skin, eye, orthopaedic, women’s and children’s clinics, physiotherapists and labs: by what patients ask.';
 
 const specialties = (await getCollection('specialties')).sort((a, b) => a.data.order - b.data.order);
 const faqs = await getFaqsFor('specialties');
@@ -42,8 +42,8 @@ const schema = graph(
 
 <BaseLayout {title} {description} path="/specialties" {schema}>
   <PageHero
-    title="Every specialty has a different question at the door."
-    lede="A parent at 2am, a son comparing cataract lenses, a woman who has told nobody yet. We plan the website around the person who is reading it."
+    title="Medical website design, specialty by specialty"
+    lede="Every specialty has a different question at the door. A parent at 2am, a son comparing cataract lenses, a woman who has told nobody yet. We plan the website around the person who is reading it."
   />
 
   <section class="bg-surface" aria-label="Specialties">

@@ -53,7 +53,7 @@ await Promise.all([
     const btn = `document.querySelector('header button[aria-expanded]:not([hidden])')`;
     const vis = await R(p, `(()=>{const bs=[...document.querySelectorAll('header button')].filter(b=>b.offsetParent);const m=bs.at(-1);m.click();return {n:bs.length,exp:m.getAttribute('aria-expanded')}})()`); await sleep(350);
     t('phone menu opens', vis.exp === 'true' || (await R(p, `[...document.querySelectorAll('header button')].some(b=>b.getAttribute('aria-expanded')==='true')`)), vis);
-    const links = await R(p, `[...document.querySelectorAll('header a[href]')].filter(a=>a.offsetParent&&a.getBoundingClientRect().height>0).map(a=>a.textContent.trim())`); t('phone menu lists services and pricing', links.some((l) => /Replace your website/.test(l)) && links.some((l) => /Pricing/.test(l)), links);
+    const links = await R(p, `[...document.querySelectorAll('header a[href]')].filter(a=>a.offsetParent&&a.getBoundingClientRect().height>0).map(a=>a.textContent.trim())`); t('phone menu lists services and pricing', links.some((l) => /Website redesign/.test(l)) && links.some((l) => /Pricing/.test(l)), links);
     await key(p, 'Escape'); await sleep(250); t('Escape closes it', await R(p, `[...document.querySelectorAll('header button')].every(b=>b.getAttribute('aria-expanded')!=='true')`));
     await p.size(1440); await p.goto(base + '/', { settle: 300 });
     await key(p, 'Tab'); t('first Tab is Skip to content', /Skip to content/.test(await R(p, `document.activeElement.textContent`)));

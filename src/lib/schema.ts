@@ -1,4 +1,4 @@
-import { BUSINESS, CANONICAL_HOST, GBP_URL, PROFILES } from '@/config/site';
+import { BUSINESS, CANONICAL_HOST, GBP_URL, PROFILES, SERVICE_MENU } from '@/config/site';
 import { CURRENCY, PRICE_RANGE, type PriceUnit } from '@/config/pricing';
 import { canonicalUrl } from '@/lib/url';
 
@@ -23,7 +23,7 @@ export function organizationSchema() {
     '@id': ORG_ID,
     name: BUSINESS.name,
     description:
-      'A studio in Mehsana, Gujarat, that works only for healthcare: new websites, reels and posts, and Google Business Profiles for clinics and hospitals across Gujarat, the rest of India and abroad.',
+      'A healthcare website design studio in Mehsana, Gujarat. Website design and development, reels and posts, Google Business Profiles and local SEO for doctors, clinics and hospitals across Gujarat, the rest of India and abroad.',
     url: `${CANONICAL_HOST}/`,
     // What kind of business this is, in a vocabulary that is not our own —
     // a search engine reconciling this entity with the "Website designer"
@@ -84,12 +84,13 @@ export function organizationSchema() {
      * why every entry here maps to a page that exists.
      */
     knowsAbout: [
-      'Healthcare website design',
-      'Hospital website design',
-      'Replacing a clinic website on its existing domain',
-      'Google Business Profile for clinics',
+      'Website design for doctors and clinics',
+      'Hospital website design and development',
+      'Clinic website redesign on an existing domain',
+      'What a clinic website costs in India',
+      'Google Business Profile for doctors and clinics',
       'Local SEO for doctors and clinics',
-      'Reels, posts and carousels for doctors',
+      'Social media for doctors: reels, posts and carousels',
       'Reel editing for doctors and clinics',
       'NMC guidelines on advertising by doctors, 2026',
       'Gujarati and English websites for clinics',
@@ -97,7 +98,22 @@ export function organizationSchema() {
       'Dental, dermatology, physiotherapy, eye, orthopaedic, gynaecology and paediatric clinic websites',
       'Web accessibility and page speed',
     ],
-    serviceType: 'Healthcare website design, healthcare content, Google Business Profile and local SEO',
+    /*
+     * The services by name, each with the page that describes it. `serviceType`
+     * stood here until 2026-12-24; it belongs to a Service, not to a business,
+     * so nothing was obliged to read it. Names come from SERVICE_MENU, which is
+     * also the menu a visitor sees.
+     */
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Services for doctors, clinics and hospitals',
+      itemListElement: SERVICE_MENU.flatMap((g) =>
+        g.items.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', '@id': `${CANONICAL_HOST}/#service-${s.href.split('/').pop()}`, name: `${s.label} for clinics and hospitals`, url: canonicalUrl(s.href) },
+        })),
+      ),
+    },
     slogan: 'We design what patients see before they visit you.',
     priceRange: PRICE_RANGE,
     currenciesAccepted: CURRENCY,
@@ -109,12 +125,12 @@ export function founderSchema(imageUrl?: string) {
     '@type': 'Person',
     '@id': FOUNDER_ID,
     name: BUSINESS.founder,
-    jobTitle: 'Founder',
+    jobTitle: 'Founder and website designer',
     worksFor: { '@id': ORG_ID },
     ...(imageUrl ? { image: imageUrl } : {}),
     description:
       'Technologist and founder of CareInflow. Studied IT and web development in Gujarat, cybersecurity in Canada, and supported Microsoft Azure customers at Sherweb, a Microsoft partner, before returning to India to build CareInflow.',
-    knowsAbout: ['Web development', 'Cybersecurity', 'Local SEO', 'Healthcare digital presence'],
+    knowsAbout: ['Website design for doctors, clinics and hospitals', 'Web development', 'Local SEO', 'Cybersecurity', 'NMC guidelines on advertising by doctors, 2026'],
   };
 }
 

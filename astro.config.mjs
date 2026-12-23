@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { pageDates } from './src/integrations/page-dates.mjs';
 
 // Production (Cloudflare Pages, www.careinflow.com) builds at the root.
 // Cloudflare serves the site on www and 301s the apex to it, so www is what
@@ -17,8 +18,6 @@ const BASE_PATH = process.env.BASE_PATH ?? '/';
 /** True for the Cloudflare production build, false for the mirror. */
 const IS_CANONICAL = SITE === CANONICAL_SITE;
 
-/** Build date, so every sitemap entry carries a lastmod rather than none. */
-const BUILD_DATE = new Date().toISOString();
 
 /**
  * Normalise root-relative links inside rendered Markdown/MDX: add the trailing
@@ -85,8 +84,9 @@ export default defineConfig({
     sitemap({
       // The 404 self-canonicalises and is noindex; it does not belong in here.
       filter: (page) => !page.includes('/404'),
-      serialize: (item) => ({ ...item, lastmod: item.lastmod ?? BUILD_DATE }),
     }),
+    // After sitemap(), whose file it completes: each page's own date.
+    ...(IS_CANONICAL ? [pageDates()] : []),
   ],
   markdown: {
     rehypePlugins: [rehypeInternalLinks],

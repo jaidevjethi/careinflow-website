@@ -19,9 +19,9 @@ import {
   faqSchema,
 } from '@/lib/schema';
 
-const title = 'About Jaidev Jethi and CareInflow, Mehsana';
+const title = 'Jaidev Jethi, Website Designer for Doctors | CareInflow';
 const description =
-  'CareInflow is Jaidev Jethi: one person in Mehsana who designs, writes and builds websites and content for clinics and hospitals, and answers the messages.';
+  'Jaidev Jethi is the website designer behind CareInflow: one person in Mehsana who writes, designs and builds only for doctors, clinics and hospitals.';
 
 const faqs = await getFaqsFor('about');
 
@@ -63,23 +63,24 @@ const means = [
           I’m Jaidev. I make what patients see before they meet you.
         </h1>
         <p class="mt-7 max-w-[600px] text-[19px] leading-[1.6] text-panel-text sm:text-[21px]">
-          CareInflow is my studio in Mehsana. I write, design and build the work
-          myself, and I answer the messages. There is nobody in between.
+          CareInflow is my website design studio in Mehsana, for doctors, clinics
+          and hospitals. I write, design and build the work myself, and I answer
+          the messages. There is nobody in between.
         </p>
         <p class="mt-8 flex flex-wrap gap-3">
           <a href={whatsappFor('quote')} rel="noopener" class="btn-whatsapp px-6 py-4 text-[17px]">Message me</a>
           <a href={href('/work')} class="btn-on-dark px-6 py-[15px] text-[17px]">See the work</a>
         </p>
       </div>
-      <div class="rounded-t-3xl bg-vivid px-6 pt-8 sm:px-10">
+      <div class="rounded-t-3xl bg-vivid px-4 pt-9 sm:px-5 sm:pt-11">
         <Image
           src={portrait}
-          alt="Jaidev Jethi, founder of CareInflow."
-          widths={[320, 480, 640]}
-          sizes="(min-width: 1024px) 420px, 80vw"
+          alt="Jaidev Jethi, founder of CareInflow, in a navy blazer and white shirt."
+          widths={[360, 480, 720, 960]}
+          sizes="(min-width: 1440px) 470px, (min-width: 1024px) 36vw, (min-width: 640px) 560px, 88vw"
           loading="eager"
           fetchpriority="high"
-          class="mx-auto block h-auto w-full max-w-[420px]"
+          class="mx-auto block h-auto w-full max-w-[560px]"
         />
       </div>
     </div>

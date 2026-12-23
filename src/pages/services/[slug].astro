@@ -96,7 +96,7 @@ const schema = graph(
     ...(parent ? [{ name: parent.data.navLabel, path: `/services/${parent.id}` }] : []),
     { name: d.navLabel, path },
   ]),
-  serviceSchema({ id, name: d.navLabel, description, path, ...(price ? { offer: price } : {}) }),
+  serviceSchema({ id, name: d.seoTitle ?? d.title, description, path, ...(price ? { offer: price } : {}) }),
   faqSchema(faqs),
 );
 ---

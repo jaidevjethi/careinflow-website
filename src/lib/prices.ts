@@ -24,6 +24,7 @@ import {
   rupees,
   type PriceUnit,
 } from '@/config/pricing';
+import { MARKET_TOKENS } from '@/config/market-prices';
 
 const build = (id: string) => BUILDS.find((b) => b.id === id)!;
 const oneTime = (item: string) => ONE_TIME_ITEMS.find((i) => i.item.startsWith(item))!;
@@ -85,12 +86,13 @@ const TOKEN_PATTERN = /\{\{(\w+)\}\}/g;
 export function resolvePrices(text: string): string {
   return text.replace(TOKEN_PATTERN, (_match, token: string) => {
     const value = PRICE_TOKENS[token as PriceToken];
-    if (value === undefined) {
-      throw new Error(
-        `Unknown price token "{{${token}}}" in copy. Known tokens: ${Object.keys(PRICE_TOKENS).join(', ')}`,
-      );
-    }
-    return rupees(value);
+    if (value !== undefined) return rupees(value);
+    // {{marketSmall}} and its kind: what other companies publish, never ours.
+    const market = MARKET_TOKENS[token];
+    if (market !== undefined) return market;
+    throw new Error(
+      `Unknown price token "{{${token}}}" in copy. Known tokens: ${[...Object.keys(PRICE_TOKENS), ...Object.keys(MARKET_TOKENS)].join(', ')}`,
+    );
   });
 }
 

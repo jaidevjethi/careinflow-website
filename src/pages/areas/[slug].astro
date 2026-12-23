@@ -3,15 +3,16 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import SectionHead from '@/components/SectionHead.astro';
-import RoadMap from '@/components/RoadMap.astro';
+import ServiceArt from '@/components/ServiceArt.astro';
 import CityReviews from '@/components/CityReviews.astro';
 import CitySpecialties from '@/components/CitySpecialties.astro';
-import PriceTable from '@/components/PriceTable.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
 import { COUNTED_ON, ROAD, SPECIALTY_COUNTS, cityCount } from '@/config/city-data';
 import { REACH } from '@/config/policy';
-import { BUSINESS, whatsappFor, whatsappWithMessage } from '@/config/site';
+import { rupees } from '@/config/pricing';
+import { BUSINESS, HOURS_LABEL, whatsappFor, whatsappWithMessage } from '@/config/site';
+import { PRICE_TOKENS } from '@/lib/prices';
 import { resolveFaqs } from '@/lib/faqs';
 import { href } from '@/lib/url';
 import {
@@ -30,14 +31,18 @@ export async function getStaticPaths() {
 }
 
 /*
- * A CITY PAGE, 2026-12-23. It earns its place by saying something about the
- * city that only this site can: our own count of its clinics, specialty by
- * specialty, and what we would do first there. Five smaller towns have no
- * count and say what is particular about them in words.
+ * A CITY PAGE, 2026-12-24. Two readers. A doctor who typed "website design for
+ * clinics in Surat" wants to see one, know the price and find out how it works
+ * from another city. A search engine wants to know what the page offers, where,
+ * and what it says that the other twelve do not. So, in this order:
  *
- * It opens on value. Until this date every one of these pages opened by
- * explaining that we are not based there, which is true, and is now one line
- * with a distance in it.
+ *   a live website we built, on the first screen
+ *   → the three things we do there, each with its price
+ *   → our own count of that city's clinics, specialty by specialty
+ *   → what we would do first there, beside how the work runs from here
+ *   → the specialties → that city's questions → one ask
+ *
+ * The distance is one line, near the steps, where somebody would wonder.
  */
 
 const { area } = Astro.props;
@@ -58,6 +63,49 @@ const askHere = data.isHomeBase
   ? whatsappFor('quote')
   : whatsappWithMessage(`Hi CareInflow. Our practice is in ${city} and we'd like a written quote. What we need: `);
 
+/** What the Google work means here: said from the count where there is one. */
+const listingHere = !count
+  ? 'The right category, every service, real hours and holidays, your own photographs, and the pin in the right place. Whoever built your website.'
+  : count.medianReviews >= 200
+    ? `The usual clinic we counted here has ${count.medianReviews} Google reviews, so reviews alone will not set you apart. We put the listing right, then the pages behind it.`
+    : `The usual clinic we counted here has ${count.medianReviews} Google reviews, so careful work shows sooner than it would in a bigger city. We put the listing right first.`;
+
+const offers = [
+  {
+    title: 'Website design and development',
+    text: `We plan, write, design and build the whole website. For a practice here that usually means ${data.buildNote}`,
+    from: true,
+    price: rupees(PRICE_TOKENS.buildPractice),
+    unit: 'once, for up to 5 pages',
+    link: { label: 'What is included, in four sizes', href: '/services/healthcare-websites' },
+  },
+  {
+    title: 'Google listing and local SEO',
+    text: listingHere,
+    from: false,
+    price: rupees(PRICE_TOKENS.gbpRebuild),
+    unit: 'once, to set the listing right',
+    link: { label: 'How local SEO works for a clinic', href: '/services/local-seo' },
+  },
+  {
+    title: 'Reels and posts',
+    text: `Record one answer on your phone in ${city}. It comes back edited, captioned in Gujarati or English, with a cover and the text written for you.`,
+    from: false,
+    price: rupees(PRICE_TOKENS.reel),
+    unit: `a reel, or from ${rupees(PRICE_TOKENS.contentStarter)} a month`,
+    link: { label: 'Social media for doctors', href: '/services/healthcare-content' },
+  },
+];
+
+const steps = [
+  { title: 'Send one message', text: 'What you need, in a line or two, on WhatsApp.' },
+  { title: 'Get it in writing', text: 'The pages we would build, one price and a timeline.' },
+  { title: 'See it on your own phone', text: 'You approve the words, then the design. Nothing is public until you say so.' },
+  { title: 'It goes live in your name', text: 'Your domain, your hosting, your Google listing.' },
+];
+
+const specialties = (await getCollection('specialties')).sort((a, b) => a.data.order - b.data.order);
+
 /**
  * `Service` with `areaServed`, never a second `LocalBusiness`. There is one
  * studio, in Mehsana; these pages describe places served, not places staffed,
@@ -75,9 +123,10 @@ const schema = graph(
   {
     ...serviceSchema({
       id: `area-${area.id}`,
-      name: `Clinic websites, local SEO and healthcare content in ${city}`,
+      name: `Website design and local SEO for doctors and clinics in ${city}`,
       description,
       path,
+      offer: { from: PRICE_TOKENS.buildPractice, unit: 'project' },
     }),
     areaServed: { '@type': 'City', name: city, containedInPlace: { '@type': 'State', name: 'Gujarat' } },
   },
@@ -89,13 +138,34 @@ const schema = graph(
   <PageHero breadcrumb={{ label: 'All cities', href: href('/areas') }} title={data.title} lede={data.summary}>
     <div class="mt-8 flex flex-wrap items-center gap-3">
       <a href={askHere} rel="noopener" class="btn-whatsapp px-6 py-4 text-[17px]">Get a written quote</a>
-      <a href={href('/contact#review')} class="btn-on-dark px-6 py-[15px] text-[17px]">Ask for a free review</a>
+      <a href="#offer" class="btn-on-dark px-6 py-[15px] text-[17px]">From {rupees(PRICE_TOKENS.buildPractice)}</a>
     </div>
-    <RoadMap highlight={city} dark slot="aside" class="max-lg:hidden lg:ml-auto" />
+    <p class="mt-4 text-[15px] leading-[1.5] text-panel-text-dim">Opens WhatsApp with a message you can edit. No call needed.</p>
+    <ServiceArt slug="healthcare-websites" slot="aside" />
   </PageHero>
 
+  <section id="offer" class="bg-surface" aria-labelledby="offer-title">
+    <div class="section shell">
+      <SectionHead wide id="offer-title" title={`What we do for clinics and hospitals in ${city}`} lede="Take one, or all three. Every price is published, and yours is fixed in writing before work starts." />
+      <ul class="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-3">
+        {offers.map((o) => (
+          <li class="flex flex-col border-t-2 border-ink pt-5">
+            <h3 class="text-[24px] font-extrabold leading-[1.2] tracking-[-0.035em] text-ink">{o.title}</h3>
+            <p class="mt-2.5 text-[17px] leading-[1.55] text-body-deep">{o.text}</p>
+            <p class="mt-auto pt-5">
+              {o.from && <span class="mr-1.5 text-[16px] text-muted">from</span>}
+              <span class="text-[32px] font-extrabold tabular-nums leading-none tracking-[-0.045em] text-ink">{o.price}</span>
+              <span class="ml-1 text-[16px] text-muted">{o.unit}</span>
+            </p>
+            <p class="mt-3"><a href={href(o.link.href)} class="prose-link text-[16.5px]">{o.link.label} <span class="go" aria-hidden="true">→</span></a></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   {count && bySpecialty ? (
-    <section class="bg-surface" aria-labelledby="count-title">
+    <section class="band-powder" aria-labelledby="count-title">
       <div class="section shell grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div>
           <SectionHead
@@ -120,14 +190,14 @@ const schema = graph(
       </div>
     </section>
   ) : (
-    <section class="bg-surface" aria-labelledby="count-title">
-      <div class="section-tight shell">
-        <h2 id="count-title" class="sr-only">What is particular about {city}</h2>
-        <dl class="grid gap-x-12 gap-y-7 sm:grid-cols-3">
+    <section class="band-powder" aria-labelledby="count-title">
+      <div class="section shell grid gap-x-20 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <h2 id="count-title" class="text-[clamp(30px,3.7vw,50px)] font-extrabold leading-[1.05] tracking-[-0.042em] text-balance text-ink">What is different about {city}</h2>
+        <dl>
           {data.marketNotes.map((m) => (
-            <div class="border-t-2 border-vivid pt-4">
-              <dt class="text-[20px] font-extrabold leading-[1.25] tracking-[-0.028em] text-ink">{m.label}</dt>
-              <dd class="mt-1.5 text-[17px] leading-[1.55] text-body">{m.note}</dd>
+            <div class="border-t border-line-strong py-5">
+              <dt class="text-[21px] font-extrabold leading-[1.25] tracking-[-0.03em] text-ink">{m.label}</dt>
+              <dd class="mt-1 max-w-[640px] text-[17.5px] leading-[1.55] text-body-deep">{m.note}</dd>
             </div>
           ))}
         </dl>
@@ -135,27 +205,47 @@ const schema = graph(
     </section>
   )}
 
-  <section class="band-powder" aria-label={`Working with practices in ${city}`}>
+  <section class="bg-surface" aria-label={`Working with practices in ${city}`}>
     <div class="section shell grid gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
       <div class="prose-ci"><Content /></div>
       <aside class="lg:sticky lg:top-28 lg:self-start">
-        <div class="rounded-2xl bg-surface p-6 sm:p-8">
-          <h2 class="text-[22px] font-extrabold tracking-[-0.03em] text-ink">The same prices in every city</h2>
-          <PriceTable class="mt-4" />
-          <p class="mt-4"><a href={href('/pricing#estimate')} class="prose-link text-[16.5px]">Work out your own <span class="go" aria-hidden="true">→</span></a></p>
+        <div class="rounded-2xl bg-powder p-6 sm:p-8">
+          <h2 class="text-[22px] font-extrabold tracking-[-0.03em] text-ink">{data.isHomeBase ? 'How it runs' : `How it runs from ${city}`}</h2>
+          <ol class="mt-4">
+            {steps.map((s, i) => (
+              <li class="grid grid-cols-[30px_minmax(0,1fr)] border-t border-line-strong/60 py-3.5">
+                <span class="text-[17px] font-extrabold tabular-nums leading-[1.4] text-surgical" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3 class="text-[17px] font-bold leading-[1.4] tracking-[-0.015em] text-ink">{s.title}</h3>
+                  <p class="mt-0.5 text-[16px] leading-[1.5] text-body-deep">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p class="mt-4 text-[16px] leading-[1.6] text-body-deep">
+            {data.isHomeBase ? (
+              <Fragment>Our studio is at {BUSINESS.address.street}, {BUSINESS.address.locality}. Send a message before you come, so that somebody is there.</Fragment>
+            ) : (
+              <Fragment>Our studio is in Mehsana, about {km} km from {city}. {REACH.photos}</Fragment>
+            )}
+          </p>
+          <p class="mt-4"><a href={href('/pricing#estimate')} class="prose-link text-[16.5px]">Work out your price <span class="go" aria-hidden="true">→</span></a></p>
         </div>
-        <p class="mt-5 px-1 text-[16px] leading-[1.6] text-body">
-          {data.isHomeBase ? (
-            <Fragment>Our studio is at {BUSINESS.address.street}, {BUSINESS.address.locality}. {REACH.photos}</Fragment>
-          ) : (
-            <Fragment>Our studio is in Mehsana, about {km} km from {city}. {REACH.how} {REACH.photos}</Fragment>
-          )}
-        </p>
+        <p class="mt-4 px-1 text-[15px] leading-[1.55] text-muted">Messages are answered {HOURS_LABEL}.</p>
       </aside>
     </div>
   </section>
 
   <FaqSection {faqs} title={`Questions from ${city}`} />
 
-  <CtaPanel nextStep={{ label: 'Or see the work first', href: '/work' }} />
+  <section class="shell" aria-labelledby="specialty-title">
+    <div class="border-t border-line pt-9">
+      <h2 id="specialty-title" class="text-[22px] font-extrabold tracking-[-0.03em] text-ink">Website design in {city}, by specialty</h2>
+      <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+        {specialties.map((s) => <li><a href={href(`/specialties/${s.id}`)} class="prose-link inline-flex min-h-[28px] items-center text-[17px]">{s.data.navLabel}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaPanel nextStep={{ label: 'Not sure what you need? Ask for a free review', href: '/contact#review' }} />
 </BaseLayout>

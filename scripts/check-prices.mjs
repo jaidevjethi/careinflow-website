@@ -20,8 +20,11 @@ import { fileURLToPath } from 'node:url';
 /** fileURLToPath, not URL.pathname — the repo path contains a space. */
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
-/** Where prices are allowed to be literals. */
-const PRICE_SOURCE = join('src', 'config', 'pricing.ts');
+/**
+ * Where prices are allowed to be literals: ours in pricing.ts, and other
+ * companies' in market-prices.ts, which carries the date they were read.
+ */
+const PRICE_SOURCES = [join('src', 'config', 'pricing.ts'), join('src', 'config', 'market-prices.ts')];
 
 /**
  * Figures that are not CareInflow's prices and must stay as written: the
@@ -58,7 +61,7 @@ const SOURCE_EXT = /\.(astro|ts|tsx|mdx|md|json)$/;
 
 for (const file of walk(join(ROOT, 'src'))) {
   const rel = relative(ROOT, file);
-  if (rel === PRICE_SOURCE || !SOURCE_EXT.test(rel)) continue;
+  if (PRICE_SOURCES.includes(rel) || !SOURCE_EXT.test(rel)) continue;
 
   const raw = readFileSync(file, 'utf8');
   const text = /\.(ts|astro)$/.test(rel) ? stripComments(raw) : raw;

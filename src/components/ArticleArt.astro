@@ -7,6 +7,7 @@
  */
 import { Image } from 'astro:assets';
 import CanPublish from '@/components/guide/CanPublish.astro';
+import MarketPrices from '@/components/guide/MarketPrices.astro';
 import GoogleVisual from '@/components/visuals/GoogleVisual.astro';
 import PriceTable from '@/components/PriceTable.astro';
 import RoadMap from '@/components/RoadMap.astro';
@@ -37,6 +38,17 @@ const posts = ['English', 'Hindi'].map((l) => OWN_POSTS.find((p) => p.language =
   </figure>
 )}
 {id === 'nmc-advertising-guidelines' && <CanPublish />}
+{id === 'clinic-website-cost-india' && <MarketPrices dark />}
+{id === 'how-to-choose-a-clinic-website-designer' && (
+  <div>
+    <p class="mb-3 text-[15px] text-panel-text-dim">Five of the twelve</p>
+    <ul class="grid gap-2.5">
+      {['Can I open one you built for a clinic?', 'Who writes the words?', 'Whose name is the domain in?', 'What does the second year cost?', 'What happens if we stop?'].map((q, i) => (
+        <li class:list={['flex min-h-[56px] items-center rounded-2xl px-5 py-3 text-[18px] font-semibold leading-[1.3]', i === 2 ? 'bg-vivid text-ink' : 'bg-surface text-ink']}>{q}</li>
+      ))}
+    </ul>
+  </div>
+)}
 {id === 'digital-marketing-for-doctors' && <PriceTable dark />}
 {id === 'local-seo-for-clinics-north-gujarat' && <RoadMap dark class="lg:ml-auto" />}
 {id === 'google-business-profile-for-clinics' && (

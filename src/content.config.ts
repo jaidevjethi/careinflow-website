@@ -71,6 +71,8 @@ const specialties = defineCollection({
     /** The <title> tag, without the brand, when it should differ. */
     seoTitle: z.string().optional(),
     navLabel: z.string(),
+    /** The people it is for, as the end of "Website design for …". */
+    who: z.string(),
     description: z.string(),
     summary: z.string(),
     /** Hospitals first: the largest projects, and the longest decisions. */
@@ -91,7 +93,8 @@ const specialties = defineCollection({
  * our own count of its clinics where we have one (config/city-data.ts). If it
  * reads like the last one with the name swapped, it is not worth publishing.
  *
- * No photographs: a road diagram shows where the place is.
+ * The page opens on the live website we built, because somebody who searched
+ * for "website design in Surat" wants to see one.
  */
 const areas = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/areas' }),
@@ -109,6 +112,12 @@ const areas = defineCollection({
     order: z.number(),
     /** True only for Mehsana, the one place the studio actually sits. */
     isHomeBase: z.boolean().default(false),
+    /**
+     * What a website for a practice in this city has to get right, as the end of
+     * "For a practice here that usually means …". One sentence, true of this
+     * city and not of the next one.
+     */
+    buildNote: z.string(),
     /** Checkable facts about the place and what they change. No invented statistics. */
     marketNotes: z.array(z.object({ label: z.string(), note: z.string() })),
     faqs: z.array(z.object({ q: z.string(), a: z.string() })),
@@ -211,7 +220,8 @@ const resources = defineCollection({
     description: z.string(),
     publishDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    topic: z.enum(['websites', 'local-seo', 'google-business-profile', 'performance', 'patients', 'content', 'strategy']),
+    /** `choosing` is for a practice about to hire somebody: it closes on a website quote. */
+    topic: z.enum(['choosing', 'websites', 'local-seo', 'google-business-profile', 'performance', 'patients', 'content', 'strategy']),
     minutesRead: z.number(),
     order: z.number(),
     /**

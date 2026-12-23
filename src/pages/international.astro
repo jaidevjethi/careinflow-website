@@ -20,9 +20,9 @@ import {
   faqSchema,
 } from '@/lib/schema';
 
-const title = 'Websites & Reels for Clinics Outside India | CareInflow';
+const title = 'Website Design for Clinics Outside India | CareInflow';
 const description =
-  'A healthcare-only studio in Gujarat for practices abroad: websites, reels and posts in English, Gujarati and Hindi, run in writing across time zones.';
+  'Website design, reels and posts for clinics outside India, from a healthcare-only studio in Gujarat. In English, Gujarati and Hindi, across time zones.';
 
 const faqs = await getFaqsFor('international');
 
@@ -37,7 +37,7 @@ const schema = graph(
   {
     ...serviceSchema({
       id: 'international',
-      name: 'Healthcare websites and content for practices outside India',
+      name: 'Website design and content for practices outside India',
       description,
       path: '/international',
     }),
@@ -93,7 +93,7 @@ const works = [
 
 <BaseLayout {title} {description} path="/international" {schema} prefill="abroad">
   <PageHero
-    title="Your practice is abroad. The work is the same."
+    title="Website design for clinics outside India. The work is the same."
     lede="We design websites and content only for healthcare. Everything runs in writing, so a different time zone changes very little. If your patients speak Gujarati or Hindi at home, we can write to them in it."
   >
     <p class="mt-8"><a href={whatsappFor('abroad')} rel="noopener" class="btn-whatsapp px-6 py-4 text-[17px]">Get a written quote</a></p>
