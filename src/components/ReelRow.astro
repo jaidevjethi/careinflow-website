@@ -1,0 +1,55 @@
+---
+/** Reels side by side. On a phone they sit in a row that swipes, with the next one showing at the edge. */
+import ReelPlayer from '@/components/ReelPlayer.astro';
+import type { Reel } from '@/config/reels';
+
+interface Props {
+  reels: Reel[];
+  class?: string;
+}
+const { reels, class: className } = Astro.props;
+---
+
+<div class:list={['reel-row', className]} role="region" aria-label="Reels" tabindex="0" data-scroll-x>
+  <ul style={`--n:${reels.length}`}>
+    {reels.map((reel) => <li><ReelPlayer {reel} /></li>)}
+  </ul>
+</div>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 300px));
+    gap: 28px;
+  }
+  .reel-row:focus-visible {
+    outline: 2px solid var(--color-surface);
+    outline-offset: 6px;
+  }
+  @media (max-width: 767px) {
+    .reel-row {
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      margin-inline: calc(-1 * var(--edge));
+      padding-inline: var(--edge);
+      scroll-padding-inline: var(--edge);
+      --edge: 20px;
+    }
+    ul {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+    }
+    li {
+      width: min(72vw, 300px);
+      scroll-snap-align: start;
+    }
+  }
+  @media (min-width: 640px) and (max-width: 767px) {
+    .reel-row {
+      --edge: 40px;
+    }
+  }
+</style>

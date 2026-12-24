@@ -1,9 +1,9 @@
 ---
 /**
  * What each service page opens on. Real work wherever there is some to show: a
- * client's live website, posts we published, a chart from our own count. Where
- * a service has nothing to photograph (a listing, upkeep, an edit), a drawing
- * of the work, which says it is one.
+ * client's live website, a reel beside the clip it was made from, posts we
+ * published, a chart from our own count. Where a service has nothing to
+ * photograph (a listing, upkeep), a drawing of the work, which says it is one.
  *
  * Never a generated photograph.
  */
@@ -11,7 +11,7 @@ import { Image } from 'astro:assets';
 import deskEn from '@/assets/work/pramukh-treatments-en.webp';
 import phoneGu from '@/assets/work/pramukh-emergency-phone-gu.webp';
 import RebuildArt from '@/components/RebuildArt.astro';
-import ContentVisual from '@/components/visuals/ContentVisual.astro';
+import ReelCompare from '@/components/ReelCompare.astro';
 import GoogleVisual from '@/components/visuals/GoogleVisual.astro';
 import CareVisual from '@/components/visuals/CareVisual.astro';
 import { OWN_POSTS, REVIEWS_CAROUSEL } from '@/config/content-work';
@@ -27,7 +27,7 @@ const CAPTIONS: Record<string, string> = {
   'healthcare-websites': 'A website we built for a dental clinic, live in English and Gujarati.',
   'website-rebuild': 'A drawing: the old site, the new one, and the same address',
   'healthcare-content': 'From our own Instagram: Gujarati, English and Hindi',
-  'reel-editing': 'A drawing of a reel being made from a doctor’s phone video',
+  'reel-editing': 'One take on a phone, for a laboratory in Mehsana. Slide across it, or press the speaker to hear it.',
   'google-business-profile': 'A drawing of a complete listing, in Gujarati',
   'local-seo': 'From our own count of clinics on Google, October 2026',
   'website-care': 'A drawing of a month’s changes to a clinic website',
@@ -54,7 +54,7 @@ const chart = REVIEWS_CAROUSEL[3]!;
       ))}
     </ul>
   )}
-  {slug === 'reel-editing' && <ContentVisual />}
+  {slug === 'reel-editing' && <ReelCompare />}
   {slug === 'google-business-profile' && <GoogleVisual />}
   {slug === 'local-seo' && (
     <Image src={chart.src} alt={chart.alt} widths={[360, 540, 760]} sizes="(min-width: 1024px) 380px, 90vw" loading="eager" fetchpriority="high" class="mx-auto block h-auto w-full max-w-[400px] rounded-xl border border-panel-line-alt" />

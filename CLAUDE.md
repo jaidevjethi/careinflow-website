@@ -69,6 +69,7 @@ One source each. Import it, never retype it.
 | What other agencies charge, with the date it was read | `src/config/market-prices.ts` |
 | The date each page last changed | `src/config/page-dates.json`, written by the build. Commit it |
 | Our own posts | `src/config/content-work.ts` |
+| Reels, and what may never be in one | `src/config/reels.ts` |
 | Questions | `src/content/faqs.json`, or a page's frontmatter |
 
 The phone and WhatsApp number is **97734 56668** (confirmed by the founder, 2026-12-23).
@@ -95,7 +96,8 @@ work for one is information: teaching, announcements, facts. Unclear means "ask 
 
 **Pictures.** Real work, our own numbers, or a drawing that says so. Never a generated
 photograph. Nothing in `src/assets/editorial` or `src/assets/mockups` may be used on a page or a
-Google listing.
+Google listing. A reel on this site shows no patient, mouth, X-ray, scan, discount or AI
+footage, and a clinic's reel waits for that clinic's yes.
 
 **Privacy.** No form sends anything to us. A clinic's name never goes into a link in the page.
 Clarity gets seven event names and nothing else. Change `/privacy` with anything that changes

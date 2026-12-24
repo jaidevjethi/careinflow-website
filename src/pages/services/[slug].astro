@@ -10,12 +10,14 @@ import ContentPackages from '@/components/ContentPackages.astro';
 import PieceList from '@/components/PieceList.astro';
 import ClientStage from '@/components/ClientStage.astro';
 import CarouselReader from '@/components/CarouselReader.astro';
+import ReelRow from '@/components/ReelRow.astro';
 import CityReviews from '@/components/CityReviews.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
 import { whatsappFor, type PrefillKey } from '@/config/site';
 import { CONTENT_CLIENTS, WEBSITE_CLIENT } from '@/config/clients';
 import { REVIEWS_CAROUSEL } from '@/config/content-work';
+import { REELS } from '@/config/reels';
 import { NMC, REBUILD, REBUILD_STEPS } from '@/config/policy';
 import { rupees, unitSuffix } from '@/config/pricing';
 import { SERVICE_PRICES, resolvePrices } from '@/lib/prices';
@@ -217,13 +219,19 @@ const schema = graph(
           wide
           id="proof-title"
           title="How we explain things"
-          lede="Six slides from a carousel we made for ourselves, from our own count of clinics on Google."
+          lede={id === 'reel-editing' ? 'One for a dental clinic, one for ourselves. Every frame is drawn. Press the speaker to hear them.' : 'They play without sound. Press the speaker to hear one.'}
         />
-        <div class="mt-8"><CarouselReader slides={REVIEWS_CAROUSEL.slice(0, 6)} label="Six slides about Google reviews" /></div>
+        <ReelRow class="mt-10" reels={id === 'reel-editing' ? [REELS.explainer, REELS.own] : [REELS.explainer, REELS.doctor, REELS.own]} />
+        {id === 'healthcare-content' && (
+          <div class="mt-20">
+            <SectionHead dark wide tag="h3" title="A carousel, from the first slide" lede="We counted clinics on Google in eight cities of Gujarat, then explained what we found." />
+            <div class="mt-6"><CarouselReader slides={REVIEWS_CAROUSEL.slice(0, 6)} label="Six slides about Google reviews" /></div>
+          </div>
+        )}
         <p class="mt-8 max-w-[760px] text-[17px] leading-[1.6] text-panel-text">
           We make content for {CONTENT_CLIENTS.map((c, i) => (
             <Fragment>{i > 0 && ' and '}<a href={c.url} rel="noopener" class="link-accent">{c.name}</a></Fragment>
-          ))} in Mehsana. Their work is on their own Instagram.
+          ))} in Mehsana. More of it is on their own Instagram.
           {' '}<a href={href('/work#content')} class="link-accent">More of our posts <span class="go" aria-hidden="true">→</span></a>
         </p>
       </div>

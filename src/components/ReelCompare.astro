@@ -1,0 +1,175 @@
+---
+/**
+ * The clip we were sent and the reel we gave back, one lying over the other.
+ * Both are the same fourteen seconds in the same framing, so sliding across
+ * shows exactly what the edit added, while the doctor keeps talking.
+ *
+ * Without scripts the two stand side by side with the browser's own controls.
+ */
+import { getImage } from 'astro:assets';
+import ReelControls from '@/components/ReelControls.astro';
+import { RAW_CLIP, REELS } from '@/config/reels';
+
+const reel = REELS.doctor;
+const [raw, done] = await Promise.all(
+  [RAW_CLIP.poster, reel.poster].map((src) => getImage({ src, width: 540, format: 'webp' })),
+);
+---
+
+<div class="cmp" data-compare>
+  <div class="cmp-screen">
+    <video class="cmp-raw" controls muted loop playsinline preload="none" width="540" height="960" poster={raw!.src} aria-label="The clip as it was sent: a doctor speaking to a phone, with nothing added." data-cmp-raw>
+      <source src={RAW_CLIP.src} type="video/mp4" />
+    </video>
+    <video class="cmp-done" controls muted loop playsinline preload="none" width="540" height="960" poster={done!.src} aria-label={reel.describe} data-cmp-done>
+      <source src={reel.src} type="video/mp4" />
+    </video>
+    <span class="cmp-line" aria-hidden="true"><i></i></span>
+    <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Slide between the clip we were sent and the finished reel" data-cmp-range hidden />
+    <ReelControls />
+  </div>
+  <p class="cmp-names" aria-hidden="true"><span>What we were sent</span><span>What we gave back</span></p>
+</div>
+
+<style>
+  .cmp {
+    --x: 50%;
+    max-width: 330px;
+    margin-inline: auto;
+  }
+  .cmp-screen {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    border-radius: 22px;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 14px;
+    background: var(--color-panel-card);
+  }
+  .cmp-line {
+    display: none;
+  }
+  .cmp-names {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-surface);
+  }
+
+  /* With scripts: one screen, and a handle to slide. */
+  .cmp.is-live .cmp-screen {
+    display: block;
+    overflow: clip;
+    aspect-ratio: 9 / 16;
+    touch-action: pan-y;
+  }
+  .cmp.is-live video {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    border-radius: 0;
+  }
+  .cmp.is-live .cmp-done {
+    clip-path: inset(0 0 0 var(--x));
+  }
+  .cmp.is-live .cmp-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--x);
+    display: block;
+    width: 4px;
+    margin-left: -2px;
+    background: var(--color-surface);
+    pointer-events: none;
+  }
+  .cmp-line i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    display: block;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e2439' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 7-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E") center / 24px no-repeat;
+  }
+  .cmp-range {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .cmp-range[hidden] {
+    display: none;
+  }
+  .cmp-screen:has(.cmp-range:focus-visible) {
+    outline: 3px solid var(--color-surface);
+    outline-offset: 4px;
+  }
+</style>
+
+<script>
+  import { wire } from '@/lib/reel-player';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-compare]')) {
+    const raw = root.querySelector<HTMLVideoElement>('[data-cmp-raw]');
+    const done = root.querySelector<HTMLVideoElement>('[data-cmp-done]');
+    const range = root.querySelector<HTMLInputElement>('[data-cmp-range]');
+    if (!raw || !done || !range) continue;
+
+    const set = (v: number) => {
+      root.style.setProperty('--x', `${v}%`);
+      range.value = String(v);
+      range.setAttribute('aria-valuetext', `${Math.round(100 - v)}% of the finished reel showing`);
+    };
+    raw.removeAttribute('controls');
+    range.hidden = false;
+    // The finished reel leads, because it has the sound. The raw clip follows.
+    const follow = () => {
+      if (Math.abs(raw.currentTime - done.currentTime) > 0.12) raw.currentTime = done.currentTime;
+    };
+    done.addEventListener('timeupdate', follow);
+    wire(root, { video: done, onChange: (playing) => (playing ? void raw.play().catch(() => {}) : raw.pause()) });
+
+    let touched = false;
+    range.addEventListener('input', () => {
+      touched = true;
+      set(Number(range.value));
+    });
+    set(50);
+
+    // It opens once by itself, from the raw clip, so it is plain that it slides.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+    set(88);
+    new IntersectionObserver(
+      ([entry], io) => {
+        if (!entry!.isIntersecting) return;
+        io.disconnect();
+        const t0 = performance.now() + 700;
+        const step = (now: number) => {
+          if (touched) return;
+          const t = Math.min(1, Math.max(0, (now - t0) / 1300));
+          set(88 - 48 * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      },
+      { threshold: 0.6 },
+    ).observe(root);
+  }
+</script>

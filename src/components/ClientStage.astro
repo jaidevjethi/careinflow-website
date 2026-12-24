@@ -5,17 +5,21 @@
  *
  * This is the page's proof that bilingual means the whole site and not the
  * menu, so it lets the visitor check it. A radio group and :has(), no script.
- * Both languages are in the markup, and the second is lazy, so the switch
- * costs nothing until the section is near.
+ *
+ * Both languages lie in the same place and one fades over the other. They were
+ * switched with display:none before, and a lazy picture in a hidden box is not
+ * fetched: the first press left the frame empty for 0.2 seconds on wifi and 0.8
+ * on a weak signal (measured 2026-12-24).
  *
  * The pages shown are the treatments list and the emergency page. Neither
- * shows the doctor or a patient (docs/context/proof-library.md).
+ * shows the doctor or a patient (docs/context/proof-library.md): the list is
+ * cut above its third row, where faces begin.
  */
-import { Image } from 'astro:assets';
-import deskEn from '@/assets/work/pramukh-treatments-en.webp';
-import deskGu from '@/assets/work/pramukh-treatments-gu.webp';
-import phoneEn from '@/assets/work/pramukh-emergency-phone-en.webp';
-import phoneGu from '@/assets/work/pramukh-emergency-phone-gu.webp';
+import ScrollShot from '@/components/ScrollShot.astro';
+import deskEn from '@/assets/work/pramukh-long-desk-en.webp';
+import deskGu from '@/assets/work/pramukh-long-desk-gu.webp';
+import phoneEn from '@/assets/work/pramukh-long-phone-en.webp';
+import phoneGu from '@/assets/work/pramukh-long-phone-gu.webp';
 
 interface Props {
   class?: string;
@@ -51,8 +55,8 @@ const views = [
   <div class="stage-views">
     {views.map((v) => (
       <div class:list={['stage-view', `stage-view-${v.id}`]}>
-        <Image src={v.desk.src} alt={v.desk.alt} widths={[640, 960, 1280, 1920]} sizes="(min-width: 1440px) 1010px, (min-width: 1024px) 72vw, 92vw" loading="lazy" class="stage-desk" />
-        <Image src={v.phone.src} alt={v.phone.alt} widths={[200, 300, 520]} sizes="(min-width: 1024px) 236px, 32vw" loading="lazy" class="stage-phone" />
+        <ScrollShot kind="desk" src={v.desk.src} alt={v.desk.alt} widths={[480, 800, 1200, 1500]} sizes="(min-width: 1440px) 1010px, (min-width: 1024px) 72vw, 80vw" />
+        <ScrollShot kind="phone" src={v.phone.src} alt={v.phone.alt} widths={[200, 340, 480]} sizes="(min-width: 1024px) 236px, 32vw" class="stage-phone" />
       </div>
     ))}
   </div>
@@ -100,40 +104,37 @@ const views = [
   .stage-view + .stage-view {
     margin-top: 24px;
   }
-  .stage-view :global(.stage-desk) {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--color-line);
-    border-radius: 12px;
-  }
   .stage-view :global(.stage-phone) {
     position: absolute;
     right: 0;
     bottom: 0;
     width: 27%;
     max-width: 236px;
-    height: auto;
-    border: 6px solid var(--color-ink);
-    border-radius: 24px;
   }
   @media (max-width: 639px) {
     .stage-view :global(.stage-phone) {
-      width: 32%;
-      border-width: 4px;
-      border-radius: 16px;
+      width: 34%;
     }
   }
   @supports selector(:has(*)) {
+    .stage-views {
+      display: grid;
+    }
     .stage-view {
-      display: none;
+      grid-area: 1 / 1;
+      min-width: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--duration-enter) var(--ease-instrument), visibility 0s var(--duration-enter);
     }
     .stage-view + .stage-view {
       margin-top: 0;
     }
     .stage:has(#stage-en:checked) .stage-view-en,
     .stage:has(#stage-gu:checked) .stage-view-gu {
-      display: block;
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
     }
   }
 </style>

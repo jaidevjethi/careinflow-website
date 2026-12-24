@@ -1,0 +1,74 @@
+---
+/**
+ * A real page inside a frame. As the visitor scrolls past, the page in the
+ * frame scrolls too, so a website is shown the way it is used and not as a
+ * poster of its first screen.
+ *
+ * Pure CSS on a view timeline: no script, nothing on the main thread. Where a
+ * browser has no scroll timelines, or somebody has asked for less motion, the
+ * frame simply shows the top of the page.
+ *
+ * `overflow: clip`, never `hidden`: hidden makes the frame a scroll container,
+ * and the timeline would then measure against the frame instead of the window.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  kind: 'desk' | 'phone';
+  widths: number[];
+  sizes: string;
+  class?: string;
+}
+const { src, alt, kind, widths, sizes, class: className } = Astro.props;
+---
+
+<div class:list={['shot', `shot-${kind}`, className]}>
+  <Image {src} {alt} {widths} {sizes} quality={66} loading="lazy" class="shot-page" />
+</div>
+
+<style>
+  .shot {
+    overflow: clip;
+    container-type: size;
+    view-timeline: --shot block;
+    background: var(--color-surface);
+  }
+  .shot-desk {
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+  }
+  .shot-phone {
+    aspect-ratio: 9 / 19;
+    border: 6px solid var(--color-ink);
+    border-radius: 26px;
+  }
+  .shot :global(.shot-page) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .shot :global(.shot-page) {
+        animation: shot-scroll linear both;
+        animation-timeline: --shot;
+        animation-range: cover 30% cover 78%;
+      }
+    }
+  }
+  @keyframes shot-scroll {
+    to {
+      transform: translateY(calc(-100% + 100cqh));
+    }
+  }
+  @media (max-width: 639px) {
+    .shot-phone {
+      border-width: 4px;
+      border-radius: 16px;
+    }
+  }
+</style>

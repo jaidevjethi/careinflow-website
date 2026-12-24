@@ -19,6 +19,13 @@ description: Which pictures the CareInflow website may show, how to capture real
 5. **A drawing** of something that cannot be photographed (a listing, a month's upkeep), in
    the page's colours, with a caption that says it is a drawing.
 
+6. **A reel we edited,** if it is listed in `src/config/reels.ts`. Most of a clinic's reel stays
+   on its own Instagram: cut to the part with no patient, mouth, X-ray, scan or discount in it.
+   540 by 960, H.264, under 1.3MB, with a WebP still. A raw clip shown beside a reel has to be the
+   real one: the founder clips of October 2026 were made by an image model and may not be used.
+7. **A prototype,** `src/assets/work/gati-*` and `lavanya-*`, if the page says the clinic is
+   invented. Its words follow the same rules as a real clinic's, and its buttons lead to us.
+
 ## What may not
 
 - **Generated photographs.** A visitor cannot tell one from a real room or a real team, and

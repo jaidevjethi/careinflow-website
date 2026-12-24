@@ -117,3 +117,21 @@ The clinic count (`src/config/city-data.ts`) is ours too. Publish totals only. N
 clinic's name, never the raw list, always the date.
 
 Choose pages whose wording would pass the 2026 rules for doctors.
+
+## Reels on the site (2026-12-24)
+
+The owner asked for real reels from the project folders of Pramukh and Akshar. What may be in
+one is in `src/config/reels.ts`, and these are the only excerpts in the repository:
+
+| Reel | What is shown | What was left out |
+|---|---|---|
+| Pramukh, dental implants | The first 20 seconds: a question, then drawings | The clinical case that follows |
+| Akshar, before Diwali | 14 seconds of the doctor speaking, as filmed and as edited | The offer at the end |
+| CareInflow's own | All of it | Nothing |
+
+**Before the first two go live, each practice says yes to its reel being on this website,** and
+the doctor says yes to being seen here. That is a different use from their own Instagram. Write
+the date in the status table above. If either says no, take the reel out of `reels.ts` and the
+pages that use it follow.
+
+Full case reels, community camps with members of the public, and staff comedy stay off the site.

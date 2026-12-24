@@ -1,0 +1,70 @@
+---
+/** The two buttons on a reel. Hidden until the script that works them has run. */
+---
+
+<div class="reel-buttons">
+  <button type="button" data-reel-play data-state="paused" aria-label="Play" hidden>
+    <svg class="when-paused" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" /></svg>
+    <svg class="when-playing" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2" /><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" /></svg>
+  </button>
+  <button type="button" data-reel-sound data-state="off" aria-label="Turn the sound on" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9.5v5h3.4l4.6 4v-13l-4.6 4z" fill="currentColor" />
+      <path class="when-on" d="M15.6 9a4.2 4.2 0 0 1 0 6M18.2 6.5a7.8 7.8 0 0 1 0 11" />
+      <path class="when-off" d="m16 9.5 5 5m0-5-5 5" />
+    </svg>
+  </button>
+</div>
+
+<style>
+  .reel-buttons {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 3;
+    display: flex;
+    gap: 8px;
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+    background: var(--color-panel);
+    color: var(--color-surface);
+    transition: transform var(--duration-press) var(--ease-instrument), background-color var(--duration-hover) linear;
+  }
+  button[hidden] {
+    display: none;
+  }
+  button:active {
+    transform: scale(0.94);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--color-surface);
+    outline-offset: 2px;
+  }
+  button[data-state='on'] {
+    background: var(--color-vivid);
+    color: var(--color-ink);
+  }
+  @media (hover: hover) {
+    button[data-state='playing']:hover,
+    button[data-state='paused']:hover,
+    button[data-state='off']:hover {
+      background: var(--color-panel-line);
+    }
+  }
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+  button[data-state='playing'] .when-paused,
+  button[data-state='paused'] .when-playing,
+  button[data-state='on'] .when-off,
+  button[data-state='off'] .when-on {
+    display: none;
+  }
+</style>
