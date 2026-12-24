@@ -31,6 +31,10 @@ git. **This repository is public.**
 pushed branch gets a public preview address. Push only when the founder has said so for that
 change. GitHub Actions also builds a mirror on GitHub Pages, which is `noindex`.
 
+After a push, GitHub shows three checks. **"Cloudflare Pages" is the live website.** "Workers
+Builds" is a second copy with no domain, and "build" is the mirror. All three should be green: a
+check that only knows www.careinflow.com stops the mirror.
+
 - `https://www.careinflow.com` is the canonical host. The bare domain redirects to it.
 - `public/_headers` and `public/_redirects` are Cloudflare only. Never delete
   `public/google86e87b3d4788a10e.html` or its rule.

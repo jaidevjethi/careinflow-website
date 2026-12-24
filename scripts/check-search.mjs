@@ -54,7 +54,11 @@ const text = (html) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-const paths = [...readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8').matchAll(/<loc>https:\/\/www\.careinflow\.com(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+/** The mirror is built at another address and under a base path; take both off again. */
+const base = (process.env.BASE_PATH ?? '').replace(/\/$/, '');
+const bare = (path) => (base && path.startsWith(`${base}/`) ? path.slice(base.length) : path);
+
+const paths = [...readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8').matchAll(/<loc>https:\/\/[^/<]+(\/[^<]*)<\/loc>/g)].map((m) => bare(m[1]));
 const pages = new Map(
   paths.map((p) => {
     const html = readFileSync(join(DIST, p, 'index.html'), 'utf8');
@@ -67,7 +71,7 @@ const pages = new Map(
         h1: text(main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? ''),
         early: body.split(' ').slice(0, 130).join(' '),
         body,
-        links: new Set([...main.matchAll(/<a\b[^>]*href="(\/[^"#?]*)/g)].map((m) => m[1])),
+        links: new Set([...main.matchAll(/<a\b[^>]*href="(\/[^"#?]*)/g)].map((m) => bare(m[1]))),
       },
     ];
   }),
