@@ -4,6 +4,10 @@
  * on a phone, scrolls with a trackpad or the arrow keys, and gets two buttons
  * where there is a mouse and scripts run. Without scripts the row still
  * scrolls; the buttons simply are not there.
+ *
+ * Where a slide has a film, the row tells its story: one slide moves, comes to
+ * rest on its finished drawing, and the next one to the right begins. Never two
+ * at once. A slide under the mouse goes first. One button stops it.
  */
 import { Image } from 'astro:assets';
 import type { Slide } from '@/config/content-work';
@@ -18,6 +22,12 @@ const { slides, label } = Astro.props;
 
 <div data-carousel>
   <div class="mb-4 hidden justify-end gap-2" data-carousel-buttons>
+    {slides.some((s) => s.film) && (
+      <button type="button" data-carousel-play data-state="paused" class="btn-on-dark size-12" aria-label="Play the slides">
+        <svg class="when-paused size-[22px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" /></svg>
+        <svg class="when-playing size-[22px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2" /><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" /></svg>
+      </button>
+    )}
     {(['Back', 'Next']).map((name) => (
       <button type="button" data-dir={name === 'Back' ? '-1' : '1'} class="btn-on-dark size-12" aria-label={name === 'Back' ? 'Earlier slides' : 'Later slides'}>
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" class={name === 'Back' ? 'rotate-180' : undefined}>
@@ -29,8 +39,8 @@ const { slides, label } = Astro.props;
   <div class="carousel-row" tabindex="0" role="region" aria-label={label} data-carousel-row data-scroll-x>
     <ol class="flex w-max gap-4">
       {slides.map((s) => (
-        <li class="w-[min(74vw,320px)] shrink-0 snap-start">
-          <Image src={s.src} alt={s.alt} widths={[320, 480, 640]} sizes="(min-width: 440px) 320px, 74vw" loading="lazy" class="block h-auto w-full rounded-xl" />
+        <li class="relative w-[min(74vw,320px)] shrink-0 snap-start overflow-clip rounded-xl" data-film={s.film} data-rest={s.rest}>
+          <Image src={s.src} alt={s.alt} widths={[320, 480, 640]} sizes="(min-width: 440px) 320px, 74vw" loading="lazy" class="block h-auto w-full" />
         </li>
       ))}
     </ol>
@@ -59,6 +69,22 @@ const { slides, label } = Astro.props;
       --bleed: max(80px, calc((100vw - 1440px) / 2 + 80px));
     }
   }
+  .carousel-row :global(video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity var(--duration-hover) linear;
+  }
+  .carousel-row :global(video.is-ready) {
+    opacity: 1;
+  }
+  button[data-state='playing'] .when-paused,
+  button[data-state='paused'] .when-playing {
+    display: none;
+  }
   .carousel-row:focus-visible {
     outline: 2px solid var(--color-surface);
     outline-offset: 4px;
@@ -67,20 +93,106 @@ const { slides, label } = Astro.props;
 </style>
 
 <script>
+  import { quiet } from '@/lib/quiet';
+  import { drop, film } from '@/lib/slide-films';
+
+  /** One slide at a time, from left to right, among those that can be seen whole. */
+  function tellTheStory(row: HTMLElement, play: HTMLButtonElement, slides: HTMLElement[]) {
+    let now: HTMLElement | undefined;
+    let onScreen = false;
+    let stopped = quiet;
+    let pause = 0;
+
+    const whole = () => {
+      const right = Math.min(innerWidth, row.getBoundingClientRect().right);
+      return slides.filter((s) => {
+        const r = s.getBoundingClientRect();
+        return r.left > -r.width * 0.15 && r.right < right + r.width * 0.15;
+      });
+    };
+    const begin = (slide: HTMLElement | undefined) => {
+      clearTimeout(pause);
+      if (now && now !== slide) drop(now);
+      now = slide;
+      if (!slide) return;
+      const v = film(slide);
+      v.currentTime = 0;
+      void v.play().catch(() => {});
+      const rest = Number(slide.dataset.rest) || Infinity;
+      const watch = () => {
+        if (now !== slide || !v.isConnected) return;
+        if (v.ended || v.currentTime >= rest - 0.05) {
+          // The still underneath is the same picture, so nobody sees the change.
+          drop(slide);
+          now = undefined;
+          pause = window.setTimeout(() => next(slide), 500);
+        } else requestAnimationFrame(watch);
+      };
+      watch();
+    };
+    const next = (after?: HTMLElement) => {
+      if (!onScreen || stopped) return;
+      const seen = whole();
+      begin(seen[(after ? seen.indexOf(after) + 1 : 0) % (seen.length || 1)]);
+    };
+    const paint = () => {
+      play.dataset.state = stopped ? 'paused' : 'playing';
+      play.setAttribute('aria-label', stopped ? 'Play the slides' : 'Stop the slides');
+    };
+
+    play.addEventListener('click', () => {
+      stopped = !stopped;
+      if (stopped) begin(undefined);
+      else next();
+      paint();
+    });
+    row.addEventListener('pointerover', (e) => {
+      const slide = (e.target as Element).closest<HTMLElement>('[data-film]');
+      if (e.pointerType === 'mouse' && slide && slide !== now && onScreen && !stopped) begin(slide);
+    });
+    row.addEventListener(
+      'scroll',
+      () => {
+        clearTimeout(pause);
+        pause = window.setTimeout(() => {
+          if (!now || !whole().includes(now)) next();
+        }, 220);
+      },
+      { passive: true },
+    );
+    new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry!.isIntersecting;
+        if (onScreen) next();
+        else begin(undefined);
+      },
+      { threshold: 0.5 },
+    ).observe(row);
+    paint();
+  }
+
   for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
     const row = root.querySelector<HTMLElement>('[data-carousel-row]');
     const bar = root.querySelector<HTMLElement>('[data-carousel-buttons]');
-    if (!row || !bar || !matchMedia('(hover: hover) and (pointer: fine)').matches) continue;
+    if (!row || !bar) continue;
+    const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const play = bar.querySelector<HTMLButtonElement>('[data-carousel-play]');
+    if (!mouse && !play) continue;
     bar.classList.replace('hidden', 'flex');
+    if (play) tellTheStory(row, play, [...row.querySelectorAll<HTMLElement>('[data-film]')]);
+    if (!mouse) {
+      for (const b of bar.querySelectorAll('[data-dir]')) b.remove();
+      continue;
+    }
     const sync = () => {
-      for (const b of bar.querySelectorAll('button')) {
+      for (const b of bar.querySelectorAll<HTMLButtonElement>('[data-dir]')) {
         const end = b.dataset.dir === '1' ? row.scrollLeft + row.clientWidth >= row.scrollWidth - 4 : row.scrollLeft <= 4;
         b.toggleAttribute('disabled', end);
         b.style.opacity = end ? '0.35' : '';
       }
     };
     bar.addEventListener('click', (e) => {
-      const b = (e.target as Element).closest('button');
+      const b = (e.target as Element).closest<HTMLButtonElement>('[data-dir]');
       if (b) row.scrollBy({ left: Number(b.dataset.dir) * Math.min(672, row.clientWidth * 0.8) });
     });
     row.addEventListener('scroll', sync, { passive: true });

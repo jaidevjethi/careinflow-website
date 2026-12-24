@@ -10,7 +10,10 @@ description: Which pictures the CareInflow website may show, how to capture real
 1. **A client's live website,** where `docs/context/proof-library.md` clears it. Today that is
    Pramukh.
 2. **Posts CareInflow made for itself** and has already published
-   (`src/config/content-work.ts`). Never anything still in the calendar.
+   (`src/config/content-work.ts`). Never anything still in the calendar, unless the founder says it
+   may be here first. The carousels are films: `scripts/carousel-films.mjs` makes the small copies
+   and only reads the social project. Leave out a slide that tells a clinic to ask every patient for
+   a review.
 3. **Our own numbers,** drawn as a chart or table in the page.
 4. **The founder's portrait,** `src/assets/jaidev-jethi-portrait.webp`: the close one, chosen by the
    founder over a wider version (2026-12-24). Its shoulders run off both sides, so **the frame has to

@@ -82,7 +82,8 @@ In order: **real work**, **our own numbers**, **a drawing that says it is one**,
 - A picture that is moved in a redesign is replaced by a better one, never by text (owner).
 
 Which component shows what: `ServiceArt`, `SpecialtyArt`, `ArticleArt`, `ClientStage` (one site,
-two languages), `CarouselReader`, `OwnPosts`, `PatientPhone`, `CityReviews`, `CitySpecialties`,
+two languages), `CarouselReader` (a row: one slide moves at a time), `CarouselDeck` (one post, slide
+by slide, as on Instagram), `ReelPlayer`, `ReelCompare`, `ScrollShot`, `WorkWall`, `OwnPosts`, `PatientPhone`, `CityReviews`, `CitySpecialties`,
 `RoadMap`, `Pieces` (a package drawn as the number of things in it), `DomainMap`, `RebuildArt`.
 
 ## Interaction
@@ -96,7 +97,8 @@ two languages), `CarouselReader`, `OwnPosts`, `PatientPhone`, `CityReviews`, `Ci
 ## Motion
 
 One easing (`--ease-instrument`), four durations, `opacity` and `transform`/`translate` only.
-Text never waits to appear. A drawing may put itself together as it scrolls in
+Text never waits to appear. A film plays without sound and only while it is on
+the screen, has a button that stops it, and starts for nobody who asked for less motion or less data. A drawing may put itself together as it scrolls in
 (`.v-assemble`, `.v-part`). The FAQ's height is the one exception.
 `prefers-reduced-motion` stops all of it.
 

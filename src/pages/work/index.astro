@@ -4,7 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import ClientStage from '@/components/ClientStage.astro';
 import OwnPosts from '@/components/OwnPosts.astro';
-import CarouselReader from '@/components/CarouselReader.astro';
+import CarouselDeck from '@/components/CarouselDeck.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
 import ReelRow from '@/components/ReelRow.astro';
 import ScrollShot from '@/components/ScrollShot.astro';
@@ -14,7 +14,7 @@ import gatiPhone from '@/assets/work/gati-long-phone.webp';
 import skinDesk from '@/assets/work/lavanya-long-desk.webp';
 import skinPhone from '@/assets/work/lavanya-long-phone.webp';
 import { CONTENT_CLIENTS, WEBSITE_CLIENT } from '@/config/clients';
-import { REVIEWS_CAROUSEL } from '@/config/content-work';
+import { CAROUSELS } from '@/config/content-work';
 import { REELS } from '@/config/reels';
 import { href } from '@/lib/url';
 import {
@@ -77,7 +77,7 @@ const schema = graph(
  * everything on it opens, scrolls or plays.
  *
  * REAL FIRST. The clinic's live website, then reels, then two prototypes that
- * say they are prototypes, then our own posts. The early test outside
+ * say they are prototypes, then our own carousels and posts. The early test outside
  * healthcare keeps its address, which is indexed, and gets one line.
  */
 ---
@@ -88,10 +88,10 @@ const schema = graph(
       <h1 id="work-title" class="max-w-[1040px] text-[clamp(38px,5.4vw,78px)] font-extrabold leading-[1] tracking-[-0.05em] text-balance text-surface">Clinic websites, reels and posts you can open</h1>
       <div class="mt-6 flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
         <p class="max-w-[620px] text-[18px] leading-[1.6] text-panel-text sm:text-[20px]">
-          Everything on this page opens. The websites scroll, the reels play and the posts can be read.
+          Everything on this page opens. The websites scroll, the reels and carousels play, and the posts can be read.
         </p>
         <nav aria-label="On this page" class="flex flex-wrap gap-2.5">
-          {[['Websites', '#websites'], ['Reels', '#content'], ['Prototypes', '#prototypes'], ['Posts', '#posts']].map(([label, to]) => (
+          {[['Websites', '#websites'], ['Reels', '#content'], ['Prototypes', '#prototypes'], ['Carousels', '#carousel'], ['Posts', '#posts']].map(([label, to]) => (
             <a href={to} class="btn-on-dark px-5 py-3 text-[16px]">{label}</a>
           ))}
         </nav>
@@ -155,17 +155,19 @@ const schema = graph(
     </div>
   </section>
 
+  <section id="carousel" class="band-panel overflow-clip" aria-labelledby="carousel-title">
+    <div class="section shell">
+      <SectionHead dark wide id="carousel-title" title="Carousels that move" lede="Three posts about Google reviews. Every slide is made here and moves by itself. Press one to go to the next." />
+      <div class="mt-12 grid gap-x-10 gap-y-16 lg:grid-cols-3">
+        {CAROUSELS.map((c) => <CarouselDeck carousel={c} />)}
+      </div>
+    </div>
+  </section>
+
   <section id="posts" class="bg-surface" aria-labelledby="posts-title">
     <div class="section shell">
       <SectionHead wide id="posts-title" title="Our own posts, in three languages" lede="Written and designed here, for clinics, hospitals, physiotherapists and laboratories. Press one to read it." />
       <OwnPosts class="mt-10" />
-    </div>
-  </section>
-
-  <section id="carousel" class="band-panel overflow-clip" aria-labelledby="carousel-title">
-    <div class="section shell">
-      <SectionHead dark wide id="carousel-title" title="One carousel, from the first slide" lede="We counted clinics on Google in eight cities of Gujarat, then explained what we found." />
-      <div class="mt-6"><CarouselReader slides={REVIEWS_CAROUSEL.slice(0, 6)} label="Six slides about Google reviews" /></div>
     </div>
   </section>
 

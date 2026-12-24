@@ -44,7 +44,7 @@ check that only knows www.careinflow.com stops the mirror.
 ## Stack
 
 Astro 5, static. TypeScript strict. Tailwind CSS 4 with tokens in `src/styles/global.css`. MDX
-content collections. No framework in the browser: five small scripts.
+content collections. No framework in the browser: a few small scripts, one for each thing that needs one.
 
 - **Never write `as` in the frontmatter of a component that declares `interface Props`.** Not
   `as const`, not a prop called `as`. Astro then stops reading `Props` and every prop becomes
@@ -68,7 +68,7 @@ One source each. Import it, never retype it.
 | The count of clinics, and distances | `src/config/city-data.ts` |
 | What other agencies charge, with the date it was read | `src/config/market-prices.ts` |
 | The date each page last changed | `src/config/page-dates.json`, written by the build. Commit it |
-| Our own posts | `src/config/content-work.ts` |
+| Our own posts, and the carousels that move | `src/config/content-work.ts`. The films come from `scripts/carousel-films.mjs` |
 | Reels, and what may never be in one | `src/config/reels.ts` |
 | Questions | `src/content/faqs.json`, or a page's frontmatter |
 

@@ -1,0 +1,296 @@
+---
+/**
+ * One of our own carousels, the way Instagram shows it: one slide in front, and
+ * each slide a short film without sound. Swipe it, press it, or use the buttons
+ * or the arrow keys. The film in front plays while the deck is on the screen.
+ *
+ * The drawing has a "Swipe" arrow in its corner, so pressing the slide goes on.
+ * The last slide has a WhatsApp number on it, so pressing that opens WhatsApp.
+ *
+ * It moves for longer than five seconds, so one button stops it, and it stays
+ * stopped on the slides that follow: they then show the finished drawing.
+ * Somebody who asked for less motion or less data starts that way. Without
+ * scripts it is a row of stills that scrolls.
+ */
+import { Image } from 'astro:assets';
+import type { Carousel } from '@/config/content-work';
+import { whatsappFor } from '@/config/site';
+
+interface Props {
+  carousel: Carousel;
+}
+const { carousel } = Astro.props;
+const { title, about, slides } = carousel;
+const picture: { widths: number[]; sizes: string; loading: 'lazy' } = {
+  widths: [360, 560, 800],
+  sizes: '(min-width: 1440px) 400px, (min-width: 1024px) 28vw, (min-width: 640px) 320px, 90vw',
+  loading: 'lazy',
+};
+---
+
+<article class="deck" data-deck>
+  <div class="deck-frame">
+    <div class="deck-track" tabindex="0" role="region" aria-label={`${title}: a carousel of ${slides.length} slides`} data-deck-track data-scroll-x>
+      <ol>
+        {slides.map((s) => (
+          <li data-film={s.film}>
+            {s.asks
+              ? <a href={whatsappFor()} rel="noopener" aria-label={`Send your clinic’s name on WhatsApp. ${s.alt}`}><Image src={s.src} alt={s.alt} {...picture} /></a>
+              : <Image src={s.src} alt={s.alt} {...picture} />}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+  <div class="deck-words">
+    <div class="deck-bar" data-deck-bar hidden>
+      {[-1, 1].map((d) => (
+        <button type="button" data-deck-go={d} class="btn-on-dark size-12" aria-label={`${d < 0 ? 'Back' : 'Next'}: ${title}`}>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" class={d < 0 ? 'rotate-180' : undefined}>
+            <path d="M3 9h11M10 5l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      ))}
+      <p class="deck-count"><span data-deck-at>1</span> of {slides.length}</p>
+      <button type="button" data-deck-play data-state="paused" class="btn-on-dark size-12" aria-label={`Play: ${title}`}>
+        <svg class="when-paused" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" /></svg>
+        <svg class="when-playing" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2" /><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" /></svg>
+      </button>
+    </div>
+    <h3>{title}</h3>
+    <p class="deck-about">{about}</p>
+  </div>
+</article>
+
+<style>
+  .deck-frame {
+    overflow: clip;
+    aspect-ratio: 4 / 5;
+    border-radius: 16px;
+    background: var(--color-panel);
+    /* The midnight one would melt into the band behind it. */
+    box-shadow: 0 0 0 1px var(--color-panel-line-alt);
+  }
+  .deck-frame:has(.deck-track:focus-visible) {
+    outline: 2px solid var(--color-surface);
+    outline-offset: 4px;
+  }
+  .deck-track {
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  .deck-track:focus-visible {
+    outline: none;
+    box-shadow: none !important;
+  }
+  .deck.is-live .deck-track {
+    scrollbar-width: none;
+    cursor: pointer;
+  }
+  ol {
+    display: flex;
+    height: 100%;
+  }
+  li {
+    position: relative;
+    flex: 0 0 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  li a {
+    display: block;
+    height: 100%;
+  }
+  li :global(img),
+  li :global(video) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  li :global(video) {
+    opacity: 0;
+    transition: opacity var(--duration-hover) linear;
+  }
+  li :global(video.is-ready) {
+    opacity: 1;
+  }
+  .deck-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .deck-bar[hidden] {
+    display: none;
+  }
+  .deck-bar button[aria-disabled='true'] {
+    cursor: default;
+    opacity: 0.35;
+  }
+  .deck-count {
+    margin-inline: 8px auto;
+    color: var(--color-panel-text);
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .deck-bar button[data-state='playing'] .when-paused,
+  .deck-bar button[data-state='paused'] .when-playing {
+    display: none;
+  }
+  .when-paused,
+  .when-playing {
+    width: 22px;
+    height: 22px;
+  }
+  .deck-words {
+    margin-top: 16px;
+  }
+  h3 {
+    color: var(--color-surface);
+    font-size: clamp(22px, 2vw, 26px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+  .deck-about {
+    margin-top: 8px;
+    max-width: 420px;
+    color: var(--color-panel-text);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  /* Between a phone and a computer there is room for the words beside it. */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .deck {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 36px;
+      align-items: end;
+    }
+    .deck-words {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+    }
+    .deck-bar {
+      order: 1;
+      margin: 24px 0 0;
+    }
+    .deck-count {
+      margin-right: 16px;
+    }
+  }
+</style>
+
+<script>
+  import { quiet } from '@/lib/quiet';
+  import { drop, film } from '@/lib/slide-films';
+
+  for (const deck of document.querySelectorAll<HTMLElement>('[data-deck]')) {
+    const track = deck.querySelector<HTMLElement>('[data-deck-track]')!;
+    const bar = deck.querySelector<HTMLElement>('[data-deck-bar]')!;
+    const count = bar.querySelector<HTMLElement>('[data-deck-at]')!;
+    const play = bar.querySelector<HTMLButtonElement>('[data-deck-play]')!;
+    const slides = [...track.querySelectorAll<HTMLElement>('[data-film]')];
+    const last = slides.length - 1;
+    const name = play.getAttribute('aria-label')!.replace('Play', '');
+
+    let at = 0; // the slide in front
+    let to = 0; // the one it is on its way to
+    let onScreen = false;
+    let stopped = quiet;
+    let touched = false; // nobody fetches the next film for a deck they only scroll past
+    let still = 0;
+
+    const paint = () => {
+      const moving = onScreen && !stopped;
+      slides.forEach((slide, i) => {
+        if (i === at) {
+          if (moving) {
+            const v = film(slide);
+            v.loop = true;
+            void v.play().catch(() => {});
+          } else slide.querySelector('video')?.pause();
+        } else if (stopped || Math.abs(i - at) > 1) drop(slide);
+        else {
+          const v = slide.querySelector('video');
+          if (v) {
+            v.pause();
+            v.currentTime = 0;
+          }
+        }
+      });
+      if (moving && touched && at < last) film(slides[at + 1]!);
+      count.textContent = String(at + 1);
+      // Otherwise the Tab key would throw the deck to its last slide.
+      const ask = slides[last]!.querySelector('a');
+      if (ask) ask.tabIndex = at === last ? 0 : -1;
+      for (const b of bar.querySelectorAll<HTMLElement>('[data-deck-go]')) b.setAttribute('aria-disabled', String(b.dataset.deckGo === '1' ? at === last : at === 0));
+      play.dataset.state = stopped ? 'paused' : 'playing';
+      play.setAttribute('aria-label', (stopped ? 'Play' : 'Pause') + name);
+    };
+
+    const go = (by: number) => {
+      to = Math.min(last, Math.max(0, to + by));
+      const left = track.scrollLeft + slides[to]!.getBoundingClientRect().left - track.getBoundingClientRect().left;
+      track.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    };
+    const touch = () => {
+      if (touched) return;
+      touched = true;
+      paint();
+    };
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i !== at) {
+          at = i;
+          paint();
+        }
+        clearTimeout(still);
+        still = window.setTimeout(() => (to = at), 160);
+      },
+      { passive: true },
+    );
+    track.addEventListener('click', (e) => {
+      if (!(e.target as Element).closest('a')) go(1);
+    });
+    track.addEventListener('keydown', (e) => {
+      const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!by) return;
+      e.preventDefault();
+      touch();
+      go(by);
+    });
+    for (const e of ['pointerenter', 'pointerdown', 'focusin']) deck.addEventListener(e, touch, { passive: true });
+    bar.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('button');
+      if (b?.dataset.deckGo) go(Number(b.dataset.deckGo));
+      else if (b === play) {
+        stopped = !stopped;
+        paint();
+      }
+    });
+    new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry!.isIntersecting;
+        paint();
+      },
+      { threshold: 0.5 },
+    ).observe(track);
+
+    deck.classList.add('is-live');
+    bar.hidden = false;
+    paint();
+  }
+</script>

@@ -7,9 +7,7 @@
  * and a play button. Without this script the video keeps the browser's own
  * controls.
  */
-const quiet =
-  matchMedia('(prefers-reduced-motion: reduce)').matches ||
-  (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+import { quiet } from '@/lib/quiet';
 
 const all = new Set<HTMLVideoElement>();
 
