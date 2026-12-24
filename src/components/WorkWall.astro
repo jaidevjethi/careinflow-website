@@ -3,9 +3,11 @@
  * Two rows of finished work, drifting slowly past each other. The Work page
  * used to open on a headline and an empty blue screen.
  *
- * Every picture is something we made: a clinic's live website, our samples, a
- * reel, our own posts. It is a glance and nothing more, so it is hidden from a
- * screen reader: each piece is named, and can be opened, further down.
+ * Every picture is something we made: a clinic's live website, a prototype, a
+ * reel, our own posts. A prototype says that it is one, because it drifts past
+ * a real clinic. Pressing a picture goes to the part of the page where it opens.
+ * It is a glance and nothing more, so it is hidden from a screen reader and
+ * skipped by the Tab key: each piece is named, and can be opened, further down.
  *
  * It moves for longer than five seconds, so there is a button that stops it.
  * A checkbox and :has(), no script. Under reduced motion it stands still.
@@ -23,10 +25,18 @@ import skinPhone from '@/assets/work/lavanya-top-phone.webp';
 import { REELS } from '@/config/reels';
 import { OWN_POSTS, REVIEWS_CAROUSEL } from '@/config/content-work';
 
-const post = (language: string) => OWN_POSTS.find((p) => p.language === language)!.src;
-const rows: ImageMetadata[][] = [
-  [skinHome, REELS.explainer.poster, firstVisitGu, REVIEWS_CAROUSEL[0]!.src, gatiPhone, treatmentsGu, post('Gujarati')],
-  [emergencyGu, gatiHome, REELS.doctor.poster, firstVisitEn, REVIEWS_CAROUSEL[2]!.src, skinPhone, post('Hindi')],
+interface Tile {
+  src: ImageMetadata;
+  to: string;
+}
+const website = (src: ImageMetadata): Tile => ({ src, to: '#websites' });
+const reel = (src: ImageMetadata): Tile => ({ src, to: '#content' });
+const prototype = (src: ImageMetadata): Tile => ({ src, to: '#prototypes' });
+const post = (language: string): Tile => ({ src: OWN_POSTS.find((p) => p.language === language)!.src, to: '#posts' });
+const slide = (n: number): Tile => ({ src: REVIEWS_CAROUSEL[n]!.src, to: '#carousel' });
+const rows: Tile[][] = [
+  [prototype(skinHome), reel(REELS.explainer.poster), website(firstVisitGu), slide(0), prototype(gatiPhone), website(treatmentsGu), post('Gujarati')],
+  [website(emergencyGu), prototype(gatiHome), reel(REELS.doctor.poster), website(firstVisitEn), slide(2), prototype(skinPhone), post('Hindi')],
 ];
 /** Drawn 220px high on a computer. Wide pages, tall phones and posts keep their own shape. */
 const drawn = (i: ImageMetadata) => Math.round((i.width / i.height) * 220);
@@ -36,8 +46,11 @@ const drawn = (i: ImageMetadata) => Math.round((i.width / i.height) * 220);
   <div class="wall-rows" aria-hidden="true">
     {rows.map((row, r) => (
       <div class:list={['wall-row', r === 1 && 'wall-back']}>
-        {[0, 1].map((copy) => row.map((src, i) => (
-          <Image {src} alt="" widths={[drawn(src), Math.min(src.width, Math.round(drawn(src) * 1.5))]} quality={58} sizes={`(min-width: 1024px) ${drawn(src)}px, ${Math.round(drawn(src) * 0.7)}px`} loading={copy === 0 && i < 4 ? 'eager' : 'lazy'} fetchpriority="low" class="wall-tile" />
+        {[0, 1].map((copy) => row.map(({ src, to }, i) => (
+          <a href={to} class="wall-item" tabindex="-1">
+            <Image {src} alt="" widths={[drawn(src), Math.min(src.width, Math.round(drawn(src) * 1.5))]} quality={58} sizes={`(min-width: 1024px) ${drawn(src)}px, ${Math.round(drawn(src) * 0.7)}px`} loading={copy === 0 && i < 4 ? 'eager' : 'lazy'} fetchpriority="low" class="wall-tile" />
+            {to === '#prototypes' && <span class:list={['wall-tag', src.height > src.width && 'wall-tag-wide']}>Prototype</span>}
+          </a>
         )))}
       </div>
     ))}
@@ -67,12 +80,43 @@ const drawn = (i: ImageMetadata) => Math.round((i.width / i.height) * 220);
     animation-direction: reverse;
     animation-duration: 96s;
   }
-  .wall :global(.wall-tile) {
+  .wall-item {
+    position: relative;
+    display: block;
     flex: none;
-    width: auto;
-    height: 220px;
     margin-right: 14px;
+  }
+  @media (hover: hover) {
+    .wall-rows:hover .wall-row {
+      animation-play-state: paused;
+    }
+  }
+  .wall :global(.wall-tile) {
+    width: auto;
+    max-width: none;
+    height: 220px;
     border-radius: 10px;
+  }
+  .wall-tag {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: var(--color-vivid);
+    color: var(--color-ink);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  /* A phone is narrower than the word and its margins, so the word gets the whole foot of it. */
+  .wall-tag-wide {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding-inline: 0;
+    border-radius: 0 0 10px 10px;
+    text-align: center;
   }
   @keyframes wall-drift {
     to {
@@ -117,9 +161,11 @@ const drawn = (i: ImageMetadata) => Math.round((i.width / i.height) * 220);
     animation-play-state: paused;
   }
   @media (max-width: 1023px) {
+    .wall-item {
+      margin-right: 10px;
+    }
     .wall :global(.wall-tile) {
       height: 154px;
-      margin-right: 10px;
     }
     .wall-rows {
       gap: 10px;

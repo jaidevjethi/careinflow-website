@@ -134,7 +134,7 @@ const schema = graph(
 
   <section id="prototypes" class="band-powder" aria-labelledby="proto-title">
     <div class="section shell">
-      <SectionHead wide id="proto-title" title="Prototypes for two specialties" lede="The clinics are invented, and so are the doctors. The design, the words and the way they work are what you would get." />
+      <SectionHead wide id="proto-title" title="Prototypes for two specialties" lede="The clinics and doctors are invented, and most of the photographs were made with AI. The design, the words and the way they work are what you would get." />
       <div class="mt-12 grid gap-x-14 gap-y-16 lg:grid-cols-2">
         {PROTOTYPES.map((p) => (
           <article>
@@ -162,7 +162,7 @@ const schema = graph(
     </div>
   </section>
 
-  <section class="band-panel overflow-clip" aria-labelledby="carousel-title">
+  <section id="carousel" class="band-panel overflow-clip" aria-labelledby="carousel-title">
     <div class="section shell">
       <SectionHead dark wide id="carousel-title" title="One carousel, from the first slide" lede="We counted clinics on Google in eight cities of Gujarat, then explained what we found." />
       <div class="mt-6"><CarouselReader slides={REVIEWS_CAROUSEL.slice(0, 6)} label="Six slides about Google reviews" /></div>

@@ -97,7 +97,8 @@ work for one is information: teaching, announcements, facts. Unclear means "ask 
 **Pictures.** Real work, our own numbers, or a drawing that says so. Never a generated
 photograph. Nothing in `src/assets/editorial` or `src/assets/mockups` may be used on a page or a
 Google listing. A reel on this site shows no patient, mouth, X-ray, scan, discount or AI
-footage, and a clinic's reel waits for that clinic's yes.
+footage, and a clinic's reel waits for that clinic's yes. The two prototypes hold photographs made
+with AI: they say so, and so does every page of ours that shows them.
 
 **Privacy.** No form sends anything to us. A clinic's name never goes into a link in the page.
 Clarity gets seven event names and nothing else. Change `/privacy` with anything that changes

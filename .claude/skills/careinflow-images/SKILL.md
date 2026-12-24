@@ -24,7 +24,9 @@ description: Which pictures the CareInflow website may show, how to capture real
    540 by 960, H.264, under 1.3MB, with a WebP still. A raw clip shown beside a reel has to be the
    real one: the founder clips of October 2026 were made by an image model and may not be used.
 7. **A prototype,** `src/assets/work/gati-*` and `lavanya-*`, if the page says the clinic is
-   invented. Its words follow the same rules as a real clinic's, and its buttons lead to us.
+   invented and that photographs in it were made with AI (all of them in the physiotherapy one, the
+   doctor and the rooms in the skin one; the files carry Google's mark). Among real clients' work it
+   wears the word "Prototype". Its words follow the same rules as a real clinic's, and its buttons lead to us.
 
 ## What may not
 

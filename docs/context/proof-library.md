@@ -31,7 +31,7 @@ for another.
 | Name on the site | Yes | Yes. "Akshar Wellness" is the public name the owner confirmed on 2026-10-08 | Yes |
 | Link | pramukhdentalclinic.com and /work/pramukh-dental/ | instagram.com/akshar_360_wellness | instagram.com/sadbhav_physiotherapy_clinic |
 | Logo | Cleared for the printed flyer (owner, 2026-10-09). Site use not yet decided | Cleared for the printed flyer (owner, 2026-10-09). Site use not yet decided | Cleared for the printed flyer (owner, 2026-10-09). Site use not yet decided |
-| Doctor named in print | Dr. Chinmay H. Patel. Cleared for the printed flyer (owner, 2026-10-09) | Dr. Dipesh Pradapati. Cleared for the printed flyer (owner, 2026-10-09) | Dr. Ketul Oza. Cleared for the printed flyer (owner, 2026-10-09) |
+| Doctor named in print | Dr. Chinmay H. Patel. Cleared for the printed flyer (owner, 2026-10-09) | Dr. Dipesh Prajapati. Cleared for the printed flyer (owner, 2026-10-09) | Dr. Ketul Oza. Cleared for the printed flyer (owner, 2026-10-09) |
 | Name on the printed flyer | Pramukh Multi-Speciality Dental Clinic | Akshar Wellness | Sadbhav Neurodiagnostic and Physiotherapy Clinic |
 | Testimonial | None. Ask | None. Ask | None. Ask |
 | Screenshots of the work | Website screenshots in the case study | None on the site. Ask first | None on the site. Ask first |
