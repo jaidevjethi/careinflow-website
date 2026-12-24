@@ -353,7 +353,8 @@
         transform-origin: left;
         animation: grow-bar linear both;
         animation-timeline: view();
-        animation-range: entry 0% cover 32%;
+        /* Done almost as soon as it is in view: a chart that is half grown is a wrong chart. */
+        animation-range: entry 0% cover 13%;
       }
     }
   }
