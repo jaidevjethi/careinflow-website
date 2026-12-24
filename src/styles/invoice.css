@@ -121,6 +121,11 @@
   .invoice-sheet a {
     text-decoration: none;
   }
+  /* Except the UPI ID: its underline is what tells a phone reader of the PDF
+     that it can be tapped. */
+  .invoice-sheet a.inv-tap {
+    text-decoration: underline;
+  }
 }
 
 /* -------------------------------------------------------------------------

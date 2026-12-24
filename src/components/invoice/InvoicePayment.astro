@@ -51,6 +51,10 @@ const button =
 const placeholder =
   'flex items-center justify-center rounded-[2mm] border-[0.8pt] border-dashed border-line-strong bg-surface text-center label-mono text-[6.5pt] leading-[1.5] text-muted';
 const code = 'mt-[0.8mm] break-all font-mono text-[10pt] font-semibold leading-[1.25] text-ink';
+// The UPI ID is a third way to the same pay link: tapped on a phone it opens
+// a UPI app with the payee, amount and note filled in, exactly as the
+// buttons do. Underlined, on screen and in the PDF, so it reads as tappable.
+const tap = 'inv-tap underline decoration-vivid decoration-[1pt] underline-offset-[0.8mm]';
 ---
 
 <section
@@ -137,13 +141,17 @@ const code = 'mt-[0.8mm] break-all font-mono text-[10pt] font-semibold leading-[
               </span>
             </dd>
             <dt class:list={[label, 'mt-[2mm]']}>UPI ID</dt>
-            <dd class={code}>{upi.upiId}</dd>
+            <dd class={code}>
+              {upi.link ? <a href={upi.link} class={tap} data-upi-link>{upi.upiId}</a> : upi.upiId}
+            </dd>
           </div>
         ) : (
           upi.upiId && (
             <div>
               <dt class={label}>UPI ID</dt>
-              <dd class={code}>{upi.upiId}</dd>
+              <dd class={code}>
+              {upi.link ? <a href={upi.link} class={tap} data-upi-link>{upi.upiId}</a> : upi.upiId}
+            </dd>
               {upi.payeeNote && <dd class:list={[small, 'mt-[0.5mm]']}>{upi.payeeNote}</dd>}
             </div>
           )

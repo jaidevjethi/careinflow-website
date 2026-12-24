@@ -92,6 +92,9 @@ Google Pay code by default, which leaves the amount for the payer to enter,
 or with `upiQrSource: generated` a code made from the same link, amount
 included. A paid invoice shows no button and no code.
 
+The printed UPI ID is the same link, underlined, so a client reading the PDF
+on a phone can tap it too.
+
 Tapping it asks the device to open whichever app handles `upi://`. That is
 not something every PDF viewer allows, so the QR code, the UPI ID and the
 payment note are always printed beside it.
