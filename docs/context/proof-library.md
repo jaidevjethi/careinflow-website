@@ -34,7 +34,7 @@ for another.
 | Doctor named in print | Dr. Chinmay H. Patel. Cleared for the printed flyer (owner, 2026-10-09) | Dr. Dipesh Prajapati. Cleared for the printed flyer (owner, 2026-10-09) | Dr. Ketul Oza. Cleared for the printed flyer (owner, 2026-10-09) |
 | Name on the printed flyer | Pramukh Multi-Speciality Dental Clinic | Akshar Wellness | Sadbhav Neurodiagnostic and Physiotherapy Clinic |
 | Testimonial | None. Ask | None. Ask | None. Ask |
-| Screenshots of the work | Website screenshots in the case study | None on the site. Ask first | None on the site. Ask first |
+| Screenshots of the work | Website screenshots in the case study. One reel excerpt, listed below: yes (owner, 2026-12-24) | One reel excerpt, listed below: yes (owner, 2026-12-24). Anything else: ask first | None on the site. Ask first |
 | Numbers | Build facts only: 12 treatment pages, English + Gujarati. No speed figure until it is measured again | None recorded yet | None recorded yet |
 
 Name and link permission for Akshar Wellness and Sadbhav comes from the owner,
@@ -129,9 +129,9 @@ one is in `src/config/reels.ts`, and these are the only excerpts in the reposito
 | Akshar, before Diwali | 14 seconds of the doctor speaking, as filmed and as edited | The offer at the end |
 | CareInflow's own | All of it | Nothing |
 
-**Before the first two go live, each practice says yes to its reel being on this website,** and
-the doctor says yes to being seen here. That is a different use from their own Instagram. Write
-the date in the status table above. If either says no, take the reel out of `reels.ts` and the
-pages that use it follow.
+**The owner confirmed on 2026-12-24 that both practices agreed** to these excerpts being on this
+website, and was told that this includes the doctor being seen here. That is a different use from
+their own Instagram, and it covers these excerpts and nothing else. If either changes its mind,
+take the reel out of `reels.ts` and the pages that use it follow.
 
 Full case reels, community camps with members of the public, and staff comedy stay off the site.

@@ -47,7 +47,8 @@ export const CLIENTS: Client[] = [
     name: 'Pramukh Multispeciality Dental Clinic',
     place: 'Mehsana',
     // The website, and no more than that here. Widen it, here and in the case
-    // study together, only with the client's agreement.
+    // study together, only with the client's agreement. Their yes of 2026-12-24
+    // is for one reel excerpt on /work, and does not widen this.
     pillar: 'Website',
     work: "The clinic's website, designed, written and built in English and Gujarati.",
     accent: 'web',
