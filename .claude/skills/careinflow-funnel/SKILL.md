@@ -25,7 +25,9 @@ invent a fourth route or a second enquiry page.
 | Placement | Component | Rule |
 |---|---|---|
 | Header | "Get a written quote" → `/contact` | `btn-accent`. Never straight to WhatsApp: a cold visitor gets a page first |
-| Hero of a service, city or specialty page | WhatsApp button with that page's message, plus one quiet button | The message names the city or specialty |
+| Hero of a service, city or specialty page | WhatsApp button with that page's message, plus one quiet button | The message names the city or specialty. **A green button says WhatsApp, or what you send on it.** "Get a written quote" is violet and opens `/contact`: the same words may not lead to two places |
+| A guide | Beside the text: the service it explains, with its price (`SERVICE_FOR` in `resources/[slug].astro`) | Google shows the guides, not the service pages, so the way across is near the top |
+| Beside the form, and beside the work | `ClientWords` | A client's own words from Google, where somebody decides |
 | `/contact` | `EnquiryHelper` | Seven needs, one optional line, name, city. It writes the message in the browser |
 | `/pricing` | `PriceEstimator` | Situation first. Nothing monthly preselected. "Send this on WhatsApp" |
 | Page close | `CtaPanel` | `offer` picks the words and what happens next. One per page. A guide closes on the free review, on a clip if it is about content, on a website quote if its topic is `choosing` |

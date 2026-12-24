@@ -190,6 +190,9 @@ const schema = graph(
         </div>
         <div>
           <CitySpecialties {city} />
+          <p class="mt-6 text-[17px] leading-[1.55] text-body-deep">
+            {count.withoutPhone} of the {count.clinics} show no phone number. <a href={href('/resources/google-listing-check')} class="prose-link">Check your own listing in two minutes</a>.
+          </p>
           <h3 class="mb-3 mt-12 text-[21px] font-extrabold tracking-[-0.03em] text-ink">Beside the other cities</h3>
           <CityReviews highlight={city} />
         </div>
@@ -214,7 +217,7 @@ const schema = graph(
   <section class="bg-surface" aria-label={`Working with practices in ${city}`}>
     <div class="section shell grid gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
       <div class="prose-ci"><Content /></div>
-      <aside class="lg:sticky lg:top-28 lg:self-start">
+      <div class="lg:sticky lg:top-28 lg:self-start">
         <div class="rounded-2xl bg-powder p-6 sm:p-8">
           <h2 class="text-[22px] font-extrabold tracking-[-0.03em] text-ink">{data.isHomeBase ? 'How it runs' : `How it runs from ${city}`}</h2>
           <ol class="mt-4">
@@ -238,7 +241,7 @@ const schema = graph(
           <p class="mt-4"><a href={href('/pricing#estimate')} class="prose-link text-[16.5px]">Work out your price <span class="go" aria-hidden="true">→</span></a></p>
         </div>
         <p class="mt-4 px-1 text-[15px] leading-[1.55] text-muted">Messages are answered {HOURS_LABEL}.</p>
-      </aside>
+      </div>
     </div>
   </section>
 

@@ -495,7 +495,7 @@ const data = { rates: ESTIMATE_RATES, whatsapp: WHATSAPP_URL, months: CONTENT_IN
       const began = performance.now();
       const step = (t: number) => {
         if (el.dataset.now !== String(to)) return; // another choice has been made since
-        const part = Math.min(1, (t - began) / 420);
+        const part = Math.max(0, Math.min(1, (t - began) / 420));
         el.textContent = part < 1 ? `${lead}${money(Math.round(from + (to - from) * (1 - (1 - part) ** 3)))}` : text;
         if (part < 1) requestAnimationFrame(step);
       };

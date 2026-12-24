@@ -354,6 +354,7 @@ export const FOOTER_GROUPS = [
     title: 'Help',
     links: [
       { label: 'Contact', href: '/contact' },
+      { label: 'Check your Google listing', href: '/resources/google-listing-check' },
       { label: 'What a website costs', href: '/resources/clinic-website-cost-india' },
       { label: 'How to choose a designer', href: '/resources/how-to-choose-a-clinic-website-designer' },
       { label: 'Questions', href: '/faq' },

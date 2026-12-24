@@ -33,7 +33,7 @@ for another.
 | Logo | Cleared for the printed flyer (owner, 2026-10-09). Site use not yet decided | Cleared for the printed flyer (owner, 2026-10-09). Site use not yet decided | Cleared for the printed flyer (owner, 2026-10-09). Site use not yet decided |
 | Doctor named in print | Dr. Chinmay H. Patel. Cleared for the printed flyer (owner, 2026-10-09) | Dr. Dipesh Prajapati. Cleared for the printed flyer (owner, 2026-10-09) | Dr. Ketul Oza. Cleared for the printed flyer (owner, 2026-10-09) |
 | Name on the printed flyer | Pramukh Multi-Speciality Dental Clinic | Akshar Wellness | Sadbhav Neurodiagnostic and Physiotherapy Clinic |
-| Testimonial | None. Ask | None. Ask | None. Ask |
+| Testimonial | Public, on Google, from Dr. Chinmay Patel. Quoted on the site on the owner's instruction (2026-12-24) | Public, on Google, from Akshar Laboratory. Quoted on the site on the owner's instruction (2026-12-24) | None. Ask |
 | Screenshots of the work | Website screenshots in the case study. One reel excerpt, listed below: yes (owner, 2026-12-24) | One reel excerpt, listed below: yes (owner, 2026-12-24). Anything else: ask first | None on the site. Ask first |
 | Numbers | Build facts only: 12 treatment pages, English + Gujarati. No speed figure until it is measured again | None recorded yet | None recorded yet |
 
@@ -76,6 +76,12 @@ can be strong on volume, turnaround, consistency, examples and process alone.
 
 ## Testimonials
 
+- **From Google (2026-12-24).** The owner asked for the reviews on our Google listing to be shown. Of the
+  seven there, two are from practices we worked for and say what they liked. Those two are used, word for
+  word, beside the work they are about, each with a link to Google. The other five praise the services in
+  general and do not say what we made, so they stay on Google. If one of them turns out to be a client,
+  add the work first and the words with it.
+- No stars and no "4.9" beside them: our own carousel tells doctors that 4.9 is ordinary.
 - Never written on a client's behalf and presented as their quote.
 - Never edited so heavily it stops being their voice. Fix spelling; keep the meaning and the words.
 - Specific beats warm. "They turn our raw videos into ready-to-post reels within the agreed turnaround" is worth more than "Great service!"

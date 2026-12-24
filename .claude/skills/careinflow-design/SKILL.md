@@ -83,7 +83,8 @@ In order: **real work**, **our own numbers**, **a drawing that says it is one**,
 
 Which component shows what: `ServiceArt`, `SpecialtyArt`, `ArticleArt`, `ClientStage` (one site,
 two languages), `CarouselReader` (a row: one slide moves at a time), `CarouselDeck` (one post, slide
-by slide, as on Instagram), `ReelPlayer`, `ReelCompare`, `ScrollShot`, `WorkWall`, `OwnPosts`, `PatientPhone`, `CityReviews`, `CitySpecialties`,
+by slide, as on Instagram), `ReelPlayer`, `ReelCompare`, `ScrollShot`, `WorkWall`, `OwnPosts`, `CityArt` (a city's
+clinics, one dot each), `OpdBoard` (a timetable that knows the day), `ClientWords`, `ListingGaps`, `PatientPhone`, `CityReviews`, `CitySpecialties`,
 `RoadMap`, `Pieces` (a package drawn as the number of things in it), `DomainMap`, `RebuildArt`.
 
 ## Interaction
@@ -93,6 +94,16 @@ by slide, as on Instagram), `ReelPlayer`, `ReelCompare`, `ScrollShot`, `WorkWall
   nothing jumps. Without scripts there is a plain alternative.
 - Hover only under `(hover: hover)`. Focus is a 2px outline that can be seen on every ground.
   Targets are at least 24px, 44 where a thumb is likely.
+
+## Things that move by themselves
+
+`src/lib/auto-choice.ts` walks a radio group through its choices (the homepage phone, the searches on
+a specialty page). It stops for good when somebody chooses, has a button, and never starts for
+somebody who asked for less motion. `.grow-bar` grows a chart's bar as it scrolls in, with no script.
+Give a movement a job: it answers, counts or shows how something is used. If it only decorates, leave
+it out. A box that looks like a button has to be one.
+
+`Fold` is a list that stands open on a computer and is a heading that opens on a phone.
 
 ## Motion
 

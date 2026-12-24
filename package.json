@@ -18,7 +18,7 @@
     "test": "node --experimental-strip-types --no-warnings --test scripts/estimate.test.mjs scripts/enquiries.test.mjs",
     "verify": "npm run check:areas && npm run check:prices && npm run check:meta && npm run check:anchors && npm run check:policy && npm run check:search && npm test",
     "astro": "astro",
-    "qa": "node scripts/qa/sweep.mjs && node scripts/qa/tools.mjs && node scripts/qa/work.mjs && node scripts/qa/carousels.mjs"
+    "qa": "node scripts/qa/sweep.mjs && node scripts/qa/tools.mjs && node scripts/qa/work.mjs && node scripts/qa/carousels.mjs && node scripts/qa/alive.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.0",

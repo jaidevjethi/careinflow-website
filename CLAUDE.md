@@ -64,7 +64,7 @@ One source each. Import it, never retype it.
 | New websites only, ownership, free review, NMC rules | `src/config/policy.ts` |
 | Who can buy what, and the sums | `src/lib/estimate.ts` |
 | Name, address, phone, hours, cities, menus, WhatsApp messages | `src/config/site.ts` |
-| Real clients | `src/config/clients.ts` |
+| Real clients | `src/config/clients.ts`. Their own words: `src/content/testimonials/`, copied from Google and never edited |
 | The count of clinics, and distances | `src/config/city-data.ts` |
 | What other agencies charge, with the date it was read | `src/config/market-prices.ts` |
 | The date each page last changed | `src/config/page-dates.json`, written by the build. Commit it |
@@ -119,7 +119,8 @@ links in and out. City and specialty pages must each say something the others do
 **Say what somebody would type.** "Website design", "designer", "SEO", for doctors, clinics and
 hospitals, in their city: in the title, the headline and the first lines, once each, in a sentence
 a person would say. "Clinic websites" is not what anybody searches for. `npm run check:search`
-holds the list.
+holds the list. "Google Business Profile optimization" and "Google My Business" are such words: they are what
+Google showed us for most in 2026, however plain "put right" sounds beside them.
 
 ## Skills
 

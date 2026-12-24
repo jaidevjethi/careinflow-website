@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "8c7115424fd10aa0",
+    "hash": "812c650a02c3f2ea",
     "date": "2026-12-24"
   },
   "/about/": {
@@ -12,15 +12,15 @@
     "date": "2026-12-24"
   },
   "/areas/ahmedabad/": {
-    "hash": "b60ad1f9c7a83602",
+    "hash": "b27af245e822865c",
     "date": "2026-12-24"
   },
   "/areas/anand/": {
-    "hash": "fc6efeb69541dda7",
+    "hash": "1aa387a217b93bcf",
     "date": "2026-12-24"
   },
   "/areas/gandhinagar/": {
-    "hash": "5363b5a00a680e44",
+    "hash": "65b9762520405378",
     "date": "2026-12-24"
   },
   "/areas/kalol/": {
@@ -28,11 +28,11 @@
     "date": "2026-12-24"
   },
   "/areas/mehsana/": {
-    "hash": "d637afa9a4d1e8d0",
+    "hash": "dd5517e4a8f4a7d7",
     "date": "2026-12-24"
   },
   "/areas/palanpur/": {
-    "hash": "a52973436b57c601",
+    "hash": "24586191065a2854",
     "date": "2026-12-24"
   },
   "/areas/patan/": {
@@ -40,7 +40,7 @@
     "date": "2026-12-24"
   },
   "/areas/rajkot/": {
-    "hash": "0404a9067ee14a56",
+    "hash": "92d6d53778643cfb",
     "date": "2026-12-24"
   },
   "/areas/siddhpur/": {
@@ -48,7 +48,7 @@
     "date": "2026-12-24"
   },
   "/areas/surat/": {
-    "hash": "3dd1020dec2fbc8a",
+    "hash": "71fd8bbe3adec251",
     "date": "2026-12-24"
   },
   "/areas/unjha/": {
@@ -56,7 +56,7 @@
     "date": "2026-12-24"
   },
   "/areas/vadodara/": {
-    "hash": "eefecb87e9bb20f1",
+    "hash": "1a66e35542478662",
     "date": "2026-12-24"
   },
   "/areas/visnagar/": {
@@ -88,7 +88,7 @@
     "date": "2026-12-23"
   },
   "/resources/": {
-    "hash": "33f6087043647587",
+    "hash": "41566c32e761340c",
     "date": "2026-12-24"
   },
   "/resources/clinic-website-cost-india/": {
@@ -100,7 +100,11 @@
     "date": "2026-12-24"
   },
   "/resources/google-business-profile-for-clinics/": {
-    "hash": "fb561096f1b97d78",
+    "hash": "49799c34f073a988",
+    "date": "2026-12-24"
+  },
+  "/resources/google-listing-check/": {
+    "hash": "901e5251f17b97ad",
     "date": "2026-12-24"
   },
   "/resources/google-reviews-of-clinics-in-gujarat/": {
@@ -112,7 +116,7 @@
     "date": "2026-12-24"
   },
   "/resources/how-to-choose-a-clinic-website-designer/": {
-    "hash": "17a694bc74690813",
+    "hash": "3b7a3b849e52faa2",
     "date": "2026-12-24"
   },
   "/resources/local-seo-for-clinics-north-gujarat/": {
@@ -128,7 +132,7 @@
     "date": "2026-12-24"
   },
   "/resources/online-reputation-for-doctors/": {
-    "hash": "3b7cb238a9ff4e73",
+    "hash": "93211231bfd8c3c9",
     "date": "2026-12-24"
   },
   "/resources/social-media-for-doctors/": {
@@ -148,7 +152,7 @@
     "date": "2026-12-24"
   },
   "/services/google-business-profile/": {
-    "hash": "af9c82e8f9a44055",
+    "hash": "64814f06ca95e26e",
     "date": "2026-12-24"
   },
   "/services/healthcare-content/": {
@@ -156,11 +160,11 @@
     "date": "2026-12-24"
   },
   "/services/healthcare-websites/": {
-    "hash": "9c6e59123ca3b70e",
+    "hash": "889b1038a2eea434",
     "date": "2026-12-24"
   },
   "/services/local-seo/": {
-    "hash": "b044a3c454e9a97b",
+    "hash": "3a8e05d24508128d",
     "date": "2026-12-24"
   },
   "/services/reel-editing/": {
@@ -188,7 +192,7 @@
     "date": "2026-12-24"
   },
   "/specialties/dermatology-clinics/": {
-    "hash": "03c7793476e2e307",
+    "hash": "14fb2fc28a08c671",
     "date": "2026-12-24"
   },
   "/specialties/diagnostic-centres/": {
@@ -208,7 +212,7 @@
     "date": "2026-12-24"
   },
   "/specialties/multi-specialty-hospitals/": {
-    "hash": "7d292d3194a9d755",
+    "hash": "18504201dc67b877",
     "date": "2026-12-24"
   },
   "/specialties/ophthalmology-clinics/": {

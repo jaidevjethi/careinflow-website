@@ -1,0 +1,176 @@
+---
+/**
+ * "Is the skin specialist in today?", answered the way a hospital's website
+ * should: from timings kept in one place, for the day it really is.
+ *
+ * We have not built a hospital's website yet, and this says so by being a part of
+ * one that works, with an invented hospital. Without scripts the week is there
+ * and only the sentence about today is not.
+ */
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const departments = [
+  { id: 'skin', name: 'Skin', who: 'skin specialist', where: 'Second floor, room 204', hours: ['10 am to 1 pm', '', '4 pm to 7 pm', '', '10 am to 1 pm', '10 am to 12'] },
+  { id: 'bones', name: 'Bones and joints', who: 'orthopaedic surgeon', where: 'Ground floor, room 12', hours: ['4 pm to 7 pm', '4 pm to 7 pm', '', '4 pm to 7 pm', '4 pm to 7 pm', ''] },
+  { id: 'children', name: 'Children', who: 'children’s doctor', where: 'First floor, room 108', hours: ['9 am to 1 pm', '9 am to 1 pm', '9 am to 1 pm', '9 am to 1 pm', '9 am to 1 pm', '9 am to 11'] },
+  { id: 'women', name: 'Women', who: 'gynaecologist', where: 'First floor, room 115', hours: ['', '10 am to 1 pm', '10 am to 1 pm', '', '4 pm to 6 pm', '10 am to 12'] },
+];
+---
+
+<fieldset class="opd" data-opd>
+  <legend class="sr-only">Choose a department</legend>
+  <div class="opd-chips">
+    {departments.map((d, i) => (
+      <label>
+        <input type="radio" name="opd" id={`opd-${d.id}`} value={d.id} checked={i === 0} class="sr-only" />
+        <span>{d.name}</span>
+      </label>
+    ))}
+  </div>
+  <div class="opd-board">
+    <p class="opd-asks">Is the <span data-opd-who>{departments[0]!.who}</span> in today?</p>
+    <p class="opd-says" data-opd-says aria-live="polite" hidden></p>
+    {departments.map((d) => (
+      <dl class={`opd-week opd-week-${d.id}`} data-week={d.id} data-who={d.who} data-where={d.where}>
+        {DAYS.map((day, i) => (
+          <div data-day={day} data-hours={d.hours[i]}>
+            <dt>{day}</dt>
+            <dd>{d.hours[i] || 'Not in'}</dd>
+          </div>
+        ))}
+      </dl>
+    ))}
+  </div>
+</fieldset>
+<p class="mt-4 max-w-[760px] text-[15px] leading-[1.55] text-muted">A working example, with an invented hospital. On a real website somebody changes a timing once, and every page that shows it follows.</p>
+
+<style>
+  .opd {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .opd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .opd-chips span {
+    display: block;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .opd-chips :checked + span {
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+  .opd-chips :focus-visible + span {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .opd-board {
+    margin-top: 12px;
+    padding: 28px 22px;
+    border-radius: 16px;
+    background: var(--color-surface);
+  }
+  .opd-asks {
+    color: var(--color-body);
+    font-size: 18px;
+  }
+  .opd-says {
+    margin-top: 4px;
+    color: var(--color-ink);
+    font-size: clamp(26px, 3vw, 42px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.042em;
+    text-wrap: balance;
+  }
+  .opd-week {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .opd-week div {
+    padding: 12px 14px 13px;
+    border-radius: 10px;
+    background: var(--color-powder);
+    color: var(--color-body-deep);
+  }
+  .opd-week dt {
+    font-size: 15px;
+  }
+  .opd-week dd {
+    color: var(--color-ink);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+  .opd-week [data-hours=''] dd {
+    color: var(--color-muted);
+    font-weight: 500;
+  }
+  .opd-week .is-today {
+    background: var(--color-vivid);
+  }
+  .opd-week .is-today :is(dt, dd) {
+    color: var(--color-ink);
+  }
+  @supports selector(:has(*)) {
+    .opd-week {
+      display: none;
+    }
+    .opd:has(#opd-skin:checked) .opd-week-skin,
+    .opd:has(#opd-bones:checked) .opd-week-bones,
+    .opd:has(#opd-children:checked) .opd-week-children,
+    .opd:has(#opd-women:checked) .opd-week-women {
+      display: grid;
+    }
+  }
+  @media (min-width: 640px) {
+    .opd-week {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .opd-board {
+      padding: 36px 36px 38px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .opd-week {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  const FULL: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
+  const order = Object.keys(FULL);
+  for (const opd of document.querySelectorAll<HTMLElement>('[data-opd]')) {
+    const says = opd.querySelector<HTMLElement>('[data-opd-says]')!;
+    const who = opd.querySelector<HTMLElement>('[data-opd-who]')!;
+    const today = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'Asia/Kolkata' }).format(new Date());
+    for (const d of opd.querySelectorAll(`[data-day="${today}"]`)) d.classList.add('is-today');
+    const answer = () => {
+      const week = opd.querySelector<HTMLElement>(`[data-week="${opd.querySelector<HTMLInputElement>(':checked')!.value}"]`)!;
+      const on = (day: string) => week.querySelector<HTMLElement>(`[data-day="${day}"]`)?.dataset.hours ?? '';
+      who.textContent = week.dataset.who!;
+      if (on(today)) says.textContent = `Yes, ${on(today)}. ${week.dataset.where}.`;
+      else {
+        const from = order.indexOf(today) + 1; // Sunday is not in the list, so it starts again on Monday
+        const next = [...order.slice(from), ...order.slice(0, from)].find(on)!;
+        says.textContent = `Not today. Next on ${FULL[next]}, ${on(next)}.`;
+      }
+    };
+    says.hidden = false;
+    opd.addEventListener('input', answer);
+    answer();
+  }
+</script>

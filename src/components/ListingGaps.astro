@@ -5,6 +5,13 @@
  * read. A real table underneath the drawing would say nothing more.
  */
 import { CITY_COUNTS, COUNT_METHOD, TOTAL_CLINICS, TOTAL_WITH_WEBSITE } from '@/config/city-data';
+import { href } from '@/lib/url';
+
+interface Props {
+  /** With the way to the ten questions. Not on the page that has them. */
+  check?: boolean;
+}
+const { check = false } = Astro.props;
 
 const noPhone = CITY_COUNTS.reduce((n, c) => n + c.withoutPhone, 0);
 const worst = [...CITY_COUNTS].sort((a, b) => b.withoutPhone / b.clinics - a.withoutPhone / a.clinics)[0]!;
@@ -28,5 +35,6 @@ const rows = [
     ))}
   </ul>
   <p class="mt-7 text-[17px] leading-[1.6] text-body-deep">In {worst.city} it was {worst.withoutPhone} of {worst.clinics} with no number to ring.</p>
+  {check && <p class="mt-4"><a href={href('/resources/google-listing-check')} class="prose-link text-[17px]">Check yours in two minutes <span class="go" aria-hidden="true">→</span></a></p>}
   <p class="mt-3 text-[14px] leading-[1.55] text-muted">{COUNT_METHOD}</p>
 </div>

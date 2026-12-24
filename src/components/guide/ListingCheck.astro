@@ -1,0 +1,225 @@
+---
+/**
+ * Ten questions about a clinic's own Google listing, and a short list of what to
+ * put right first. It belongs to the reader: nothing is sent or saved, and the
+ * list can go to their own reception as easily as to us.
+ *
+ * Without scripts it is still a checklist: "No" opens what to do about it.
+ */
+import { CANONICAL_HOST, WHATSAPP_URL } from '@/config/site';
+import { href } from '@/lib/url';
+
+const GUIDE = '/resources/google-business-profile-for-clinics';
+/** `rank`: what a patient trips over first. `what` completes "To put right: …". */
+const checks = [
+  { q: 'Search your clinic’s name. Is there one listing, and only one?', what: 'two listings, or none', fix: 'Claim the one with more reviews, and report the other as a duplicate.', at: '1-look-yourself-up-first', rank: 3 },
+  { q: 'Is the name exactly what your signboard says?', what: 'the name', fix: 'Take out anything added, such as a city or “best”. It can get a listing suspended.', at: '4-use-your-real-name', rank: 6 },
+  { q: 'Does the phone number ring at your reception?', what: 'the phone number', fix: 'Use a number that is answered during the hours you publish.', at: '6-address-pin-and-phone', rank: 1 },
+  { q: 'Are today’s hours right, and the next holiday entered?', what: 'hours and holidays', fix: 'Set both sessions of the day, then add special hours for holidays.', at: '7-hours-including-the-ones-that-change', rank: 2 },
+  { q: 'Is the pin on your own door?', what: 'the map pin', fix: 'Open the map and move the pin to your entrance. Add the floor to the address.', at: '6-address-pin-and-phone', rank: 5 },
+  { q: 'Is the main category the most exact one there is?', what: 'the main category', fix: '“Dermatologist”, not “Medical clinic”. It decides which searches you can appear in.', at: '5-choose-the-main-category-with-care', rank: 4 },
+  { q: 'Are your treatments listed, in the words patients use?', what: 'the services', fix: 'Add each one with a plain sentence. No offers and no promises.', at: '8-services-and-description-in-plain-words', rank: 7 },
+  { q: 'Are there eight photographs of your own, from this year?', what: 'the photographs', fix: 'The entrance, the signboard, reception, a consulting room. Nobody recognisable in them.', at: '9-eight-photographs-worth-taking', rank: 10 },
+  { q: 'Is your newest review answered?', what: 'answers to reviews', fix: 'Two calm sentences. Never confirm that somebody was your patient.', at: '10-reviews-answer-every-one', rank: 9 },
+  { q: 'Does it link to your own website?', what: 'the link to your website', fix: 'Your own site, and not a directory that shows other clinics beside you.', at: '8-services-and-description-in-plain-words', rank: 8 },
+];
+---
+
+<div class="not-prose check" data-check data-guide={`${CANONICAL_HOST}${GUIDE}/`} data-whatsapp={WHATSAPP_URL}>
+  <ol>
+    {checks.map((c, i) => (
+      <li data-row data-what={c.what} data-fix={c.fix} data-rank={c.rank}>
+        <fieldset>
+          <legend>{c.q}</legend>
+          <div class="check-answers">
+            <label><input type="radio" name={`check-${i}`} value="yes" class="sr-only" /><span>Yes</span></label>
+            <label><input type="radio" name={`check-${i}`} value="no" class="sr-only" /><span>No, or not sure</span></label>
+          </div>
+        </fieldset>
+        <p class="check-fix">{c.fix} <a href={href(`${GUIDE}#${c.at}`)}>How to do it</a></p>
+      </li>
+    ))}
+  </ol>
+  <div class="check-result" data-result hidden>
+    <p class="check-score"><b data-score></b> <span data-line></span></p>
+    <p class="check-first" data-first-title hidden>Put these right first</p>
+    <ol data-first></ol>
+    <p class="check-send">
+      <a href={WHATSAPP_URL} rel="noopener" class="btn-whatsapp px-6 py-3.5 text-[16px]" data-send>Send us the list</a>
+      <a href={WHATSAPP_URL} rel="noopener" class="btn-on-dark px-6 py-3.5 text-[16px]" data-share>Send it to your reception</a>
+    </p>
+    <p class="check-note">Both open WhatsApp with a message you can edit. Nothing you tap here is sent or saved until you send it.</p>
+  </div>
+</div>
+
+<style>
+  .check {
+    margin-block: 28px 8px;
+  }
+  .check ol {
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    list-style: none;
+  }
+  [data-row] {
+    padding: 18px 0;
+    border-top: 1px solid var(--color-line-strong);
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 12px;
+    color: var(--color-ink);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+  .check-answers {
+    clear: both;
+    display: flex;
+    gap: 8px;
+  }
+  .check-answers span {
+    display: block;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    background: var(--color-powder);
+    color: var(--color-ink);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+  }
+  .check-answers :checked + span {
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+  .check-answers :focus-visible + span {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) {
+    .check-answers :not(:checked) + span:hover {
+      background: var(--color-mist);
+    }
+  }
+  .check-fix {
+    margin-top: 12px;
+    color: var(--color-body-deep);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .check-fix a {
+    color: var(--color-surgical);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @supports selector(:has(*)) {
+    [data-row]:not(:has([value='no']:checked)) .check-fix {
+      display: none;
+    }
+  }
+  .check-result {
+    margin-top: 14px;
+    padding: 28px 24px;
+    border-radius: 16px;
+    background: var(--color-panel);
+    color: var(--color-surface);
+  }
+  .check-score {
+    font-size: 19px;
+    line-height: 1.3;
+  }
+  .check-score b {
+    display: block;
+    font-size: clamp(44px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+  .check-first {
+    margin-top: 22px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .check-result ol {
+    margin-top: 6px;
+  }
+  .check-result ol :global(li) {
+    list-style: none;
+    padding: 12px 0;
+    border-top: 1px solid var(--color-panel-line);
+    color: var(--color-panel-text);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .check-result ol :global(li b) {
+    display: block;
+    color: var(--color-surface);
+  }
+  .check-send {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .check-note {
+    margin-top: 14px;
+    color: var(--color-panel-text-dim);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  @media (min-width: 640px) {
+    .check-result {
+      padding: 36px 38px;
+    }
+  }
+</style>
+
+<script>
+  const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  for (const root of document.querySelectorAll<HTMLElement>('[data-check]')) {
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-row]')];
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const has = (r: HTMLElement, v: string) => r.querySelector<HTMLInputElement>(`[value="${v}"]`)!.checked;
+    const update = () => {
+      const right = rows.filter((r) => has(r, 'yes')).length;
+      const wrong = rows.filter((r) => has(r, 'no')).sort((a, b) => Number(a.dataset.rank) - Number(b.dataset.rank));
+      const left = rows.length - right - wrong.length;
+      $('[data-result]').hidden = left === rows.length;
+      $('[data-score]').textContent = `${right} of ${rows.length}`;
+      $('[data-line]').textContent = left ? `right so far, and ${left} to go` : wrong.length ? 'are right' : 'are right. There is nothing to do today.';
+      $('[data-first-title]').hidden = wrong.length === 0;
+      $('[data-first]').replaceChildren(
+        ...wrong.map((r) => {
+          const li = document.createElement('li');
+          const b = document.createElement('b');
+          b.textContent = sentence(r.dataset.what!);
+          li.append(b, r.dataset.fix!);
+          return li;
+        }),
+      );
+      const list = wrong.map((r) => r.dataset.what).join(', ');
+      const ask = `Hi CareInflow. I went through your ten questions about our Google listing. ${wrong.length ? `To put right: ${list}.` : 'So far everything is right. Could you look at it too?'} Clinic name and city: `;
+      const note = wrong.length
+        ? `To put right on our Google listing:\n${wrong.map((r, i) => `${i + 1}. ${sentence(r.dataset.what!)}. ${r.dataset.fix}`).join('\n')}\n\nHow to do each one: ${root.dataset.guide}`
+        : `Our Google listing, ten questions: ${location.href.split('#')[0]}`;
+      $<HTMLAnchorElement>('[data-send]').href = `${root.dataset.whatsapp}?text=${encodeURIComponent(ask)}`;
+      $<HTMLAnchorElement>('[data-share]').href = `https://wa.me/?text=${encodeURIComponent(note)}`;
+    };
+    root.addEventListener('input', update);
+    update();
+  }
+</script>

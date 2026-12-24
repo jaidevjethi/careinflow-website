@@ -49,7 +49,7 @@ it.
 | your main treatments | every treatment you offer |
 | a written quote | consultation, discovery call |
 | Google listing, Google profile | GBP (in copy) |
-| look after | manage, optimise |
+| look after | manage, optimise. In a title, a headline and once in the text, say "optimization" where doctors type it |
 | the usual clinic (the middle one) | average, median |
 | practice, clinic, hospital | client, brand |
 | cities and towns we work with | our locations |

@@ -33,9 +33,10 @@ it leads to one next step.
 | Website design | website design for doctors, hospital website development | "What do I get, what do I not get, what does it cost?" | A quote, with the clinic's name |
 | Website redesign | clinic website redesign | "What happens to my domain, my email and my place on Google?" | Send the current address |
 | Social media content, Reel editing | social media for doctors, reel editing for doctors | "Will it be any good, and am I allowed?" | Send one clip |
-| Google Business Profile, Local SEO | Google Business Profile setup, SEO services for doctors | "What is wrong with mine?" | Send the clinic's name |
-| A city page | website design for doctors in Surat | "Can I see one, what does it cost, and do they know my city?" | A quote that names the city |
-| A specialty page | dental clinic website design | "Do they know what my patients ask?" | A quote that names the specialty |
+| Google Business Profile, Local SEO | Google Business Profile optimization, Google My Business for doctors, SEO services for doctors | "What is wrong with mine?" | Send the clinic's name |
+| Check your Google listing | Google Business Profile checklist | "Is ours right, and what do I fix first?" | The list, to us or to their own reception |
+| A city page | website design for doctors in Surat | "Do they know my city, can I see one, what does it cost?" It opens on that city's own clinics, one dot each | A quote that names the city |
+| A specialty page | dental clinic website design, hospital website development | "Do they know what my patients ask?" The searches answer when they are pressed; the hospital page has a timetable that works | A quote that names the specialty |
 | What a website costs | clinic website cost India | "What is a fair price?" | Work out your own |
 | How to choose a designer | best website designer for doctors | "How do I tell a good one?" | Ask us the twelve |
 | Pricing | clinic website price | "What would mine cost, and what will I pay other companies?" | The calculator, then a quote |
