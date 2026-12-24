@@ -1,0 +1,100 @@
+---
+/**
+ * A list that some readers need and most do not. On a computer it simply stands
+ * there. On a phone it is a heading that opens, so that nobody has to swipe past
+ * eleven lines to reach the next price. A <details>, so it opens without
+ * scripts, and a search engine reads what is in it.
+ */
+interface Props {
+  title: string;
+  dark?: boolean;
+  /** The list has a heading beside it on a computer already: show the title on a phone only. */
+  phoneOnly?: boolean;
+  class?: string;
+}
+const { title, dark = false, phoneOnly = false, class: className } = Astro.props;
+---
+
+<details class:list={['fold', dark && 'fold-dark', phoneOnly && 'fold-phone', className]} data-fold>
+  <summary>
+    {phoneOnly ? <span class="fold-title">{title}</span> : <h3 class="fold-title">{title}</h3>}
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10" class="fold-up" /><path d="M3 8h10" /></svg>
+  </summary>
+  <div class="fold-body"><slot /></div>
+</details>
+
+<style>
+  summary {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    cursor: pointer;
+    list-style: none;
+    border-top: 1px solid var(--color-line-strong);
+    color: var(--color-ink);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .fold-title {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.026em;
+  }
+  svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+  .fold[open] .fold-up {
+    display: none;
+  }
+  .fold-body {
+    padding-bottom: 20px;
+  }
+  .fold-dark summary {
+    border-color: var(--color-panel-line-alt);
+    color: var(--color-surface);
+  }
+  @media (min-width: 1024px) {
+    .fold::details-content {
+      block-size: auto;
+      overflow: visible;
+      content-visibility: visible;
+      transition: none;
+    }
+    summary {
+      min-height: 0;
+      border: 0;
+      pointer-events: none;
+    }
+    .fold-phone summary,
+    svg {
+      display: none;
+    }
+    .fold-title {
+      font-size: 21px;
+      letter-spacing: -0.028em;
+    }
+    .fold-body {
+      padding-bottom: 0;
+    }
+  }
+</style>
+
+<script>
+  /** On a computer it is open and is not a control, for the keyboard either. */
+  const wide = matchMedia('(min-width: 1024px)');
+  const folds = document.querySelectorAll<HTMLDetailsElement>('[data-fold]');
+  const settle = () => {
+    for (const f of folds) {
+      f.open = wide.matches;
+      f.querySelector('summary')!.tabIndex = wide.matches ? -1 : 0;
+    }
+  };
+  settle();
+  wide.addEventListener('change', settle);
+</script>

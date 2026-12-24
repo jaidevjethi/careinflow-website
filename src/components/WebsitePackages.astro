@@ -10,6 +10,7 @@
 import Pieces from '@/components/Pieces.astro';
 import { whatsappWithMessage } from '@/config/site';
 import { BUILDS, PACKAGE_MATRIX, rupees, type Build } from '@/config/pricing';
+import Fold from '@/components/Fold.astro';
 
 interface Props {
   class?: string;
@@ -92,6 +93,7 @@ const ask = (b: Build) =>
         Between two sizes? Start with the smaller one and add a page when you need it.
       </p>
     </div>
+    <Fold title="Open the list" phoneOnly>
     <ul class="grid gap-x-10 text-[16px] leading-[1.45] text-body-deep sm:grid-cols-2">
       {everySize.map((t) => (
         <li class="flex gap-3 border-t border-line py-2.5">
@@ -100,6 +102,7 @@ const ask = (b: Build) =>
         </li>
       ))}
     </ul>
+    </Fold>
   </div>
 </div>
 

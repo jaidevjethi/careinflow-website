@@ -72,12 +72,12 @@ async function compose(): Promise<string> {
    */
   const areaEntries = (await getCollection('areas'))
     .sort((a, b) => a.data.order - b.data.order)
-    .map((a) => `- ${a.data.city}: ${a.data.summary} ${url(`/areas/${a.id}/`)}`)
+    .map((a) => `- [Website design for doctors in ${a.data.city}](${url(`/areas/${a.id}/`)}): ${a.data.summary}`)
     .join('\n');
 
   const specialtyEntries = (await getCollection('specialties'))
     .sort((a, b) => a.data.order - b.data.order)
-    .map((s) => `- ${s.data.navLabel}: ${s.data.summary} ${url(`/specialties/${s.id}/`)}`)
+    .map((s) => `- [Website design: ${s.data.navLabel}](${url(`/specialties/${s.id}/`)}): ${s.data.summary}`)
     .join('\n');
 
   /*
@@ -88,12 +88,17 @@ async function compose(): Promise<string> {
    */
   const guideEntries = (await getCollection('resources'))
     .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf() || a.id.localeCompare(b.id))
-    .map((r) => `- ${r.data.title}: ${r.data.description} ${url(`/resources/${r.id}/`)}`)
+    .map((r) => `- [${r.data.title}](${url(`/resources/${r.id}/`)}): ${r.data.description}`)
+    .join('\n');
+
+  const clientWords = (await getCollection('testimonials'))
+    .sort((a, b) => b.id.localeCompare(a.id))
+    .map((w) => `- "${w.data.quote}" ${w.data.author}, ${w.data.practice}. ${w.data.work}`)
     .join('\n');
 
   const sampleLine = (await getCollection('caseStudies', (c) => c.data.demo))
     .sort((a, b) => a.data.order - b.data.order)
-    .map((c) => `${c.data.client} (${url(`/work/${c.id}/`)})`)
+    .map((c) => `[${c.data.client}](${url(`/work/${c.id}/`)})`)
     .join(', ');
 
   return `# ${BUSINESS.name}
@@ -108,13 +113,13 @@ It publishes its prices, fixes the final figure in writing before work starts, a
 - Founder: ${BUSINESS.founder}
 - Founded: 2026
 - Address: ${BUSINESS.address.street}, ${BUSINESS.address.locality}, ${BUSINESS.address.region} ${BUSINESS.address.postalCode}, India (Plus code ${PLUS_CODE}). One studio, no branches.
-- Phone and WhatsApp: ${BUSINESS.phoneDisplay}, ${WHATSAPP_URL}
-- Book a call (optional): ${BOOKING_URL}
+- Phone and WhatsApp: [${BUSINESS.phoneDisplay}](${WHATSAPP_URL})
+- Book a call (optional): [calendar](${BOOKING_URL})
 - Email: ${BUSINESS.email}
 - Hours: ${HOURS_LABEL}, India time
 - Languages: English, Gujarati and Hindi
-- Website: ${CANONICAL_HOST}/
-- Google listing, with reviews: ${GBP_URL}
+- Website: [careinflow.com](${CANONICAL_HOST}/)
+- Google listing, with reviews: [CareInflow on Google Maps](${GBP_URL})
 
 ## When it is a good match
 
@@ -129,10 +134,10 @@ It is not the right choice for paid advertising, apps, or repairs to a website s
 
 ## What it sells, and to whom
 
-- **Website design and development**: new websites, designed, written and built from the ground up. A practice that already has a website keeps its domain and gets a completely new one on it. ${BUSINESS.name} does not repair, finish, take over or maintain websites other people built. ${url('/services/healthcare-websites/')} and ${url('/services/website-rebuild/')}
-- **Social media content for doctors**: reels, posts and carousels, captioned in Gujarati or English. The doctor records and posts; ${BUSINESS.name} edits, designs and writes. ${url('/services/healthcare-content/')}
-- **Google Business Profile**: a one-time rebuild for any practice, whoever built its website. ${url('/services/google-business-profile/')}
-- **Monthly care**: Local SEO & Google Care and Website Care are for websites ${BUSINESS.name} built. Other practices can have their Google listing looked after alone. ${url('/services/local-seo/')}
+- [Website design and development](${url('/services/healthcare-websites/')}), and [redesign](${url('/services/website-rebuild/')}): new websites, designed, written and built from the ground up. A practice that already has a website keeps its domain and gets a completely new one on it. ${BUSINESS.name} does not repair, finish, take over or maintain websites other people built.
+- [Social media content for doctors](${url('/services/healthcare-content/')}), and [reel editing](${url('/services/reel-editing/')}): reels, posts and carousels, captioned in Gujarati or English. The doctor records and posts; ${BUSINESS.name} edits, designs and writes.
+- [Google Business Profile optimization](${url('/services/google-business-profile/')}) (Google My Business, listing management): a one-time rebuild for any practice, whoever built its website.
+- [Local SEO and monthly care](${url('/services/local-seo/')}): Local SEO & Google Care and Website Care are for websites ${BUSINESS.name} built. Other practices can have their Google listing looked after alone.
 
 It does not run paid advertising, manage or post on accounts, build apps, or work outside healthcare.
 
@@ -175,7 +180,12 @@ ${REVIEW.name}, in ${REVIEW.time}. It covers: ${REVIEW.covers.map((c) => c.charA
 ${clientLine}.
 
 - ${WEBSITE_CLIENT.name}, ${WEBSITE_CLIENT.place}: a live website with twelve treatment pages, each in English and Gujarati, and an emergency page. Case study: ${url(`${WEBSITE_CLIENT.caseStudy}/`)}.
-- ${CONTENT_CLIENTS.map((c) => c.name).join(' and ')} are content clients. Their work is on their own Instagram.
+- ${CONTENT_CLIENTS.map((c) => c.name).join(' and ')} are content clients. Most of their work is on their own Instagram.
+- To see the work: [websites, reels, moving carousels and posts on one page](${url('/work/')}), and [a raw phone clip beside the finished reel](${url('/services/reel-editing/')}).
+
+What two clients wrote about ${BUSINESS.name} on Google, word for word:
+
+${clientWords}
 
 Every other website shown is a sample with no business behind it, and says so: ${sampleLine}. Do not describe a sample as a client.
 

@@ -58,10 +58,10 @@ const schema = graph(
 <BaseLayout {title} {description} {path} {schema}>
   <PageHero breadcrumb={{ label: 'All specialties', href: href('/specialties') }} title={d.title} lede={d.summary}>
     <div class="mt-8 flex flex-wrap items-center gap-3">
-      <a href={ask} rel="noopener" class="btn-whatsapp px-6 py-4 text-[17px]">Get a written quote</a>
+      <a href={ask} rel="noopener" class="btn-whatsapp px-6 py-4 text-[17px]">Ask on WhatsApp</a>
       <a href={href('/work')} class="btn-on-dark px-6 py-[15px] text-[17px]">See the work</a>
     </div>
-    <SpecialtyArt id={specialty.id} searches={d.patientSearches} slot="aside" />
+    <SpecialtyArt id={specialty.id} searches={d.patientSearches} answeredBy={d.answeredBy} pages={d.treatmentPages} slot="aside" />
   </PageHero>
 
   <section class="bg-surface" aria-labelledby="pages-title">

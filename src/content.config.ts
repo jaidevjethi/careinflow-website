@@ -79,6 +79,8 @@ const specialties = defineCollection({
     order: z.number(),
     /** What these patients type. Their words, never the clinical ones. */
     patientSearches: z.array(z.string()).min(4),
+    /** What answers each search, in the same order: the name of a page below, or 'listing'. */
+    answeredBy: z.array(z.string()).optional(),
     /** The pages worth having, and the question each one answers. */
     treatmentPages: z.array(z.object({ treatment: z.string(), answers: z.string() })),
     /** Google Business Profile categories that fit this specialty. */
@@ -262,7 +264,11 @@ const testimonials = defineCollection({
   schema: z.object({
     author: z.string(),
     practice: z.string(),
+    /** Word for word as they wrote it. An ellipsis where something is left out. */
     quote: z.string(),
+    /** What we made for them, in one line, so that the words can be judged. */
+    work: z.string(),
+    /** The day it was read where they wrote it. */
     date: z.coerce.date(),
   }),
 });

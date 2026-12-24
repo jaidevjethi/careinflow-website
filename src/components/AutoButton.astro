@@ -1,0 +1,45 @@
+---
+/** Stops a group that goes through itself, and starts it again (src/lib/auto-choice.ts). Hidden until that script runs. */
+interface Props {
+  dark?: boolean;
+}
+const { dark = false } = Astro.props;
+---
+
+<button type="button" data-auto data-state="paused" aria-label="Let it move on by itself" class:list={['auto-button', dark && 'is-dark']} hidden>
+  <svg class="when-paused" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" /></svg>
+  <svg class="when-playing" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2" /><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" /></svg>
+</button>
+
+<style>
+  .auto-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+  .auto-button[hidden] {
+    display: none;
+  }
+  .is-dark {
+    background: transparent;
+    color: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-panel-line-alt);
+  }
+  .auto-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+  .auto-button[data-state='playing'] .when-paused,
+  .auto-button[data-state='paused'] .when-playing {
+    display: none;
+  }
+</style>

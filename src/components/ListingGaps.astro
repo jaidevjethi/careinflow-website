@@ -1,0 +1,32 @@
+---
+/**
+ * What was missing on the clinic listings we counted (config/city-data.ts).
+ * Three bars on one scale, so that the size of the gap is seen before it is
+ * read. A real table underneath the drawing would say nothing more.
+ */
+import { CITY_COUNTS, COUNT_METHOD, TOTAL_CLINICS, TOTAL_WITH_WEBSITE } from '@/config/city-data';
+
+const noPhone = CITY_COUNTS.reduce((n, c) => n + c.withoutPhone, 0);
+const worst = [...CITY_COUNTS].sort((a, b) => b.withoutPhone / b.clinics - a.withoutPhone / a.clinics)[0]!;
+const rows = [
+  { n: TOTAL_CLINICS, text: 'clinic listings we looked at', on: false },
+  { n: TOTAL_CLINICS - TOTAL_WITH_WEBSITE, text: 'link to no website', on: true },
+  { n: noPhone, text: 'show no phone number at all', on: true },
+];
+---
+
+<div>
+  <ul class="grid gap-6">
+    {rows.map((r) => (
+      <li>
+        <p class="flex items-baseline gap-3 text-ink">
+          <span class="text-[clamp(34px,3.6vw,50px)] font-extrabold leading-none tabular-nums tracking-[-0.05em]">{r.n}</span>
+          <span class="text-[18px] leading-[1.4]">{r.text}</span>
+        </p>
+        <span class:list={['grow-bar mt-3 block h-3.5 rounded-r-md', r.on ? 'bg-vivid' : 'bg-line-strong']} style={`width:${((r.n / TOTAL_CLINICS) * 100).toFixed(1)}%`} aria-hidden="true"></span>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-7 text-[17px] leading-[1.6] text-body-deep">In {worst.city} it was {worst.withoutPhone} of {worst.clinics} with no number to ring.</p>
+  <p class="mt-3 text-[14px] leading-[1.55] text-muted">{COUNT_METHOD}</p>
+</div>

@@ -9,6 +9,8 @@ import PackageCompare from '@/components/PackageCompare.astro';
 import ContentPackages from '@/components/ContentPackages.astro';
 import PieceList from '@/components/PieceList.astro';
 import ClientStage from '@/components/ClientStage.astro';
+import ClientWords from '@/components/ClientWords.astro';
+import ListingGaps from '@/components/ListingGaps.astro';
 import CarouselReader from '@/components/CarouselReader.astro';
 import ReelRow from '@/components/ReelRow.astro';
 import CityReviews from '@/components/CityReviews.astro';
@@ -69,7 +71,7 @@ const description = resolvePrices(d.description);
 type Offer = 'website' | 'rebuild' | 'gbp' | 'seo' | 'care' | 'content';
 /** The ask each page makes, and the WhatsApp opening that goes with it. */
 const ASK: Record<string, { offer: Offer; prefill: PrefillKey; cta: string }> = {
-  'healthcare-websites': { offer: 'website', prefill: 'website', cta: 'Get a written quote' },
+  'healthcare-websites': { offer: 'website', prefill: 'website', cta: 'Ask on WhatsApp' },
   'website-rebuild': { offer: 'rebuild', prefill: 'rebuild', cta: 'Send your website address' },
   'google-business-profile': { offer: 'gbp', prefill: 'gbp', cta: 'Send your clinic’s name' },
   'local-seo': { offer: 'seo', prefill: 'seo', cta: 'Ask about monthly work' },
@@ -207,6 +209,7 @@ const schema = graph(
           <a href={href(WEBSITE_CLIENT.caseStudy!)} class="prose-link text-[17px]">Read how it was made <span class="go" aria-hidden="true">→</span></a>
           <a href={WEBSITE_CLIENT.url} rel="noopener" class="prose-link text-[17px]">Open the live site <span class="go" aria-hidden="true">→</span></a>
         </p>
+        <ClientWords id="pramukh-dental" class="mt-14 sm:mt-20" />
       </div>
     </section>
   )}
@@ -234,6 +237,20 @@ const schema = graph(
           ))} in Mehsana. More of it is on their own Instagram.
           {' '}<a href={href('/work#content')} class="link-accent">More of our posts <span class="go" aria-hidden="true">→</span></a>
         </p>
+        {id === 'healthcare-content' && <ClientWords id="akshar" dark class="mt-14 sm:mt-16" />}
+      </div>
+    </section>
+  )}
+
+  {id === 'google-business-profile' && (
+    <section class="band-powder" aria-labelledby="gaps-title">
+      <div class="section shell grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <SectionHead
+          id="gaps-title"
+          title="What is missing on clinic listings?"
+          lede="We went through the clinics Google showed us in eight cities of Gujarat. Some of these gaps take two minutes to close."
+        />
+        <ListingGaps />
       </div>
     </section>
   )}

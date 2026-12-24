@@ -5,6 +5,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import PatientPhone from '@/components/PatientPhone.astro';
 import ClientStage from '@/components/ClientStage.astro';
+import ClientWords from '@/components/ClientWords.astro';
 import CarouselReader from '@/components/CarouselReader.astro';
 import CityReviews from '@/components/CityReviews.astro';
 import PriceTable from '@/components/PriceTable.astro';
@@ -82,16 +83,16 @@ const otherTowns = ['Patan', 'Visnagar', 'Unjha', 'Kalol', 'Siddhpur'];
 
 <BaseLayout {title} {description} path="/" {schema}>
   <!-- 1 · THE OFFER, AND THE WORK -->
-  <section class="panel-depth overflow-clip pt-10 sm:pt-16" aria-labelledby="hero-title">
+  <section class="home-hero panel-depth overflow-clip pt-10 sm:pt-16" aria-labelledby="hero-title">
     <div class="shell">
       <h1 id="hero-title" class="max-w-[1180px] text-[clamp(42px,6.5vw,94px)] font-extrabold leading-[0.98] tracking-[-0.052em] text-balance text-surface">
         We design what patients see before they visit you.
       </h1>
       <div class="mt-7 grid gap-x-16 gap-y-7 sm:mt-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <p class="max-w-[660px] text-[18px] leading-[1.55] text-panel-text sm:text-[21px]">
-          Website design, reels and Google profiles for doctors, clinics and
-          hospitals, in Gujarat and across India. In English or Gujarati, with
-          our prices published.
+          Website design and development, reels and Google Business Profiles for
+          doctors, clinics and hospitals, in Gujarat and across India. In
+          English or Gujarati, with our prices published.
         </p>
         <div class="flex flex-wrap gap-3">
           <a href={href('/contact')} class="btn-accent px-6 py-4 text-[17px]">Get a written quote</a>
@@ -205,6 +206,7 @@ const otherTowns = ['Patan', 'Visnagar', 'Unjha', 'Kalol', 'Siddhpur'];
         </div>
       </div>
       <ClientStage class="mt-10" />
+      <ClientWords id="pramukh-dental" class="mt-14 sm:mt-20" />
     </div>
   </section>
 
@@ -237,13 +239,14 @@ const otherTowns = ['Patan', 'Visnagar', 'Unjha', 'Kalol', 'Siddhpur'];
         <p class="max-w-[600px] text-[17px] leading-[1.6] text-panel-text">
           We also make content for {CONTENT_CLIENTS.map((c, i) => (
             <Fragment>{i > 0 && ' and '}<a href={c.url} rel="noopener" class="link-accent">{c.name}</a></Fragment>
-          ))}, both in Mehsana. Their reels and posts are on their own Instagram.
+          ))}, both in Mehsana. You can watch one of the reels here, beside the clip it was made from.
         </p>
         <p class="flex flex-wrap items-center gap-x-7 gap-y-2 lg:justify-end">
           <a href={href('/services/healthcare-content')} class="link-accent text-[17px]">Reels and posts for your practice <span class="go" aria-hidden="true">→</span></a>
-          <a href={href('/work#content')} class="link-accent text-[17px]">More posts, in three languages <span class="go" aria-hidden="true">→</span></a>
+          <a href={href('/services/reel-editing')} class="link-accent text-[17px]">Watch the reel <span class="go" aria-hidden="true">→</span></a>
         </p>
       </div>
+      <ClientWords id="akshar" dark class="mt-14 sm:mt-16" />
     </div>
   </section>
 
@@ -366,6 +369,26 @@ const otherTowns = ['Patan', 'Visnagar', 'Unjha', 'Kalol', 'Siddhpur'];
 </BaseLayout>
 
 <style>
+  /*
+   * A laptop's window is wide and low. At full size the headline pushed the
+   * clinic's photographs just below the edge, and the first screen showed the
+   * empty top of a web page.
+   */
+  @media (min-width: 64rem) and (max-height: 820px) {
+    .home-hero {
+      padding-top: 38px;
+    }
+    .home-hero h1 {
+      max-width: 1240px;
+      font-size: clamp(42px, 4.7vw, 70px);
+    }
+    .home-hero h1 + div {
+      margin-top: 18px;
+    }
+    .home-hero > .shell + .shell {
+      margin-top: 28px;
+    }
+  }
   .hero-work {
     display: flex;
     gap: 12px;

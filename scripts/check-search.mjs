@@ -25,12 +25,14 @@ const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 const MAP = {
   '/': { title: [/website design/i, /gujarat/i], early: [/website design/i, /doctors/i, /clinics/i, /hospitals/i, /gujarat/i] },
   '/services/': { title: [/website design/i], h1: [/website design/i, /clinics/i], body: [/digital marketing for doctors/i] },
-  '/services/healthcare-websites/': { title: [/website design for doctors/i, /india/i], h1: [/website design for doctors, clinics and hospitals/i], body: [/website development/i, /hospital/i, /how much does website design/i] },
+  '/services/healthcare-websites/': { title: [/website design & development for doctors/i, /india/i], h1: [/website design and development for doctors, clinics and hospitals/i], body: [/website development/i, /hospital/i, /how much does website design/i] },
   '/services/website-rebuild/': { title: [/website redesign/i], h1: [/website redesign/i] },
   // Not "marketing": a registered doctor may not engage anybody for that (NMC, 8.1 ii).
   '/services/healthcare-content/': { title: [/social media content for doctors/i], h1: [/social media for doctors/i], body: [/reels/i, /instagram/i] },
   '/services/reel-editing/': { title: [/reel editing for doctors/i], h1: [/reel editing for doctors/i] },
-  '/services/google-business-profile/': { title: [/google business profile/i, /doctors/i], h1: [/google business profile/i, /doctors/i] },
+  '/services/google-business-profile/': { title: [/google business profile optimization/i, /doctors/i], h1: [/google business profile optimization/i, /doctors/i], early: [/google my business/i], body: [/listing management/i, /hospital/i] },
+  // The page Google shows for "google my business for doctors". It has to lead to the one that sells it.
+  '/resources/google-business-profile-for-clinics/': { title: [/google business profile for doctors/i], h1: [/google business profile for doctors/i], body: [/google my business/i, /google business profile optimization/i] },
   '/services/local-seo/': { title: [/seo services for doctors/i], h1: [/seo services for doctors/i] },
   '/pricing/': { title: [/clinic website cost/i, /india/i], h1: [/clinic website/i, /cost/i] },
   '/areas/': { title: [/website design/i, /gujarat/i], h1: [/website design/i, /gujarat/i] },

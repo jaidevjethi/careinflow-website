@@ -9,20 +9,25 @@
  * showing it.
  *
  * WHAT IS REAL. The website tab is a live client site. The Instagram tab is a
- * post CareInflow published. The Google listing and the chat are drawn, use
+ * carousel CareInflow published, playing as it does there. The Google listing and the chat are drawn, use
  * "Your clinic" and say so underneath.
  *
- * NO JAVASCRIPT. The tabs are a radio group, so arrow keys, screen readers and
- * a phone with scripts off all get the full thing. :has() shows the panel that
- * matches. If a browser cannot do that, all four panels show, which is only
- * longer.
+ * IT LIVES THE PATIENT'S EVENING. The search is typed, the clinic's page is
+ * scrolled, a post plays, the messages arrive one by one, and it goes on to the
+ * next question by itself until somebody chooses (src/lib/auto-choice.ts).
+ *
+ * IT WORKS WITHOUT SCRIPTS. The tabs are a radio group, so arrow keys, screen
+ * readers and a phone with scripts off all get the full thing. :has() shows the
+ * panel that matches. If a browser cannot do that, all four panels show, which
+ * is only longer. The panels share one cell, so choosing moves nothing.
  *
  * Gujarati in the drawn screens: written for this page on 2026-12-23. The
  * founder reads Gujarati and has the last word on it.
  */
 import { Image } from 'astro:assets';
-import emergencyPhone from '@/assets/work/pramukh-emergency-phone-gu.webp';
-import opdPost from '@/assets/content/opd-timetable-en.webp';
+import longPhone from '@/assets/work/pramukh-long-phone-gu.webp';
+import AutoButton from '@/components/AutoButton.astro';
+import { REVIEWS_CAROUSEL } from '@/config/content-work';
 import { INSTAGRAM_HANDLE } from '@/config/site';
 import { BUILDS, rupees } from '@/config/pricing';
 import { PRICE_TOKENS } from '@/lib/prices';
@@ -57,7 +62,7 @@ const tabs = [
     text: 'You record on your phone. We edit, caption in Gujarati or English, design the cover and write the text. You post it when it suits you.',
     price: `${rupees(PRICE_TOKENS.reel)} a reel, or from ${rupees(PRICE_TOKENS.contentStarter)} a month`,
     link: { href: '/services/healthcare-content', label: 'Reels and posts' },
-    caption: 'A post from our own Instagram, written for hospitals',
+    caption: 'A carousel from our own Instagram',
   },
   {
     id: 'whatsapp',
@@ -70,9 +75,10 @@ const tabs = [
     caption: 'A drawn example of an enquiry, in Gujarati',
   },
 ];
+const post = REVIEWS_CAROUSEL[0]!;
 ---
 
-<fieldset class="pp">
+<fieldset class="pp" data-pp>
   <legend class="sr-only">What a patient checks before visiting</legend>
 
   <div class="pp-tabs">
@@ -86,18 +92,19 @@ const tabs = [
   </div>
 
   <div class="pp-stage">
+    <div class="pp-auto"><AutoButton /></div>
     {tabs.map((t) => (
       <div class:list={['pp-panel', `pp-panel-${t.id}`]}>
         <figure class="m-0">
           <div class="pp-phone">
             {t.id === 'website' && (
               <Image
-                src={emergencyPhone}
+                src={longPhone}
                 alt="The emergency page of a real dental clinic’s website on a phone, in Gujarati: a heading, a plain explanation, a red box asking “In pain right now?”, and call and WhatsApp buttons."
                 widths={[300, 450, 600]}
                 sizes="300px"
                 loading="lazy"
-                class="block w-full"
+                class="pp-long block w-full"
               />
             )}
 
@@ -105,7 +112,7 @@ const tabs = [
               <div class="pp-screen bg-surface" lang="gu">
                 <div class="flex h-11 items-center gap-2.5 rounded-full bg-powder px-4 text-[14px] font-semibold text-ink">
                   <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="M11 11l4 4" stroke-linecap="round" /></svg>
-                  ઘૂંટણનો દુખાવો ડૉક્ટર નજીકમાં
+                  <span class="pp-typed">ઘૂંટણનો દુખાવો ડૉક્ટર નજીકમાં</span>
                 </div>
                 <div class="mt-3 grid h-[132px] grid-cols-3 gap-1.5 overflow-hidden rounded-xl" aria-hidden="true">
                   <span class="col-span-2 bg-a-gbp-tint"></span>
@@ -135,20 +142,15 @@ const tabs = [
                   <span class="inline-flex size-8 items-center justify-center rounded-full bg-ink"><img src={href('/logo-light.svg')} alt="" width="16" height="15" loading="lazy" /></span>
                   {INSTAGRAM_HANDLE.slice(1)}
                 </p>
-                <Image
-                  src={opdPost}
-                  alt="A post titled “Is the skin specialist in today? Your website should answer first”, with a drawn OPD timetable for four departments."
-                  widths={[300, 450, 600]}
-                  sizes="300px"
-                  loading="lazy"
-                  class="-mx-4 mt-3 block w-[calc(100%+32px)] max-w-none"
-                />
+                <div class="pp-post -mx-4 mt-3" data-film={post.film}>
+                  <Image src={post.src} alt={post.alt} widths={[300, 450, 600]} sizes="300px" loading="lazy" class="block w-full" />
+                </div>
                 <p class="mt-3.5 flex gap-4 text-ink" aria-hidden="true">
                   {['M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z', 'M5 5h14v10H10l-5 4z', 'M4 12l16-7-6 15-3-6z'].map((d) => (
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d={d} /></svg>
                   ))}
                 </p>
-                <p class="mt-3 text-[14px] leading-[1.5] text-ink"><strong>{INSTAGRAM_HANDLE.slice(1)}</strong> The question your reception answers all day. Put the timetable where patients look first.</p>
+                <p class="mt-3 text-[14px] leading-[1.5] text-ink"><strong>{INSTAGRAM_HANDLE.slice(1)}</strong> We counted 698 clinics in eight cities. Half of them have 4.9 stars or more.</p>
               </div>
             )}
 
@@ -156,10 +158,10 @@ const tabs = [
               <div class="pp-screen bg-powder" lang="gu">
                 <p class="-mx-4 -mt-4 bg-ink px-4 py-3.5 text-[16px] font-bold text-surface">તમારી ક્લિનિક</p>
                 <div class="mt-5 grid gap-3 text-[15.5px] leading-[1.5] text-ink">
-                  <p class="ml-8 rounded-2xl rounded-br-sm bg-whatsapp-tint px-4 py-3">નમસ્તે, તમારી વેબસાઇટ પરથી લખું છું. મારે ઘૂંટણના દુખાવા વિશે પૂછવું છે.</p>
-                  <p class="ml-8 rounded-2xl rounded-br-sm bg-whatsapp-tint px-4 py-3">આજે આવી શકું?</p>
-                  <p class="mr-8 rounded-2xl rounded-bl-sm bg-surface px-4 py-3">હા, સાંજે 6 વાગ્યે આવો. જૂના રિપોર્ટ હોય તો સાથે લાવજો.</p>
-                  <p class="ml-8 rounded-2xl rounded-br-sm bg-whatsapp-tint px-4 py-3">આવી જઈશ. આભાર!</p>
+                  <p style="--i:0" class="pp-msg ml-8 rounded-2xl rounded-br-sm bg-whatsapp-tint px-4 py-3">નમસ્તે, તમારી વેબસાઇટ પરથી લખું છું. મારે ઘૂંટણના દુખાવા વિશે પૂછવું છે.</p>
+                  <p style="--i:1" class="pp-msg ml-8 rounded-2xl rounded-br-sm bg-whatsapp-tint px-4 py-3">આજે આવી શકું?</p>
+                  <p style="--i:2" class="pp-msg mr-8 rounded-2xl rounded-bl-sm bg-surface px-4 py-3">હા, સાંજે 6 વાગ્યે આવો. જૂના રિપોર્ટ હોય તો સાથે લાવજો.</p>
+                  <p style="--i:3" class="pp-msg ml-8 rounded-2xl rounded-br-sm bg-whatsapp-tint px-4 py-3">આવી જઈશ. આભાર!</p>
                 </div>
               </div>
             )}
@@ -192,6 +194,8 @@ const tabs = [
     gap: 8px;
   }
   .pp-tab {
+    position: relative;
+    overflow: clip;
     cursor: pointer;
     border-radius: 12px;
     padding: 14px 16px;
@@ -214,19 +218,58 @@ const tabs = [
       background: var(--color-mist);
     }
   }
+  /* How long until it goes on by itself. */
+  .pp.is-auto .pp-tab:has(:checked)::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 4px;
+    background: var(--color-vivid);
+    transform-origin: left;
+    animation: pp-wait var(--auto) linear both;
+  }
   .pp-tab:has(:focus-visible) {
     outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
   .pp-stage {
+    position: relative;
     display: grid;
     border-radius: 16px;
     background: var(--color-mist);
     padding: 28px 20px 32px;
   }
+  /* On a phone at the foot, beside the link: at the top it lay on the drawn phone. */
+  .pp-auto {
+    position: absolute;
+    right: 16px;
+    bottom: 20px;
+    z-index: 1;
+  }
+  @media (min-width: 1024px) {
+    .pp-auto {
+      top: 16px;
+      bottom: auto;
+    }
+  }
   .pp-panel {
     display: grid;
     gap: 28px;
+  }
+  .pp-post {
+    position: relative;
+    aspect-ratio: 4 / 5;
+  }
+  .pp-post :global(video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity var(--duration-hover) linear;
+  }
+  .pp-post :global(video.is-ready) {
+    opacity: 1;
   }
   .pp-phone {
     width: min(300px, 100%);
@@ -245,13 +288,53 @@ const tabs = [
   }
   @supports selector(:has(*)) {
     .pp-panel {
-      display: none;
+      grid-area: 1 / 1;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity var(--duration-enter) linear, visibility 0s var(--duration-enter);
     }
     .pp:has(#pp-google:checked) .pp-panel-google,
     .pp:has(#pp-website:checked) .pp-panel-website,
     .pp:has(#pp-instagram:checked) .pp-panel-instagram,
     .pp:has(#pp-whatsapp:checked) .pp-panel-whatsapp {
-      display: grid;
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 0s;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pp:has(#pp-google:checked) .pp-typed {
+      animation: pp-type 1200ms 200ms steps(24) both;
+    }
+    .pp:has(#pp-website:checked) :global(.pp-long) {
+      animation: pp-scroll 4200ms 700ms var(--ease-instrument) both;
+    }
+    .pp:has(#pp-whatsapp:checked) .pp-msg {
+      animation: pp-arrive 260ms calc(300ms + var(--i) * 850ms) var(--ease-instrument) both;
+    }
+  }
+  @keyframes pp-type {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes pp-scroll {
+    to {
+      translate: 0 calc(-100% + 700px);
+    }
+  }
+  @keyframes pp-arrive {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+  @keyframes pp-wait {
+    from {
+      scale: 0 1;
     }
   }
   @media (min-width: 1024px) {
@@ -280,3 +363,21 @@ const tabs = [
     }
   }
 </style>
+
+<script>
+  import { autoChoice } from '@/lib/auto-choice';
+  import { quiet } from '@/lib/quiet';
+  import { film } from '@/lib/slide-films';
+
+  for (const pp of document.querySelectorAll<HTMLElement>('[data-pp]')) {
+    const post = pp.querySelector<HTMLElement>('[data-film]')!;
+    autoChoice(pp, 5600, (now, seen) => {
+      const playing = seen && now.value === 'instagram';
+      if (playing && !quiet) {
+        const v = film(post);
+        v.loop = true;
+        void v.play().catch(() => {});
+      } else post.querySelector('video')?.pause();
+    });
+  }
+</script>

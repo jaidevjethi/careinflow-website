@@ -93,6 +93,12 @@ const data = { rates: ESTIMATE_RATES, whatsapp: WHATSAPP_URL, months: CONTENT_IN
 
     <form id="estimator" class="est" novalidate>
       <div class="grid gap-9">
+        {/* On a phone the estimate is four screens further down. This follows the thumb. */}
+        <p class="est-short" aria-hidden="true">
+          <span>So far</span>
+          <span data-short-once><b>from {rupees(first.onceTotal)}</b> once</span>
+          <span data-short-monthly hidden><b></b> a month</span>
+        </p>
         <fieldset>
           <legend>Where are you starting from?</legend>
           <div class="est-options sm:grid-cols-2">
@@ -349,6 +355,32 @@ const data = { rates: ESTIMATE_RATES, whatsapp: WHATSAPP_URL, months: CONTENT_IN
     padding: 26px 22px 24px;
     color: var(--color-surface);
   }
+  .est-short {
+    position: sticky;
+    top: 84px;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    align-items: baseline;
+    padding: 11px 18px 12px;
+    border-radius: 12px;
+    background: var(--color-panel);
+    color: var(--color-panel-text);
+    font-size: 15px;
+  }
+  .est-short b {
+    color: var(--color-surface);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 1024px) {
+    .est-short {
+      display: none;
+    }
+  }
   .est-total {
     font-size: clamp(34px, 3.4vw, 44px);
     font-weight: 800;
@@ -449,13 +481,25 @@ const data = { rates: ESTIMATE_RATES, whatsapp: WHATSAPP_URL, months: CONTENT_IN
       };
     };
 
-    /** Totals settle into place when they change, and only then. */
+    /** A total counts to its new figure when a choice changes it, and only then. */
     const total = (el: HTMLElement, text: string) => {
-      if (el.textContent === text) return;
-      el.textContent = text;
-      if (started && !still.matches) {
-        el.animate([{ opacity: 0.4, translate: '0 4px' }, { opacity: 1, translate: 'none' }], { duration: 200, easing: 'cubic-bezier(.22,1,.36,1)' });
+      const to = Number(text.replace(/\D/g, ''));
+      const from = Number(el.dataset.now ?? 0);
+      if (from === to && el.dataset.now) return;
+      el.dataset.now = String(to);
+      const lead = text.slice(0, text.indexOf('₹'));
+      if (!started || still.matches || !from || !to) {
+        el.textContent = text;
+        return;
       }
+      const began = performance.now();
+      const step = (t: number) => {
+        if (el.dataset.now !== String(to)) return; // another choice has been made since
+        const part = Math.min(1, (t - began) / 420);
+        el.textContent = part < 1 ? `${lead}${money(Math.round(from + (to - from) * (1 - (1 - part) ** 3)))}` : text;
+        if (part < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
     };
 
     const lines = (ul: HTMLElement, items: Line[]) =>
@@ -520,6 +564,10 @@ const data = { rates: ESTIMATE_RATES, whatsapp: WHATSAPP_URL, months: CONTENT_IN
       lines($('[data-once-lines]'), e.once);
       $('[data-monthly-block]').hidden = !e.monthly.length;
       total($('[data-monthly]'), money(e.monthlyTotal));
+      $('[data-short-once]').hidden = !e.once.length;
+      total($('[data-short-once] b'), once);
+      $('[data-short-monthly]').hidden = !e.monthly.length;
+      total($('[data-short-monthly] b'), money(e.monthlyTotal));
       lines($('[data-monthly-lines]'), e.monthly);
       $('[data-empty]').hidden = e.once.length + e.monthly.length + e.quoted.length > 0;
       list('quoted', e.quoted);

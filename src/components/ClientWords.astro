@@ -1,0 +1,114 @@
+---
+/**
+ * What a client wrote about us on Google, beside the work it is about.
+ *
+ * WORD FOR WORD. A run of dots may become one ellipsis and words may be left
+ * out at the ends, where an ellipsis shows it. Nothing else is touched, not even
+ * the grammar. Only somebody we worked for, so that a reader can check it: most
+ * of the reviews on our listing praise the services in general and do not say
+ * what we made, and those stay on Google.
+ *
+ * NO STARS. Our own carousel says that 4.9 is ordinary, and it is. No Review or
+ * rating in the structured data either: Google does not accept a business
+ * marking up praise of itself.
+ */
+import { getEntry } from 'astro:content';
+import { GBP_URL } from '@/config/site';
+
+interface Props {
+  id: 'pramukh-dental' | 'akshar';
+  /** On a midnight ground. */
+  dark?: boolean;
+  /** Beside a form or a list, where it is not the main thing. */
+  small?: boolean;
+  class?: string;
+}
+const { id, dark = false, small = false, class: className } = Astro.props;
+const entry = await getEntry('testimonials', id);
+if (!entry) throw new Error(`No words from ${id} in src/content/testimonials`);
+const { author, practice, quote, work } = entry.data;
+---
+
+<figure class:list={['words', dark && 'words-dark', small && 'words-small', className]}>
+  <blockquote cite={GBP_URL}><p>“{quote}”</p></blockquote>
+  <figcaption>
+    <strong>{author}</strong>
+    <span>{practice}</span>
+    <span class="words-work">{work}</span>
+    <a href={GBP_URL} rel="noopener">Read it on Google <span class="go" aria-hidden="true">→</span></a>
+  </figcaption>
+</figure>
+
+<style>
+  .words {
+    display: grid;
+    gap: 20px 80px;
+    padding-top: 28px;
+    border-top: 2px solid var(--color-ink);
+    color: var(--color-ink);
+  }
+  blockquote {
+    font-size: clamp(26px, 3vw, 42px);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  figcaption {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  strong {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .words-work {
+    color: var(--color-body);
+  }
+  a {
+    width: fit-content;
+    margin-top: 8px;
+    color: var(--color-surgical);
+    font-weight: 700;
+  }
+  .words-dark {
+    border-color: var(--color-panel-line-alt);
+    color: var(--color-surface);
+  }
+  .words-dark .words-work {
+    color: var(--color-panel-text);
+  }
+  .words-dark a {
+    color: var(--color-panel-accent);
+  }
+  .words-small {
+    gap: 12px;
+    padding-top: 20px;
+    border-top-width: 1px;
+  }
+  .words-small blockquote {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.022em;
+    text-wrap: pretty;
+  }
+  .words-small figcaption {
+    font-size: 16px;
+  }
+  .words-small strong {
+    font-size: 17px;
+  }
+  .words-small a {
+    margin-top: 4px;
+  }
+  @media (min-width: 1024px) {
+    .words:not(.words-small) {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    }
+  }
+</style>

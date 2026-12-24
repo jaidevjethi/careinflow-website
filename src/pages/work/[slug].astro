@@ -4,6 +4,7 @@ import { Image, getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import ClientStage from '@/components/ClientStage.astro';
+import ClientWords from '@/components/ClientWords.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import { resolveFaqs } from '@/lib/faqs';
@@ -111,7 +112,10 @@ const schema = graph(
 
     {!d.demo && (
       <section class="bg-surface" aria-label="The website, in both languages">
-        <div class="section shell"><ClientStage /></div>
+        <div class="section shell">
+          <ClientStage />
+          <ClientWords id="pramukh-dental" class="mt-14 sm:mt-20" />
+        </div>
       </section>
     )}
 

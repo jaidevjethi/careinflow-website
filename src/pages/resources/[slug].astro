@@ -6,7 +6,9 @@ import CtaPanel from '@/components/CtaPanel.astro';
 import ArticleArt from '@/components/ArticleArt.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import { resolveFaqs } from '@/lib/faqs';
+import { rupees } from '@/config/pricing';
 import { BUSINESS, CANONICAL_HOST } from '@/config/site';
+import { PRICE_TOKENS } from '@/lib/prices';
 import { href } from '@/lib/url';
 import {
   graph,
@@ -77,6 +79,22 @@ const next = (await getCollection('resources'))
   .sort((a, b) => Number(b.data.topic === resource.data.topic) - Number(a.data.topic === resource.data.topic) || a.data.order - b.data.order || a.id.localeCompare(b.id))
   .slice(0, 3);
 
+/**
+ * For the reader who would rather have it done. Google shows the guides far more
+ * often than the service pages (Search Console, December 2026: 233 times to 2
+ * for the listing), and the way across used to be in the last paragraph.
+ */
+const SERVICE_FOR: Partial<Record<typeof resource.data.topic, { label: string; price: string; href: string }>> = {
+  'google-business-profile': { label: 'Google Business Profile optimization', price: `${rupees(PRICE_TOKENS.gbpRebuild)}, once, for any clinic`, href: '/services/google-business-profile' },
+  'local-seo': { label: 'Local SEO for doctors', price: `${rupees(PRICE_TOKENS.careGoogle)} a month, no lock-in`, href: '/services/local-seo' },
+  content: { label: 'Reels and posts for doctors', price: `${rupees(PRICE_TOKENS.reel)} a reel`, href: '/services/healthcare-content' },
+  websites: { label: 'Website design and development', price: `from ${rupees(PRICE_TOKENS.buildPractice)}, once`, href: '/services/healthcare-websites' },
+  performance: { label: 'A new website on your own domain', price: `from ${rupees(PRICE_TOKENS.buildPractice)}, once`, href: '/services/website-rebuild' },
+  choosing: { label: 'Website design and development', price: `from ${rupees(PRICE_TOKENS.buildPractice)}, once`, href: '/services/healthcare-websites' },
+  strategy: { label: 'Everything we do, with prices', price: 'take one, or all of it', href: '/services' },
+};
+const service = SERVICE_FOR[resource.data.topic];
+
 const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
@@ -112,12 +130,21 @@ const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long'
 
     <div class="bg-surface">
       <div class="section shell grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-        <nav aria-label="In this guide" class="hidden lg:sticky lg:top-28 lg:block lg:self-start">
+        <div class="lg:sticky lg:top-28 lg:self-start">
+        <nav aria-label="In this guide" class="hidden lg:block">
           <p class="mb-3 text-[17px] font-extrabold tracking-[-0.022em] text-ink">In this guide</p>
           <ul class="grid gap-0.5 border-l-2 border-line text-[16px] leading-[1.4]">
             {toc.map((h) => <li><a href={`#${h.slug}`} class="block py-1.5 pl-5 text-body-deep hover:text-surgical">{h.text}</a></li>)}
           </ul>
         </nav>
+        {service && (
+          <p class="rounded-xl bg-powder px-5 py-4 text-[16px] leading-[1.5] text-body-deep lg:mt-7">
+            Rather have it done for you?<br />
+            <a href={href(service.href)} class="prose-link text-[17px]">{service.label} <span class="go" aria-hidden="true">→</span></a><br />
+            <span class="text-muted">{service.price}</span>
+          </p>
+        )}
+        </div>
         <div class="prose-ci"><Content /></div>
       </div>
     </div>

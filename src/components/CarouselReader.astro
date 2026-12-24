@@ -45,6 +45,7 @@ const { slides, label } = Astro.props;
       ))}
     </ol>
   </div>
+  <div class="carousel-line" data-carousel-line hidden aria-hidden="true"><span></span></div>
 </div>
 
 <style>
@@ -68,6 +69,29 @@ const { slides, label } = Astro.props;
     .carousel-row {
       --bleed: max(80px, calc((100vw - 1440px) / 2 + 80px));
     }
+  }
+  .carousel-row.is-live {
+    scrollbar-width: none;
+    padding-bottom: 0;
+  }
+  .carousel-line {
+    position: relative;
+    height: 3px;
+    margin-top: 22px;
+    overflow: clip;
+    border-radius: 2px;
+    background: var(--color-panel-line);
+  }
+  .carousel-line[hidden] {
+    display: none;
+  }
+  .carousel-line span {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background: var(--color-surface);
+    transform-origin: left;
+    transform: translateX(calc(var(--at, 0) * (1 - var(--seen, 1)) * 100%)) scaleX(var(--seen, 1));
   }
   .carousel-row :global(video) {
     position: absolute;
@@ -175,6 +199,18 @@ const { slides, label } = Astro.props;
     const row = root.querySelector<HTMLElement>('[data-carousel-row]');
     const bar = root.querySelector<HTMLElement>('[data-carousel-buttons]');
     if (!row || !bar) continue;
+    const line = root.querySelector<HTMLElement>('[data-carousel-line]');
+    if (line) {
+      const mark = () => {
+        const over = row.scrollWidth - row.clientWidth;
+        line.hidden = over < 8;
+        line.style.setProperty('--seen', String(row.clientWidth / row.scrollWidth));
+        line.style.setProperty('--at', String(over > 0 ? Math.min(1, row.scrollLeft / over) : 0));
+      };
+      row.classList.add('is-live');
+      row.addEventListener('scroll', mark, { passive: true });
+      new ResizeObserver(mark).observe(row);
+    }
     const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
     const play = bar.querySelector<HTMLButtonElement>('[data-carousel-play]');
     if (!mouse && !play) continue;

@@ -71,22 +71,22 @@ const serviceLinks: ServiceLink[] = SERVICE_MENU.flatMap((g): ServiceLink[] => [
             <div
               id="services-menu"
               hidden
-              class="absolute right-0 top-[calc(100%+24px)] w-[760px] rounded-2xl border border-panel-line bg-panel p-3 shadow-card-lg"
+              class="absolute right-0 top-[calc(100%+20px)] w-[760px] rounded-2xl bg-surface p-3 shadow-card-lg"
             >
               <div class="grid grid-cols-3 gap-2">
                 {SERVICE_MENU.map((g) => (
                   <div>
-                    <p class="label-text px-3.5 pb-1.5 pt-2.5 text-panel-accent">{g.group}</p>
+                    <p class="label-text px-3.5 pb-1.5 pt-2.5 text-muted">{g.group}</p>
                     <ul>
                       {g.items.map((s) => (
                         <li>
                           <a
                             href={href(s.href)}
                             aria-current={isActive(s.href) ? 'page' : undefined}
-                            class="block rounded-xl px-3.5 py-2.5 transition-colors duration-200 hover:bg-panel-card hover:no-underline aria-[current=page]:bg-panel-card"
+                            class="block rounded-xl px-3.5 py-2.5 transition-colors duration-200 hover:bg-powder hover:no-underline focus-visible:outline-ink aria-[current=page]:bg-powder"
                           >
-                            <span class="block text-[15px] font-semibold leading-[1.35] text-surface">{s.label}</span>
-                            <span class="mt-0.5 block text-[13.5px] leading-[1.45] text-panel-text-dim">{s.note}</span>
+                            <span class="block text-[16px] font-bold leading-[1.35] tracking-[-0.015em] text-ink">{s.label}</span>
+                            <span class="mt-0.5 block text-[14px] leading-[1.45] text-body">{s.note}</span>
                           </a>
                         </li>
                       ))}
@@ -96,7 +96,7 @@ const serviceLinks: ServiceLink[] = SERVICE_MENU.flatMap((g): ServiceLink[] => [
               </div>
               <a
                 href={href('/services')}
-                class="mt-2 flex items-center justify-between gap-4 rounded-xl border-t border-panel-divider px-3.5 py-3 text-[14px] font-semibold text-panel-accent hover:bg-panel-card hover:no-underline"
+                class="mt-2 flex items-center justify-between gap-4 rounded-xl border-t border-line px-3.5 py-3 text-[15px] font-bold text-surgical hover:bg-powder hover:no-underline focus-visible:outline-ink"
               >
                 All services, and where to start
                 <span class="go" aria-hidden="true">→</span>

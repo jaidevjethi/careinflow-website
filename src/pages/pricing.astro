@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import PriceTable from '@/components/PriceTable.astro';
+import Fold from '@/components/Fold.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import WebsitePackages from '@/components/WebsitePackages.astro';
 import PackageCompare from '@/components/PackageCompare.astro';
@@ -152,17 +153,15 @@ const schema = graph(
           <h3 class="mb-5 text-[26px] font-extrabold leading-[1.2] tracking-[-0.035em] text-ink">One piece at a time</h3>
           <PieceList />
         </div>
-        <div class="grid content-start gap-8 lg:pt-1">
-          <div>
-            <h3 class="text-[20px] font-extrabold tracking-[-0.028em] text-ink">How we count</h3>
-            <ul class="mt-3 text-[16px] leading-[1.55] text-body-deep">
+        <div class="grid content-start lg:gap-8 lg:pt-1">
+          <Fold title="How we count">
+            <ul class="text-[16px] leading-[1.55] text-body-deep lg:mt-3">
               {CONTENT_RULES.map((t) => <li class="border-t border-line-strong/50 py-3">{t}</li>)}
             </ul>
-          </div>
-          <div>
-            <h3 class="text-[20px] font-extrabold tracking-[-0.028em] text-ink">Not part of a package</h3>
-            <p class="mt-2.5 text-[16px] leading-[1.6] text-body-deep">{CONTENT_EXCLUDES.join('. ')}.</p>
-          </div>
+          </Fold>
+          <Fold title="Not part of a package">
+            <p class="text-[16px] leading-[1.6] text-body-deep lg:mt-2.5">{CONTENT_EXCLUDES.join('. ')}.</p>
+          </Fold>
         </div>
       </div>
     </div>
@@ -230,9 +229,8 @@ const schema = graph(
         title="Costs that are not ours, and work we quote"
         lede="Nothing here is a surprise later, because it is written down now."
       />
-      <div class="mt-10 grid gap-x-14 gap-y-12 lg:grid-cols-3">
-        <div>
-          <h3 class="text-[21px] font-extrabold tracking-[-0.028em] text-ink">You pay other companies</h3>
+      <div class="mt-10 grid gap-x-14 lg:grid-cols-3 lg:gap-y-12">
+        <Fold title="You pay other companies">
           <p class="mt-1.5 text-[16px] leading-[1.5] text-muted">In your own name. We never mark them up.</p>
           <dl class="mt-4">
             {PAID_TO_OTHERS.map((p) => (
@@ -243,23 +241,21 @@ const schema = graph(
             ))}
           </dl>
           <p class="mt-3"><a href={href('/website-ownership')} class="prose-link text-[16px]">Domains and hosting, explained <span class="go" aria-hidden="true">→</span></a></p>
-        </div>
-        <div>
-          <h3 class="text-[21px] font-extrabold tracking-[-0.028em] text-ink">We quote before we start</h3>
+        </Fold>
+        <Fold title="We quote before we start">
           <p class="mt-1.5 text-[16px] leading-[1.5] text-muted">The price depends on what is there.</p>
           <ul class="mt-4 text-[16px] leading-[1.5] text-body-deep">
             {[...QUOTED_SEPARATELY, ...CUSTOM_PROJECTS.map((c) => c.item), 'Work for a practice outside India'].map((t) => (
               <li class="border-t border-line py-3">{t}</li>
             ))}
           </ul>
-        </div>
-        <div>
-          <h3 class="text-[21px] font-extrabold tracking-[-0.028em] text-ink">We never charge for</h3>
+        </Fold>
+        <Fold title="We never charge for">
           <p class="mt-1.5 text-[16px] leading-[1.5] text-muted">Whether or not you become a client.</p>
           <ul class="mt-4 text-[16px] leading-[1.5] text-body-deep">
             {NEVER_CHARGED.map((t) => <li class="border-t border-line py-3">{t}</li>)}
           </ul>
-        </div>
+        </Fold>
       </div>
     </div>
   </section>
@@ -281,9 +277,8 @@ const schema = graph(
           ))}
         </dl>
       </div>
-      <div>
-        <h3 class="text-[24px] font-extrabold tracking-[-0.033em] text-surface">What moves a website’s price</h3>
-        <dl class="mt-5">
+      <Fold title="What moves a website’s price" dark>
+        <dl class="lg:mt-5">
           {PRICE_MOVERS.map((m) => (
             <div class="border-t border-panel-line py-4">
               <dt class="text-[17px] font-bold tracking-[-0.015em] text-surface">{m.factor}</dt>
@@ -291,7 +286,7 @@ const schema = graph(
             </div>
           ))}
         </dl>
-      </div>
+      </Fold>
     </div>
   </section>
 
