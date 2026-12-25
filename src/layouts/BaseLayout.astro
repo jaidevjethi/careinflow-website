@@ -68,6 +68,11 @@ const {
          and the site are two different colours. It was still #0A1628, from two
          palettes ago, which nothing else on the site had used in months. -->
     <meta name="theme-color" content="#0B2440" />
+    {/* Proves to OpenAI Business Hub that this website is ours. Homepage only.
+        A public code, not a password. Keep it, in case they check again. */}
+    {path === '/' && (
+      <meta name="business-profile-verification" content="kS_xSdY4-9AJ11_evYvDi45LenToeJKpiDDxzbZdfZw" />
+    )}
     <link rel="preload" as="font" type="font/woff2" href={manropeWoff2} crossorigin="anonymous" />
     <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={href('/favicon.ico')} sizes="32x32" />
