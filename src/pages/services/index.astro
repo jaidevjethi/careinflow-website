@@ -40,7 +40,11 @@ const schema = graph(
     title="Website design, social media and Google, for clinics and hospitals"
     lede="A website that answers patients, a Google listing that is right, and a doctor who explains things well. Start with the one you need. You do not have to buy the others."
   >
-    <ServiceArt slug="healthcare-websites" slot="aside" />
+    <div class="hero-ask mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
+      <a href={href('/contact')} class="btn-accent px-5 sm:px-6 py-4 text-[17px]">Get a written quote</a>
+      <a href={href('/pricing')} class="btn-on-dark px-5 sm:px-6 py-[15px] text-[17px]">See prices</a>
+    </div>
+    <ServiceArt slug="all" slot="aside" />
   </PageHero>
 
   {groups.map((g, i) => (

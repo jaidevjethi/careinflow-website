@@ -201,7 +201,7 @@ export const REVIEW = {
 export const REACH = {
   short: 'Studio in Mehsana. Working with practices across Gujarat, the rest of India and abroad.',
   how: 'The work runs in writing, on WhatsApp and email, so it goes the same way whichever city you are in.',
-  photos: 'If you need photographs, we give you a shot list for a photographer near you, or quote a visit.',
+  photos: 'If you need photographs, we give you a shot list for a photographer near you.',
 };
 
 /* -------------------------------------------------------------------------

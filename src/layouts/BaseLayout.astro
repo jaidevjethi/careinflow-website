@@ -115,8 +115,10 @@ const {
       The phone bar: two ways to act, within reach of a thumb. Phones and small
       tablets only. From lg the header is sticky and carries the same action,
       so a second bar across the bottom of a desktop said the same thing twice.
+      Where a hero has its own buttons (.hero-ask) it waits until they have gone:
+      see .phone-bar in global.css.
     */}
-    <nav aria-label="Quick contact" class="fixed inset-x-0 bottom-0 z-40 border-t border-panel-line bg-panel lg:hidden">
+    <nav aria-label="Quick contact" class="phone-bar fixed inset-x-0 bottom-0 z-40 border-t border-panel-line bg-panel lg:hidden">
       <div class="shell grid h-[68px] grid-cols-2 items-center gap-2.5">
         {path === '/contact' ? (
           <a href={`tel:${BUSINESS.phone}`} class="btn-on-dark h-12 px-3 text-[15px]">Call</a>

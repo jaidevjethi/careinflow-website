@@ -1,0 +1,132 @@
+---
+/**
+ * A clinic's Google profile, as a patient meets it: the search, the map, the
+ * name, whether it is open, and three buttons. Drawn in our own colours, for
+ * "Your clinic", with no stars: a rating here would be an invented one.
+ *
+ * It is a picture, so a screen reader gets one sentence and not twelve labels.
+ * The page that shows it says that it is a drawing.
+ */
+---
+
+<div class="listing" role="img" aria-label="A drawing of a clinic’s Google profile: a search for a knee doctor nearby, a map, the clinic’s name, open until 8 pm, buttons to call, get directions and open the website, and the timings.">
+  <p class="listing-search">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="M11 11l4 4" stroke-linecap="round" /></svg>
+    knee doctor near me
+  </p>
+  <svg class="listing-map" viewBox="0 0 264 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="264" height="112" fill="var(--color-a-gbp-tint)" />
+    <path d="M-10 92 C 40 70 60 96 110 84 S 200 62 280 80 V120 H-10z" fill="var(--color-support)" opacity=".55" />
+    <g stroke="var(--color-surface)" fill="none" stroke-linecap="round">
+      <path d="M-6 34 L120 46 L270 18" stroke-width="9" />
+      <path d="M58 -6 L82 118" stroke-width="7" />
+      <path d="M176 -6 L168 60 L206 118" stroke-width="7" />
+      <path d="M-6 72 L74 66 L170 60 L270 58" stroke-width="5" />
+      <path d="M120 46 L126 118" stroke-width="4" />
+      <path d="M222 -6 L230 60" stroke-width="4" />
+    </g>
+    <g transform="translate(170 57)">
+      <ellipse cx="0" cy="1" rx="8" ry="3" fill="var(--color-ink)" opacity=".22" />
+      <path d="M0 0c-9-11-15-17.500-15-26a15 15 0 0 1 30 0c0 8.500-6 15-15 26z" fill="var(--color-a-web)" />
+      <circle cy="-26" r="5.600" fill="var(--color-surface)" />
+    </g>
+  </svg>
+  <p class="listing-name">Your clinic</p>
+  <p class="listing-kind">Orthopaedic clinic</p>
+  <p class="listing-open"><b>Open now</b> until 8 pm</p>
+  <p class="listing-buttons"><span>Call</span><span>Directions</span><span>Website</span></p>
+  <dl class="listing-facts">
+    <div><dt>Timings</dt><dd>9 to 1, and 4 to 8</dd></div>
+    <div><dt>Holidays</dt><dd>Closed 14 January</dd></div>
+    <div><dt>Treats</dt><dd>Knee and back pain, fractures, joint replacement</dd></div>
+  </dl>
+</div>
+
+<style>
+  .listing {
+    container-type: inline-size;
+    min-height: 100%;
+    padding: 12px 12px 0;
+    overflow: clip;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .listing-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 38px;
+    padding-inline: 14px;
+    border-radius: 99px;
+    background: var(--color-powder);
+    font-size: 14.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .listing-map {
+    display: block;
+    width: 100%;
+    height: 112px;
+    margin-top: 10px;
+    border-radius: 10px;
+  }
+  .listing-name {
+    margin-top: 12px;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .listing-kind {
+    color: var(--color-body);
+  }
+  .listing-open b {
+    color: var(--color-pass);
+  }
+  .listing-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--color-a-gbp);
+  }
+  .listing-buttons span {
+    padding-block: 9px;
+    border-radius: 9px;
+    background: var(--color-a-gbp-tint);
+  }
+  .listing-facts {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-hairline);
+  }
+  .listing-facts div {
+    display: grid;
+    grid-template-columns: 66px minmax(0, 1fr);
+  }
+  .listing-facts dt {
+    color: var(--color-muted);
+  }
+  .listing-facts dd {
+    font-weight: 700;
+  }
+  /* Beside a reel on a phone it is only 200px wide. */
+  @container (max-width: 216px) {
+    .listing-search {
+      gap: 6px;
+      padding-inline: 10px;
+      font-size: 13.5px;
+    }
+    .listing-buttons {
+      grid-template-columns: auto auto auto;
+      gap: 4px;
+    }
+  }
+</style>

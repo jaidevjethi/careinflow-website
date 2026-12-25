@@ -1,0 +1,59 @@
+---
+/**
+ * A reel as one tile among other pictures: it plays silently while it is on the
+ * screen, with its two buttons at the top, because in a hero its foot is often
+ * below the edge. The full player, with a title and a line under it, is
+ * ReelPlayer.astro. What may be in a reel: src/config/reels.ts.
+ */
+import { Image } from 'astro:assets';
+import ReelControls from '@/components/ReelControls.astro';
+import type { Reel } from '@/config/reels';
+
+interface Props {
+  reel: Reel;
+  sizes: string;
+  class?: string;
+}
+const { reel, sizes, class: className } = Astro.props;
+---
+
+<div class:list={['reel-tile', className]} data-reel-tile>
+  <Image src={reel.poster} alt="" widths={[200, 280, 420, 540]} {sizes} loading="eager" class="reel-tile-still" />
+  <video muted loop playsinline preload="none" width="540" height="960" aria-label={reel.describe}>
+    <source src={reel.small ?? reel.src} type="video/mp4" />
+  </video>
+  <ReelControls />
+</div>
+
+<style>
+  .reel-tile {
+    position: relative;
+    width: 100%;
+    min-height: 100%;
+    overflow: clip;
+    aspect-ratio: 9 / 16;
+    background: var(--color-panel-card);
+  }
+  .reel-tile :global(.reel-tile-still),
+  video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .reel-tile :global(.reel-buttons) {
+    top: 10px;
+    bottom: auto;
+  }
+</style>
+
+<script>
+  import { wire } from '@/lib/reel-player';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-reel-tile]')) {
+    const video = root.querySelector('video');
+    // On a low window only its upper half shows. That is enough to start it.
+    if (video) wire(root, { video, seen: 0.35 });
+  }
+</script>

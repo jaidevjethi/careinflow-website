@@ -18,6 +18,7 @@ import explainerSrc from '@/assets/reels/explainer.mp4';
 import explainerPoster from '@/assets/reels/explainer.webp';
 import finishedSrc from '@/assets/reels/doctor-finished.mp4';
 import finishedPoster from '@/assets/reels/doctor-finished.webp';
+import tileSrc from '@/assets/reels/doctor-tile.mp4';
 import rawSrc from '@/assets/reels/doctor-raw.mp4';
 import rawPoster from '@/assets/reels/doctor-raw.webp';
 import ownSrc from '@/assets/reels/own.mp4';
@@ -30,6 +31,8 @@ export interface Reel {
   /** Who it was made for and how, in one line. */
   made: string;
   src: string;
+  /** The same reel, 416 wide and half the weight, for where it is drawn small (ReelTile). */
+  small?: string;
   poster: ImageMetadata;
   /** For somebody who cannot see it. */
   describe: string;
@@ -49,6 +52,7 @@ export const REELS = {
     title: 'The one thing we forget at Diwali',
     made: 'For Akshar, a laboratory in Mehsana. The doctor spoke to a phone. We did the rest.',
     src: finishedSrc,
+    small: tileSrc,
     poster: finishedPoster,
     describe: 'A doctor speaks in Gujarati with English captions. He says that before a festival we look after everything except our own body, and a drawing shows the body under stress.',
   },

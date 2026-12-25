@@ -1,6 +1,6 @@
 /**
- * Uses what moves by itself or answers a press outside /work: the homepage
- * phone, the searches on a specialty page, a city's dots, the folded lists and
+ * Uses what moves by itself or answers a press outside /work: the homepage's
+ * first screen, its phone, the searches on a specialty page, a city's dots, the folded lists and
  * the running total on /pricing, the services menu, our own rupee sign. Then
  * once more with less motion, and once without scripts.
  *
@@ -33,15 +33,27 @@ await Promise.all([
   (async () => { // the phone on the homepage
     const p = await b.page(); await p.size(1440, 900); await p.goto(H + '/', { settle: 500 }); await show(p, '.pp'); await sleep(400);
     const h = await p.eval(`document.querySelector('.pp-stage').offsetHeight+' '+document.querySelector('.pp-tab').offsetHeight`);
-    ok('phone: it starts on the website', (await p.eval(chosen)) === 'website'); ok('phone: after a while it goes on by itself', await until(p, `${chosen}==='instagram'`, 8000)); ok('phone: the post in it plays, without sound', await until(p, `(v=>!!v&&!v.paused&&v.muted&&v.currentTime>0.3)(document.querySelector('.pp-post video'))`)); await until(p, `${chosen}==='whatsapp'`, 8000);
+    ok('phone: it starts with the Google question', (await p.eval(chosen)) === 'google'); ok('phone: after a while it goes on by itself', await until(p, `${chosen}==='website'`, 8000)); await until(p, `${chosen}==='instagram'`, 8000); ok('phone: the post in it plays, without sound', await until(p, `(v=>!!v&&!v.paused&&v.muted&&v.currentTime>0.3)(document.querySelector('.pp-post video'))`)); await until(p, `${chosen}==='whatsapp'`, 8000);
     ok('phone: the film stops when its turn is over', await p.eval(`document.querySelector('.pp-post video').paused`)); ok('phone: the messages arrive one by one', await p.eval(`+getComputedStyle(document.querySelectorAll('.pp-msg')[3]).opacity`) < 0.5 && await until(p, `+getComputedStyle(document.querySelectorAll('.pp-msg')[3]).opacity===1`));
     ok('phone: choosing moves nothing around it', (await p.eval(`document.querySelector('.pp-stage').offsetHeight+' '+document.querySelector('.pp-tab').offsetHeight`)) === h);
     await press(p, '.pp-tab', 0); await sleep(300); ok('phone: a press chooses, and stops it', (await p.eval(chosen)) === 'google' && !(await p.eval(`document.querySelector('.pp').classList.contains('is-auto')`))); await sleep(6200); ok('phone: and it stays where it was put', (await p.eval(chosen)) === 'google');
     await press(p, '.pp [data-auto]'); ok('phone: the button starts it again', await until(p, `${chosen}==='website'`, 8000)); await p.close();
   })(),
+  (async () => { // the first screen: what we make, all of it above the edge
+    const p = await b.page(); const foot = `Math.round(document.querySelector('.home-hero').getBoundingClientRect().bottom)`;
+    for (const [w, h] of [[1920, 950], [1440, 900], [1366, 650], [1280, 720], [1024, 768], [820, 1180], [430, 932], [390, 844]]) {
+      await p.size(w, h); await p.goto(H + '/', { settle: 250 }); const f = await p.eval(foot); ok(`hero ${w}x${h}: it ends on the first screen`, f <= h, f);
+      ok(`hero ${w}x${h}: a website, a reel and a Google profile, all filled to the foot`, await p.eval(`(()=>{const P=[...document.querySelectorAll('.shelf-picture')];return P.length===3&&P.every(e=>{const b=e.getBoundingClientRect().bottom;return [...e.querySelectorAll('img,.reel-tile,.listing')].every(i=>!i.getBoundingClientRect().width||i.getBoundingClientRect().bottom>=b-1)})})()`));
+    }
+    ok('hero on a phone: both languages side by side', await p.eval(`(()=>{const [a,c]=[...document.querySelectorAll('.shelf-website img')].map(e=>e.getBoundingClientRect());return Math.abs(a.top-c.top)<2&&c.left>=a.right&&c.right<=innerWidth})()`));
+    const bar = `getComputedStyle(document.querySelector('.phone-bar')).visibility`; ok('phone bar: not there while the hero has its own buttons', (await p.eval(bar)) === 'hidden'); await p.eval(`scrollTo({top:900,behavior:'instant'})`); ok('phone bar: there once they have gone', await until(p, `${bar}==='visible'&&document.querySelector('.phone-bar').getBoundingClientRect().bottom<=innerHeight+1`, 2000));
+    await p.goto(H + '/work/', { settle: 250 }); ok('phone bar: always there on a page without its own', (await p.eval(bar)) === 'visible');
+    await p.size(1440, 900); await p.goto(H + '/', { settle: 400 }); ok('hero: the reel plays by itself, without sound', await until(p, `(v=>!v.paused&&v.muted&&v.currentTime>0.2)(document.querySelector('.shelf video'))`)); await press(p, '.shelf [data-reel-play]'); await sleep(250); ok('hero: its button stops it, and does not open a page', await p.eval(`document.querySelector('.shelf video').paused&&location.pathname==='/'`));
+    ok('hero: each picture opens its own page', (await p.eval(`['.shelf-website','.shelf-reel','.shelf-google'].map(s=>{const r=document.querySelector(s+' .shelf-picture').getBoundingClientRect();const a=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2).closest('a');return a&&a.getAttribute('href')}).join(' ')`)) === '/services/healthcare-websites/ /services/healthcare-content/ /services/google-business-profile/'); await p.close();
+  })(),
   (async () => { // the searches
-    const p = await b.page(); await p.size(1440, 900); await p.goto(H + '/specialties/dermatology-clinics/', { settle: 500 }); const now = `(l=>l.querySelector('.ask-words').textContent+' > '+l.querySelector('.ask-answer').innerText.replace(/\\n/g,' '))(document.querySelector('.ask:has(:checked)'))`;
-    const tall = await p.eval(`document.querySelector('.asks').offsetHeight`); await press(p, '.ask label', 4); await sleep(1300); ok('searches: a press shows what answers it', (await p.eval(now)) === 'psoriasis doctor near me > Your Google listing “Is it open now, and how far is it?”', await p.eval(now)); ok('searches: only one answer at a time', (await p.eval(`[...document.querySelectorAll('.ask-answer')].filter(e=>e.offsetParent).length`)) === 1); ok('searches: the panel keeps its height', Math.abs((await p.eval(`document.querySelector('.asks').offsetHeight`)) - tall) < 3);
+    const p = await b.page(); await p.size(1440, 900); await p.goto(H + '/specialties/ophthalmology-clinics/', { settle: 500 }); const now = `(l=>l.querySelector('.ask-words').textContent+' > '+l.querySelector('.ask-answer').innerText.replace(/\\n/g,' '))(document.querySelector('.ask:has(:checked)'))`;
+    const tall = await p.eval(`document.querySelector('.asks').offsetHeight`); await press(p, '.ask label', 5); await sleep(1300); ok('searches: a press shows what answers it', (await p.eval(now)) === 'eye doctor near me open today > Your Google listing “Is it open now, and how far is it?”', await p.eval(now)); ok('searches: only one answer at a time', (await p.eval(`[...document.querySelectorAll('.ask-answer')].filter(e=>e.offsetParent).length`)) === 1); ok('searches: the panel keeps its height', Math.abs((await p.eval(`document.querySelector('.asks').offsetHeight`)) - tall) < 3);
     await p.goto(H + '/specialties/ent-clinics/', { settle: 400 }); const one = await p.eval(now); ok('searches: they go through themselves', await until(p, `${now}!==${JSON.stringify(one)}`, 8000)); await p.close();
   })(),
   (async () => { // cities, menu, rupee
@@ -54,7 +66,7 @@ await Promise.all([
     await p.size(1440, 900); await p.goto(H + '/pricing/', { settle: 500 }); ok('prices: on a computer everything is open', await p.eval(`[...document.querySelectorAll('[data-fold]')].every(f=>f.open&&f.querySelector('.fold-body').offsetHeight>40&&f.querySelector('summary').tabIndex===-1)`)); await p.close();
   })(),
   (async () => { // less motion
-    const p = await b.page(); await p.reducedMotion(true); await p.size(1440, 900); await p.goto(H + '/', { settle: 400 }); await show(p, '.pp'); await sleep(6300); ok('with less motion the phone waits', (await p.eval(chosen)) === 'website' && await p.eval(`document.getAnimations().filter(a=>a.playState==='running').length===0`)); await press(p, '.pp-tab', 3); await sleep(350); ok('but it still answers', await p.eval(`[...document.querySelectorAll('.pp-msg')].every(m=>getComputedStyle(m).opacity==='1')&&getComputedStyle(document.querySelector('.pp-panel-whatsapp')).visibility==='visible'`)); await p.close();
+    const p = await b.page(); await p.reducedMotion(true); await p.size(1440, 900); await p.goto(H + '/', { settle: 400 }); await show(p, '.pp'); await sleep(6300); ok('with less motion the phone waits', (await p.eval(chosen)) === 'google' && await p.eval(`document.getAnimations().filter(a=>a.playState==='running').length===0`)); await press(p, '.pp-tab', 3); await sleep(350); ok('but it still answers', await p.eval(`[...document.querySelectorAll('.pp-msg')].every(m=>getComputedStyle(m).opacity==='1')&&getComputedStyle(document.querySelector('.pp-panel-whatsapp')).visibility==='visible'`)); await p.close();
   })(),
   (async () => { // no scripts
     const p = await b.page(); await p.send('Emulation.setScriptExecutionDisabled', { value: true }); await p.size(1440, 900); await p.goto(H + '/pricing/', { settle: 500 }); await p.send('Emulation.setScriptExecutionDisabled', { value: false }); ok('without scripts the lists stand open on a computer', await p.eval(`[...document.querySelectorAll('[data-fold] .fold-body')].every(f=>f.getBoundingClientRect().height>40)`)); await p.close();

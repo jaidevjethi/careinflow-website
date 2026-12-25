@@ -63,9 +63,10 @@ await Promise.all([
     t('every stop of the keyboard is visible with a focus ring', seen.every((s) => s.vis && s.ring), seen.filter((s) => !s.vis || !s.ring));
     await R(p, `document.querySelector('#pp-website').focus()`); await key(p, 'ArrowDown'); await sleep(80);
     t('arrow keys change the patient phone', await R(p, `new Promise(r=>setTimeout(r,500)).then(()=>document.querySelector('#pp-instagram').checked && getComputedStyle(document.querySelector('.pp-panel-instagram')).visibility==='visible' && getComputedStyle(document.querySelector('.pp-panel-website')).visibility==='hidden')`));
-    await R(p, `document.querySelector('#stage-en').click()`); t('language switch swaps the client site', await R(p, `new Promise(r=>{const t0=performance.now();(function look(){const done=getComputedStyle(document.querySelector('.stage-view-en')).opacity==='1' && getComputedStyle(document.querySelector('.stage-view-gu')).visibility==='hidden';if(done||performance.now()-t0>2000)r(done);else setTimeout(look,50)})()})`));
     const c = await R(p, `(async()=>{const r=document.querySelector('[data-carousel-row]');const b=document.querySelector('[data-carousel] [data-dir="1"]');const shown=!!b.offsetParent;const before=r.scrollLeft;b.click();await new Promise(x=>setTimeout(x,700));return {shown,moved:r.scrollLeft>before}})()`); t('carousel button moves the slides', !c.shown || c.moved, c);
     const d = await R(p, `(()=>{const d=document.querySelector('main details');d.querySelector('summary').click();return d.open})()`); t('a question opens', d);
+    await p.goto(base + '/work/', { settle: 300 });
+    await R(p, `document.querySelector('#stage-en').click()`); t('language switch swaps the client site', await R(p, `new Promise(r=>{const t0=performance.now();(function look(){const done=getComputedStyle(document.querySelector('.stage-view-en')).opacity==='1' && getComputedStyle(document.querySelector('.stage-view-gu')).visibility==='hidden';if(done||performance.now()-t0>2000)r(done);else setTimeout(look,50)})()})`));
   }),
   run(async (p) => { // no scripts
     await p.send('Emulation.setScriptExecutionDisabled', { value: true }); await p.size(390, 844); await p.goto(base + '/contact/', { settle: 200 }); await p.send('Emulation.setScriptExecutionDisabled', { value: false });

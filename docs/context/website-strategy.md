@@ -29,7 +29,7 @@ it leads to one next step.
 
 | Page | What somebody typed | Question it answers | Next step |
 |---|---|---|---|
-| Homepage | clinic website design Gujarat | "What do they make, is it any good, and what does it cost?" | A written quote |
+| Homepage | clinic website design Gujarat | "What do they make, is it any good, and what does it cost?" The headline names three things and the pictures under it are those three, in the same order, with their prices | A written quote |
 | Website design | website design for doctors, hospital website development | "What do I get, what do I not get, what does it cost?" | A quote, with the clinic's name |
 | Website redesign | clinic website redesign | "What happens to my domain, my email and my place on Google?" | Send the current address |
 | Social media content, Reel editing | social media for doctors, reel editing for doctors | "Will it be any good, and am I allowed?" | Send one clip |
@@ -52,6 +52,52 @@ it leads to one next step.
 early in the text of each page, and nobody has overdone it.
 
 The user should never feel lost. Navigation should always make the next step obvious.
+
+## Where eyes go, and what that decides
+
+Three facts decide what stands where (Nielsen Norman Group, 120 people, 130,000 fixations):
+
+- **57% of all looking is done on the first screen, and 74% on the first two.** What somebody must
+  know is on the first screen. What must convince them is on the second.
+- **On a computer 80% of the stops are in the left half.** The headline, the first button and the
+  most important picture start at the left. A button at the far right of a hero is not seen.
+- **People look at pictures that carry information,** faces and real work, and past decoration.
+
+So every hero does four things, in this order: it **names** the thing in the words somebody would
+type, it **shows** that same thing beside or under the name, it offers **one** button in the
+accent colour at the left, and it says who it is for. Cover the words and look at the picture: if
+it could belong to another page, change the picture.
+
+### The homepage, section by section (2026-12-25)
+
+| | Its one job | What the eye meets first |
+|---|---|---|
+| 1. Hero | What is this? | "Website design, reels and Google profiles", then those three, shown, named and priced |
+| 2. Websites | Are they any good? | One clinic's site in English beside itself in Gujarati, then two prototypes that look nothing like it |
+| 3. The phone | Why would a patient care? | Four questions, one at a time, starting with Google |
+| 4. Keep your domain | I have a website already | The periwinkle band |
+| 5. Reels and posts | What do I have to do, and what do I get? | The clip we were sent and the reel we gave back, one over the other |
+| 6. Google, city by city | Do they know my city? | Our own count |
+| 7. Steps and prices | How does it go, what does it cost? | Four steps beside the price list |
+| 8. The founder | Who does it? | His face |
+| 9. Questions | What is left | |
+
+Websites, then reels and posts, then Google: the headline, the pictures under it and the page all
+run in that order.
+
+### What each hero shows
+
+| Page | The picture |
+|---|---|
+| Services | All three: a website, a reel, a Google profile |
+| Website design | A clinic's page on a computer in English, on a phone in Gujarati |
+| Social media content | A doctor's reel, playing, and two posts |
+| The dental case study, dental clinics, abroad | One page twice: English and Gujarati |
+| Physiotherapy, skin | The prototype for that specialty, with the line about AI photographs |
+| Specialties | Three kinds of practice, three looks |
+| A city | That city's clinics, one dot each |
+| Pricing | The prices |
+| About | The founder |
 
 ## Conversion Strategy
 

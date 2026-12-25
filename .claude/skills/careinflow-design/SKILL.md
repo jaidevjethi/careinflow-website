@@ -81,7 +81,15 @@ In order: **real work**, **our own numbers**, **a drawing that says it is one**,
 - Client work: only what `docs/context/proof-library.md` clears.
 - A picture that is moved in a redesign is replaced by a better one, never by text (owner).
 
-Which component shows what: `ServiceArt`, `SpecialtyArt`, `ArticleArt`, `ClientStage` (one site,
+**A hero shows what its headline names, and nothing that could belong to another page.** The list
+of what each one shows, and why the first button stands at the left, is in
+`docs/context/website-strategy.md`, "Where eyes go". A frame that crops a tall picture needs
+`min-height: 0`: `overflow: clip` alone lets the picture stretch it.
+
+Which component shows what: `Shelf` (the homepage's first picture: website, reel, Google profile),
+`Sites` (one clinic in two languages and two prototypes), `SiteArt` (a page on a computer with a
+phone in front), `PhoneRow` (two or three phones), `ReelTile` (a reel among other pictures),
+`ReelCompare` (what we were sent, what we gave back), `ListingDrawing`, `ServiceArt`, `SpecialtyArt`, `ArticleArt`, `ClientStage` (one site,
 two languages), `CarouselReader` (a row: one slide moves at a time), `CarouselDeck` (one post, slide
 by slide, as on Instagram), `ReelPlayer`, `ReelCompare`, `ScrollShot`, `WorkWall`, `OwnPosts`, `CityArt` (a city's
 clinics, one dot each), `OpdBoard` (a timetable that knows the day), `ClientWords`, `ListingGaps`, `PatientPhone`, `CityReviews`, `CitySpecialties`,

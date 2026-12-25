@@ -113,9 +113,9 @@ const schema = graph(
     title={d.title}
     lede={d.summary}
   >
-    <div class="mt-8 flex flex-wrap items-center gap-3">
-      <a href={whatsappFor(ask.prefill)} rel="noopener" class="btn-whatsapp px-6 py-4 text-[17px]">{ask.cta}</a>
-      <a href="#pricing" class="btn-on-dark px-6 py-[15px] text-[17px]">
+    <div class="hero-ask mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
+      <a href={whatsappFor(ask.prefill)} rel="noopener" class="btn-whatsapp px-5 sm:px-6 py-4 text-[17px]">{ask.cta}</a>
+      <a href="#pricing" class="btn-on-dark px-5 sm:px-6 py-[15px] text-[17px]">
         {price ? `${priceIsFrom ? 'From ' : ''}${rupees(price.from)}${unitSuffix[price.unit]}` : 'How it is priced'}
       </a>
     </div>

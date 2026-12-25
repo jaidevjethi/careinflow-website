@@ -1,0 +1,153 @@
+---
+/**
+ * The websites, all at once: one clinic's in both languages, and two prototypes.
+ *
+ * The homepage used to show one website behind a language switch, four screens
+ * down. Hardly anybody presses a switch to find out whether it matters, so a
+ * visitor who reads no Gujarati saw a page they could not read, and nobody saw
+ * that no two of our websites look alike (founder, 2026-12-25). Now the same
+ * page stands in English beside itself in Gujarati, which says "two languages"
+ * without a word, and the prototypes stand under it.
+ *
+ * On a phone each one is shown as it looks on a phone, two in a row.
+ *
+ * A prototype says that it is one, and that its photographs were made with AI:
+ * a rule in CLAUDE.md, for every page that shows them.
+ */
+import ScrollShot from '@/components/ScrollShot.astro';
+import { WEBSITE_CLIENT } from '@/config/clients';
+import deskEn from '@/assets/work/pramukh-treatments-desk-en.webp';
+import deskGu from '@/assets/work/pramukh-treatments-desk-gu.webp';
+import phoneEn from '@/assets/work/pramukh-treatments-long-phone-en.webp';
+import phoneGu from '@/assets/work/pramukh-treatments-long-phone-gu.webp';
+import gatiDesk from '@/assets/work/gati-long-desk.webp';
+import gatiPhone from '@/assets/work/gati-long-phone.webp';
+import skinDesk from '@/assets/work/lavanya-long-desk.webp';
+import skinPhone from '@/assets/work/lavanya-long-phone.webp';
+
+const clinic = WEBSITE_CLIENT.url.replace('//', '//www.');
+const sites = [
+  {
+    title: 'Dental clinic, in English',
+    kind: 'Live.',
+    text: `${WEBSITE_CLIENT.name}, ${WEBSITE_CLIENT.place}.`,
+    url: `${clinic}/treatments`,
+    desk: { src: deskEn, alt: 'The treatments page of the dental clinic’s website in English, with a photograph and one line about each treatment.' },
+    phone: { src: phoneEn, alt: 'The same page on a phone, in English.' },
+  },
+  {
+    title: 'The same website, in Gujarati',
+    kind: 'Live.',
+    text: 'Sixteen treatments, and every page written twice.',
+    url: `${clinic}/gu/treatments`,
+    desk: { src: deskGu, alt: 'The same treatments page in Gujarati: the menu, the headings and every line under a photograph.' },
+    phone: { src: phoneGu, alt: 'The Gujarati page on a phone.' },
+  },
+  {
+    title: 'Physiotherapy clinic',
+    kind: 'Prototype.',
+    text: 'It starts with where it hurts and leads to the treatment.',
+    url: 'https://jaidevjethi.github.io/stride-physio-demo/',
+    desk: { src: gatiDesk, alt: 'The home page of a physiotherapy prototype, white and pale green, under the words “Stop living with pain”.' },
+    phone: { src: gatiPhone, alt: 'The physiotherapy prototype on a phone.' },
+  },
+  {
+    title: 'Skin clinic',
+    kind: 'Prototype.',
+    text: 'It says how many sittings, the cost, and when not to have it.',
+    url: 'https://jaidevjethi.github.io/lavanya-skin-clinic/',
+    desk: { src: skinDesk, alt: 'The home page of a skin clinic prototype, dark brown and cream, under the words “Clear answers for your skin”.' },
+    phone: { src: skinPhone, alt: 'The skin clinic prototype on a phone.' },
+  },
+];
+---
+
+<ul class="sites">
+  {sites.map((s) => (
+    <li class="site">
+      <div class="site-frames">
+        <ScrollShot kind="desk" src={s.desk.src} alt={s.desk.alt} widths={[560, 840, 1200]} sizes="(min-width: 1440px) 545px, (min-width: 640px) 40vw, 1px" class="site-desk" />
+        <ScrollShot kind="phone" src={s.phone.src} alt={s.phone.alt} widths={[170, 260, 350, 520]} sizes="(min-width: 1024px) 164px, (min-width: 640px) 15vw, 31vw" class="site-phone" />
+      </div>
+      <h3><a href={s.url} rel="noopener">{s.title}</a></h3>
+      <p><strong>{s.kind}</strong> <span>{s.text}</span></p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .sites {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 14px;
+  }
+  .site {
+    position: relative;
+  }
+  h3 {
+    margin-top: 14px;
+    font-size: clamp(17px, 1.9vw, 26px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+  /* Anywhere on a website opens it. One link each, so the Tab key stops four times and not twelve. */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  h3 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  p {
+    margin-top: 4px;
+    font-size: 15.5px;
+    line-height: 1.45;
+    color: var(--color-body);
+  }
+  p strong {
+    color: var(--color-ink);
+  }
+  @media (max-width: 639px) {
+    .site-frames :global(.site-desk) {
+      display: none;
+    }
+    .site p span {
+      display: none;
+    }
+  }
+  @media (min-width: 640px) {
+    .sites {
+      gap: 56px 32px;
+    }
+    .site-frames {
+      position: relative;
+      padding-right: 13%;
+      padding-bottom: 8%;
+    }
+    .site-frames :global(.site-phone) {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 26%;
+      max-width: 164px;
+    }
+    h3 {
+      margin-top: 22px;
+    }
+    p {
+      font-size: 17.5px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .sites {
+      gap: 72px 48px;
+    }
+  }
+</style>

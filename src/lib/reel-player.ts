@@ -15,9 +15,11 @@ export interface Player {
   video: HTMLVideoElement;
   /** Runs whenever it starts or stops. */
   onChange?: (playing: boolean) => void;
+  /** How much of it must be on the screen before it plays. */
+  seen?: number;
 }
 
-export function wire(root: HTMLElement, { video, onChange }: Player): void {
+export function wire(root: HTMLElement, { video, onChange, seen = 0.5 }: Player): void {
   const play = root.querySelector<HTMLButtonElement>('[data-reel-play]');
   const sound = root.querySelector<HTMLButtonElement>('[data-reel-sound]');
   if (!play || !sound) return;
@@ -64,7 +66,7 @@ export function wire(root: HTMLElement, { video, onChange }: Player): void {
       if (onScreen && !stopped) start();
       else if (!onScreen) video.pause();
     },
-    { threshold: 0.5 },
+    { threshold: seen },
   ).observe(video);
   paint();
 }

@@ -1,0 +1,65 @@
+---
+/**
+ * Two or three websites on phones, side by side, each a little lower than the
+ * last. For the right-hand side of a hero: a page on a phone can be read at
+ * that size, and a page on a computer often cannot.
+ */
+import { Image } from 'astro:assets';
+
+interface Props {
+  phones: { src: ImageMetadata; alt: string }[];
+}
+const { phones } = Astro.props;
+const three = phones.length > 2;
+---
+
+<ul class:list={['phones', three && 'phones-three']}>
+  {phones.map((p, i) => (
+    <li>
+      <Image
+        src={p.src}
+        alt={p.alt}
+        widths={three ? [150, 240, 320, 480] : [200, 320, 480, 560]}
+        sizes={three ? '(min-width: 1280px) 158px, (min-width: 1024px) 126px, 29vw' : '(min-width: 1280px) 236px, (min-width: 1024px) 190px, 44vw'}
+        quality={76}
+        loading="eager"
+        fetchpriority={i === 0 ? 'high' : undefined}
+      />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .phones-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  li {
+    /* Or a tall picture stretches it: overflow: clip does not stop that. */
+    min-height: 0;
+    overflow: clip;
+    aspect-ratio: 9 / 17.5;
+    border-radius: 20px;
+    background: var(--color-surface);
+  }
+  li:nth-child(2) {
+    margin-top: 12%;
+  }
+  li:nth-child(3) {
+    margin-top: 24%;
+  }
+  .phones-three li {
+    border-radius: 14px;
+  }
+  li :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

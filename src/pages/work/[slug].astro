@@ -2,7 +2,10 @@
 import { getCollection, render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import visitEn from '@/assets/work/pramukh-visit-phone-en.webp';
+import visitGu from '@/assets/work/pramukh-visit-phone-gu.webp';
 import PageHero from '@/components/PageHero.astro';
+import PhoneRow from '@/components/PhoneRow.astro';
 import ClientStage from '@/components/ClientStage.astro';
 import ClientWords from '@/components/ClientWords.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
@@ -96,6 +99,17 @@ const schema = graph(
           </a>
         )}
       </p>
+      {!d.demo && (
+        <figure slot="aside" class="m-0">
+          <PhoneRow
+            phones={[
+              { src: visitEn, alt: '“Your first visit to our dental clinic”: a page of the clinic’s website on a phone, in English.' },
+              { src: visitGu, alt: 'The same page on a phone, in Gujarati.' },
+            ]}
+          />
+          <figcaption class="mt-3.5 text-[14.5px] leading-[1.5] text-panel-text-dim">What a new patient reads before the first visit</figcaption>
+        </figure>
+      )}
       {d.demo && (
         <Image
           slot="aside"

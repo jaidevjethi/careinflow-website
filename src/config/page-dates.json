@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "e8ce4c7e7879491b",
+    "hash": "70e7bdf32480d34c",
     "date": "2026-12-25"
   },
   "/about/": {
@@ -12,63 +12,63 @@
     "date": "2026-12-24"
   },
   "/areas/ahmedabad/": {
-    "hash": "b27af245e822865c",
-    "date": "2026-12-24"
+    "hash": "278c741520133ad9",
+    "date": "2026-12-25"
   },
   "/areas/anand/": {
-    "hash": "1aa387a217b93bcf",
-    "date": "2026-12-24"
+    "hash": "b93129e441d8f3b9",
+    "date": "2026-12-25"
   },
   "/areas/gandhinagar/": {
-    "hash": "65b9762520405378",
-    "date": "2026-12-24"
+    "hash": "e9d38fea2a424001",
+    "date": "2026-12-25"
   },
   "/areas/kalol/": {
-    "hash": "238eb0057e1368da",
-    "date": "2026-12-24"
+    "hash": "5b5e66fab7bf1394",
+    "date": "2026-12-25"
   },
   "/areas/mehsana/": {
     "hash": "dd5517e4a8f4a7d7",
     "date": "2026-12-24"
   },
   "/areas/palanpur/": {
-    "hash": "24586191065a2854",
-    "date": "2026-12-24"
+    "hash": "cc8e07456c84e13a",
+    "date": "2026-12-25"
   },
   "/areas/patan/": {
-    "hash": "b4ce384dcbd5f6f4",
-    "date": "2026-12-24"
+    "hash": "dbe210f72ed43af8",
+    "date": "2026-12-25"
   },
   "/areas/rajkot/": {
-    "hash": "92d6d53778643cfb",
-    "date": "2026-12-24"
+    "hash": "7382858bd9a065b8",
+    "date": "2026-12-25"
   },
   "/areas/siddhpur/": {
-    "hash": "ebea64ba11e519df",
-    "date": "2026-12-24"
+    "hash": "8ca08a3f3071eeae",
+    "date": "2026-12-25"
   },
   "/areas/surat/": {
-    "hash": "71fd8bbe3adec251",
-    "date": "2026-12-24"
+    "hash": "765cc69563fd7cef",
+    "date": "2026-12-25"
   },
   "/areas/unjha/": {
-    "hash": "85a8ca7cbfc7e5c0",
-    "date": "2026-12-24"
+    "hash": "0b005dba7d880855",
+    "date": "2026-12-25"
   },
   "/areas/vadodara/": {
-    "hash": "1a66e35542478662",
-    "date": "2026-12-24"
+    "hash": "f981a27a60b99a2a",
+    "date": "2026-12-25"
   },
   "/areas/visnagar/": {
-    "hash": "52564941bba6ced7",
-    "date": "2026-12-24"
+    "hash": "b85f2f431aaae28f",
+    "date": "2026-12-25"
   },
   "/contact/": {
-    "hash": "27e8118c796d3abd",
+    "hash": "84b9e480aad92046",
     "date": "2026-12-25"
   },
   "/faq/": {
-    "hash": "0f5a1025d7a4af16",
+    "hash": "7254278750a6d25d",
     "date": "2026-12-25"
   },
   "/international/": {
@@ -148,7 +148,7 @@
     "date": "2026-12-24"
   },
   "/services/": {
-    "hash": "3d612aa67a71548a",
+    "hash": "1404025f91ab4bee",
     "date": "2026-12-25"
   },
   "/services/google-business-profile/": {
@@ -156,11 +156,11 @@
     "date": "2026-12-24"
   },
   "/services/healthcare-content/": {
-    "hash": "34c249ab086def6b",
+    "hash": "f3bdb8f0000f7c69",
     "date": "2026-12-25"
   },
   "/services/healthcare-websites/": {
-    "hash": "d4fe98dceb21ecf0",
+    "hash": "97ba2cdfdd959782",
     "date": "2026-12-25"
   },
   "/services/local-seo/": {
@@ -180,20 +180,20 @@
     "date": "2026-12-24"
   },
   "/specialties/": {
-    "hash": "4928545f39fa1c21",
-    "date": "2026-12-24"
+    "hash": "eeac31f508caccff",
+    "date": "2026-12-25"
   },
   "/specialties/cardiology-clinics/": {
     "hash": "c6c034617f6c223e",
     "date": "2026-12-24"
   },
   "/specialties/dental-clinics/": {
-    "hash": "3f3e87c9dc49a02d",
+    "hash": "ea74caacd98fddd4",
     "date": "2026-12-25"
   },
   "/specialties/dermatology-clinics/": {
-    "hash": "14fb2fc28a08c671",
-    "date": "2026-12-24"
+    "hash": "d0ef384b8ea01f16",
+    "date": "2026-12-25"
   },
   "/specialties/diagnostic-centres/": {
     "hash": "b6c679cd72a365a2",
@@ -228,8 +228,8 @@
     "date": "2026-12-24"
   },
   "/specialties/physiotherapy-clinics/": {
-    "hash": "45205bc1a75cad82",
-    "date": "2026-12-24"
+    "hash": "284d28b48fc8b828",
+    "date": "2026-12-25"
   },
   "/website-ownership/": {
     "hash": "68ad01c4e6971ba1",
@@ -252,7 +252,7 @@
     "date": "2026-12-24"
   },
   "/work/pramukh-dental/": {
-    "hash": "8223c05ed3d5e244",
+    "hash": "26731f8b3bde1caa",
     "date": "2026-12-25"
   }
 }

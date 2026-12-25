@@ -3,8 +3,10 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHead from '@/components/SectionHead.astro';
+import Shelf from '@/components/Shelf.astro';
+import Sites from '@/components/Sites.astro';
 import PatientPhone from '@/components/PatientPhone.astro';
-import ClientStage from '@/components/ClientStage.astro';
+import ReelCompare from '@/components/ReelCompare.astro';
 import ClientWords from '@/components/ClientWords.astro';
 import CarouselReader from '@/components/CarouselReader.astro';
 import CityReviews from '@/components/CityReviews.astro';
@@ -12,9 +14,7 @@ import PriceTable from '@/components/PriceTable.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
 import founderPortrait from '@/assets/jaidev-jethi-portrait.webp';
-import heroDesk from '@/assets/work/pramukh-treatments-gu.webp';
-import heroPhone from '@/assets/work/pramukh-emergency-phone-gu.webp';
-import { OWN_POSTS, REVIEWS_CAROUSEL } from '@/config/content-work';
+import { REVIEWS_CAROUSEL } from '@/config/content-work';
 import { CONTENT_CLIENTS, WEBSITE_CLIENT } from '@/config/clients';
 import { COUNTED_ON, TOTAL_CLINICS } from '@/config/city-data';
 import { NMC, REACH, REBUILD } from '@/config/policy';
@@ -49,26 +49,30 @@ const schema = graph(
 );
 
 /*
- * THE PAGE, rebuilt 2026-12-23.
+ * THE PAGE, put in a new order on 2026-12-25.
  *
- * Nine claims, in the order a doctor would doubt them, each proven on the spot:
+ * Built on where eyes go. More than half of all looking is done on the first
+ * screen and three quarters on the first two (Nielsen Norman Group), so the first
+ * screen says what we make and shows it, and the second lets you open it. A
+ * predicted heatmap of the old page and of this one is in
+ * docs/private/homepage-2026-12-25.
  *
- *   we design what patients see      → the work itself, on the first screen
- *   four places they look            → the phone, one tab per service
- *   you can keep your domain         → what stays and what is new
- *   the work is real, in two languages → switch the live client site yourself
- *   we can explain things            → read six slides of our own
- *   we know the market               → our own count of clinics, city by city
- *   it is simple, and priced         → the steps beside the price list
- *   one named person does it         → who, and what stays yours
+ * The headline names three things. The pictures under it are those three things
+ * in the same order, and so is the rest of the page: websites, then reels and
+ * posts, then Google. Somebody who has read one line knows where they are.
+ *
+ *   what is this                     → one sentence, and each of its words shown
+ *   are the websites any good        → four to open: two languages, three looks
+ *   why would a patient care         → the phone, one question at a time
+ *   I have a website already         → what stays and what is new
+ *   what happens to my clip          → slide it: what we were sent, what we gave back
+ *   do they know my city on Google   → our own count of clinics
+ *   how does it go, what does it cost → the steps beside the price list
+ *   who does it                      → one named person, and what stays yours
  *   the questions that are left
  *
- * No generated photographs. Every picture here is work, a drawing that says it
- * is one, or the founder.
+ * No generated photographs of ours. The prototypes hold some, and say so.
  */
-
-/** The hero's third plate: a post written for hospitals, light enough to stand on midnight. */
-const heroPost = OWN_POSTS.find((p) => p.about.startsWith('OPD'))!;
 
 const steps = [
   { title: 'Send one message', text: 'What you need, in a line or two. No form, no call.' },
@@ -82,72 +86,61 @@ const otherTowns = ['Patan', 'Visnagar', 'Unjha', 'Kalol', 'Siddhpur'];
 ---
 
 <BaseLayout {title} {description} path="/" {schema}>
-  <!-- 1 · THE OFFER, AND THE WORK -->
-  <section class="home-hero panel-depth overflow-clip pt-10 sm:pt-16" aria-labelledby="hero-title">
+  <!-- 1 · WHAT THIS IS -->
+  <section class="home-hero panel-depth overflow-clip" aria-labelledby="hero-title">
     <div class="shell">
-      <h1 id="hero-title" class="max-w-[1180px] text-[clamp(42px,6.5vw,94px)] font-extrabold leading-[0.98] tracking-[-0.052em] text-balance text-surface">
-        We design what patients see before they visit you.
+      <h1 id="hero-title" class="font-extrabold leading-[1.03] tracking-[-0.05em] text-balance text-surface">
+        Website design, reels and Google profiles <span class="lg:block">for doctors, clinics and hospitals</span>
       </h1>
-      <div class="mt-7 grid gap-x-16 gap-y-7 sm:mt-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-        <p class="max-w-[660px] text-[18px] leading-[1.55] text-panel-text sm:text-[21px]">
-          Website design and development, reels and Google Business Profiles for
-          doctors, clinics and hospitals, in Gujarat and across India. In
-          English or Gujarati, with our prices published.
+      {/* On a computer the buttons stand on the left, where the eye comes back to after a headline. */}
+      <div class="hero-lead">
+        <p class="text-[17.5px] leading-[1.5] text-panel-text sm:text-[19px]">
+          We make what patients see before they visit you, in English or Gujarati,
+          for practices across Gujarat, India and abroad.
         </p>
-        <div class="flex flex-wrap gap-3">
-          <a href={href('/contact')} class="btn-accent px-6 py-4 text-[17px]">Get a written quote</a>
-          <a href="#work" class="btn-on-dark px-6 py-[15px] text-[17px]">See the work</a>
+        <div class="hero-ask">
+          <a href={href('/contact')} class="btn-accent px-4 py-4 text-[17px] min-[380px]:px-5 sm:px-6">Get a written quote</a>
+          <a href={whatsappFor('quote')} rel="noopener" class="btn-on-dark px-4 py-[15px] text-[17px] min-[380px]:px-5 sm:px-6">WhatsApp<span class="hidden lg:inline">&nbsp;97734 56668</span></a>
         </div>
       </div>
-    </div>
-
-    {/*
-      Three pieces of real work, standing on the edge of the section. From lg
-      they share one height and fill the shell; below it they are a row to
-      swipe, running off the right edge so it is plain there is more.
-    */}
-    <div class="shell mt-10 sm:mt-14">
-      <ul class="hero-work" tabindex="0" aria-label="Recent work">
-        <li>
-          <Image
-            src={heroDesk}
-            alt="The treatments page of Pramukh Multispeciality Dental Clinic’s website, in Gujarati, on a desktop screen."
-            widths={[480, 760, 900, 1100, 1400]}
-            sizes="(min-width: 1440px) 690px, (min-width: 1024px) 50vw, 420px"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </li>
-        <li>
-          <Image
-            src={heroPhone}
-            alt="The same clinic’s emergency page on a phone, in Gujarati, with call and WhatsApp buttons."
-            widths={[220, 330, 390, 440]}
-            sizes="220px"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </li>
-        <li>
-          <Image
-            src={heroPost.src}
-            alt={heroPost.alt}
-            widths={[220, 344, 390, 520, 690]}
-            sizes="(min-width: 1024px) 344px, 220px"
-            loading="eager"
-          />
-        </li>
-      </ul>
+      <Shelf />
     </div>
   </section>
   <div class="shell pt-4">
-    <p class="max-w-[900px] text-[15px] leading-[1.55] text-muted">
-      A dental clinic’s website, designed and built by CareInflow, shown in
-      Gujarati on a computer and a phone. Beside it, a post we made for hospitals.
+    <p class="max-w-[1000px] text-[15px] leading-[1.55] text-muted">
+      The website is a dental clinic’s in Mehsana, designed and built by CareInflow, in English and Gujarati.
+      The reel was one take on a phone, sent by a laboratory. The Google profile is a drawing.
     </p>
   </div>
 
-  <!-- 2 · WHAT WE DO, FROM THE PATIENT'S SIDE -->
+  <!-- 2 · THE WEBSITES -->
+  <section id="work" class="bg-surface" aria-labelledby="work-title">
+   <div class="section shell">
+    <div class="grid gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-end">
+      <SectionHead wide id="work-title" title="Websites that look like the clinic and speak like its patients." />
+      <p class="max-w-[520px] text-pretty text-[18px] leading-[1.6] text-body lg:pb-1">
+        One dental clinic’s website, in both its languages, and two prototypes.
+        Open any of them, or <a href={href(WEBSITE_CLIENT.caseStudy!)} class="prose-link">read how the first was made</a>.
+      </p>
+    </div>
+    <div class="mt-9 sm:mt-12"><Sites /></div>
+    <p class="mt-8 max-w-[860px] text-[15px] leading-[1.55] text-muted">
+      In the two prototypes the clinics and doctors are invented, and most of the photographs were made with AI.
+      The design, the words and the way they work are what you would get.
+    </p>
+    <ClientWords id="pramukh-dental" class="mt-14 sm:mt-20" />
+    <div class="mt-12 border-t border-line pt-8 sm:mt-16">
+      <h3 class="text-[22px] font-extrabold tracking-[-0.03em] text-ink">Website design by specialty</h3>
+      <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+        {specialties.map((s) => (
+          <li><a href={href(`/specialties/${s.id}`)} class="prose-link inline-flex min-h-[28px] items-center text-[17px]">{s.data.navLabel}</a></li>
+        ))}
+      </ul>
+    </div>
+   </div>
+  </section>
+
+  <!-- 3 · WHY IT MATTERS, FROM THE PATIENT'S SIDE -->
   <section class="section shell" aria-labelledby="phone-title">
     <SectionHead
       id="phone-title"
@@ -164,7 +157,7 @@ const otherTowns = ['Patan', 'Visnagar', 'Unjha', 'Kalol', 'Siddhpur'];
     </p>
   </section>
 
-  <!-- 3 · NEW WEBSITES, YOUR DOMAIN -->
+  <!-- 4 · NEW WEBSITES, YOUR DOMAIN -->
   <section class="bg-vivid text-ink" aria-labelledby="rebuild-title">
     <div class="section shell grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <div>
@@ -192,38 +185,44 @@ const otherTowns = ['Patan', 'Visnagar', 'Unjha', 'Kalol', 'Siddhpur'];
     </div>
   </section>
 
-  <!-- 4 · THE REAL WEBSITE -->
-  <section id="work" class="bg-surface" aria-labelledby="work-title">
+  <!-- 5 · REELS AND POSTS -->
+  <section class="band-panel overflow-clip" aria-labelledby="content-title">
     <div class="section shell">
-      <div class="grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
-        <SectionHead id="work-title" title="One website, two languages, sixteen treatments." />
-        <div class="lg:pb-1">
-          <p class="max-w-[560px] text-[18px] leading-[1.6] text-body">
-            {WEBSITE_CLIENT.name} in {WEBSITE_CLIENT.place} needed a site for the patient who
-            has not chosen a dentist yet. Each treatment has its own page, and every
-            page exists in both languages. Switch it and see.
+      {/* What we were sent and what we gave back, one over the other: it answers
+          "what do I have to do?" and "what do I get?" in one look. */}
+      <div class="grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,330px)] lg:gap-y-12">
+        <div class="lg:self-end">
+          <SectionHead
+            dark
+            wide
+            id="content-title"
+            title="You film it on your phone. We turn it into a reel."
+            lede="We plan the month with you and show you what to film. It comes back edited, with captions in Gujarati or English, a cover and the text to post."
+          />
+          <p class="mt-5 max-w-[620px] text-[18px] leading-[1.6] text-panel-text">
+            {rupees(PRICE_TOKENS.reel)} a reel, or reels and posts from {rupees(PRICE_TOKENS.contentStarter)} a month.
+            We can post them for you too, for a separate fee.
           </p>
-          <p class="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
-            <a href={href(WEBSITE_CLIENT.caseStudy!)} class="prose-link text-[17px]">Read how it was made <span class="go" aria-hidden="true">→</span></a>
-            <a href={WEBSITE_CLIENT.url} rel="noopener" class="prose-link text-[17px]">Open the live site <span class="go" aria-hidden="true">→</span></a>
+          <p class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
+            <a href={href('/services/healthcare-content')} class="link-accent text-[17px]">Reels and posts for your practice <span class="go" aria-hidden="true">→</span></a>
+            <a href={href('/work#content')} class="link-accent text-[17px]">Watch more reels <span class="go" aria-hidden="true">→</span></a>
+          </p>
+        </div>
+        <div class="lg:row-span-2 lg:self-center"><ReelCompare /></div>
+        <div>
+          <ClientWords id="akshar" dark small class="max-w-[620px]" />
+          <p class="mt-5 max-w-[620px] text-[16px] leading-[1.6] text-panel-text">
+            We make content for {CONTENT_CLIENTS.map((c, i) => (
+              <Fragment>{i > 0 && ' and '}<a href={c.url} rel="noopener" class="link-accent">{c.name}</a></Fragment>
+            ))}, both in Mehsana.
           </p>
         </div>
       </div>
-      <ClientStage class="mt-10" />
-      <ClientWords id="pramukh-dental" class="mt-14 sm:mt-20" />
-    </div>
-  </section>
 
-  <!-- 5 · THE CONTENT, READABLE -->
-  <section class="band-panel overflow-clip" aria-labelledby="content-title">
-    <div class="section shell">
-      <SectionHead
-        dark
-        wide
-        id="content-title"
-        title="Read how we explain things."
-        lede={`We counted ${TOTAL_CLINICS} clinics on Google in eight cities of Gujarat and turned the result into a carousel. Here are its first six slides.`}
-      />
+      <h3 class="mt-20 max-w-[900px] text-[clamp(26px,3vw,40px)] font-extrabold leading-[1.08] tracking-[-0.042em] text-balance text-surface sm:mt-24">Read how we explain things.</h3>
+      <p class="mt-4 max-w-[640px] text-[18px] leading-[1.6] text-panel-text">
+        We counted {TOTAL_CLINICS} clinics on Google in eight cities of Gujarat and turned the result into a carousel. Here are its first six slides.
+      </p>
       <div class="mt-8">
         <CarouselReader slides={REVIEWS_CAROUSEL.slice(0, 6)} label="Six slides about Google reviews" />
       </div>
@@ -239,38 +238,32 @@ const otherTowns = ['Patan', 'Visnagar', 'Unjha', 'Kalol', 'Siddhpur'];
           <p class="mt-5"><a href={href(NMC.guide)} class="text-[17px] font-bold underline underline-offset-4">Twenty things a doctor can publish</a></p>
         </div>
       </div>
-      <div class="mt-10 grid gap-x-16 gap-y-6 lg:grid-cols-2">
-        <p class="max-w-[600px] text-[17px] leading-[1.6] text-panel-text">
-          We also make content for {CONTENT_CLIENTS.map((c, i) => (
-            <Fragment>{i > 0 && ' and '}<a href={c.url} rel="noopener" class="link-accent">{c.name}</a></Fragment>
-          ))}, both in Mehsana. You can watch one of the reels here, beside the clip it was made from.
-        </p>
-        <p class="flex flex-wrap items-center gap-x-7 gap-y-2 lg:justify-end">
-          <a href={href('/services/healthcare-content')} class="link-accent text-[17px]">Reels and posts for your practice <span class="go" aria-hidden="true">→</span></a>
-          <a href={href('/services/reel-editing')} class="link-accent text-[17px]">Watch the reel <span class="go" aria-hidden="true">→</span></a>
-        </p>
-      </div>
-      <ClientWords id="akshar" dark class="mt-14 sm:mt-16" />
     </div>
   </section>
 
-  <!-- 6 · THE MARKET, COUNTED -->
+  <!-- 6 · GOOGLE, CITY BY CITY -->
   <section class="bg-surface" aria-labelledby="cities-title">
     <div class="section shell grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div>
         <SectionHead
           id="cities-title"
-          title="Across Gujarat, the usual clinic has 4.9 stars."
+          title="On Google, the usual clinic in Gujarat has 4.9 stars."
           lede="So stars no longer tell a patient much. The number of reviews differs from city to city, and so does the work needed to stand out."
         />
-        <p class="mt-6 max-w-[520px] text-[17px] leading-[1.6] text-body">
-          We design websites for clinics in all of these cities. {REACH.how} Choose
-          yours to see what we would do first there, or <a href={href('/resources/google-reviews-of-clinics-in-gujarat')} class="prose-link">read the whole count</a>.
+        <p class="mt-5 max-w-[520px] text-[17px] leading-[1.6] text-body">
+          We put right what a patient reads there: the category, the timings, the phone number,
+          the services and the photographs. {rupees(PRICE_TOKENS.gbpRebuild)} once, for any clinic, whoever built its website.
         </p>
-        <p class="mt-4 max-w-[520px] text-[17px] leading-[1.6] text-body">
-          There are pages for {otherTowns.map((t, i) => (
+        <p class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2">
+          <a href={href('/services/google-business-profile')} class="prose-link text-[17px]">Google Business Profile optimization <span class="go" aria-hidden="true">→</span></a>
+          <a href={href('/resources/google-listing-check')} class="prose-link text-[17px]">Check yours in two minutes <span class="go" aria-hidden="true">→</span></a>
+        </p>
+        <p class="mt-7 max-w-[520px] border-t border-line pt-6 text-[17px] leading-[1.6] text-body">
+          {REACH.how} Press your city to see what we would do first there,
+          or <a href={href('/resources/google-reviews-of-clinics-in-gujarat')} class="prose-link">read the whole count</a>.
+          <span class="hidden sm:inline">There are pages for {otherTowns.map((t, i) => (
             <Fragment>{i > 0 && (i === otherTowns.length - 1 ? ' and ' : ', ')}<a href={href(`/areas/${t.toLowerCase()}`)} class="prose-link">{t}</a></Fragment>
-          ))} too, and for <a href={href('/international')} class="prose-link">practices outside India</a>.
+          ))} too, and for <a href={href('/international')} class="prose-link">practices outside India</a>.</span>
         </p>
       </div>
       <CityReviews />
@@ -358,111 +351,46 @@ const otherTowns = ['Patan', 'Visnagar', 'Unjha', 'Kalol', 'Siddhpur'];
     <FaqSection {faqs} title="What practices ask first" />
   </div>
 
-  <section class="shell" aria-labelledby="specialty-title">
-    <div class="border-t border-line pt-10">
-      <h2 id="specialty-title" class="text-[22px] font-extrabold tracking-[-0.03em] text-ink">Website design by specialty</h2>
-      <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-1">
-        {specialties.map((s) => (
-          <li><a href={href(`/specialties/${s.id}`)} class="prose-link inline-flex min-h-[28px] items-center text-[17px]">{s.data.navLabel}</a></li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
   <CtaPanel nextStep={{ label: 'Or ask for a free review first', href: '/contact#review' }} />
 </BaseLayout>
 
 <style>
-  /*
-   * A laptop's window is wide and low. At full size the headline pushed the
-   * clinic's photographs just below the edge, and the first screen showed the
-   * empty top of a web page.
-   */
-  @media (min-width: 64rem) and (max-height: 820px) {
-    .home-hero {
-      padding-top: 38px;
-    }
-    .home-hero h1 {
-      max-width: 1240px;
-      font-size: clamp(42px, 4.7vw, 70px);
-    }
-    .home-hero h1 + div {
-      margin-top: 18px;
-    }
-    .home-hero > .shell + .shell {
-      margin-top: 28px;
-    }
+  .home-hero {
+    padding-top: 32px;
   }
-  .hero-work {
+  .home-hero h1 {
+    font-size: clamp(34px, 6.4vw, 54px);
+  }
+  .hero-lead {
+    display: grid;
+    gap: 20px;
+    margin: 16px 0 26px;
+  }
+  .hero-lead p {
+    max-width: 600px;
+  }
+  .hero-ask {
     display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    margin-inline: -20px;
-    padding-inline: 20px;
-  }
-  .hero-work::-webkit-scrollbar {
-    display: none;
-  }
-  .hero-work li {
-    flex: none;
-    height: 262px;
-    scroll-snap-align: start;
-    scroll-margin-inline: 20px;
-  }
-  .hero-work li :global(img) {
-    display: block;
-    width: auto;
-    max-width: none;
-    height: 100%;
-    border-radius: 12px 12px 0 0;
-    object-fit: cover;
-    object-position: top;
-    background: var(--color-surface);
-  }
-  .hero-work li:nth-child(2) :global(img) {
-    aspect-ratio: 4 / 5;
-  }
-  /* On a phone the phone comes first: it is the picture that reads at a glance. */
-  .hero-work li:nth-child(2) {
-    order: -1;
-  }
-  .hero-work li:nth-child(3) {
-    order: -1;
-  }
-  .hero-work:focus-visible {
-    outline-offset: -4px;
-  }
-  @media (min-width: 40rem) {
-    .hero-work {
-      margin-inline: -40px;
-      padding-inline: 40px;
-    }
-    .hero-work li {
-      height: 340px;
-    }
+    flex-wrap: wrap;
+    gap: 10px;
   }
   @media (min-width: 64rem) {
-    .hero-work {
-      display: grid;
-      grid-template-columns: minmax(0, 690fr) minmax(0, 218fr) minmax(0, 344fr);
-      gap: 14px;
-      overflow: visible;
-      margin-inline: 0;
-      padding-inline: 0;
-      /* One height for all three, from the widest one's own shape. */
-      aspect-ratio: 1280 / 431;
+    .home-hero {
+      padding-top: clamp(24px, 5svh, 52px);
     }
-    .hero-work li,
-    .hero-work li:nth-child(n) {
-      order: 0;
-      height: 100%;
+    .home-hero h1 {
+      font-size: clamp(44px, 4.72vw, 68px);
     }
-    .hero-work li :global(img),
-    .hero-work li:nth-child(n) :global(img) {
-      width: 100%;
-      aspect-ratio: auto;
+    .hero-lead {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 32px;
+      margin: 24px 0 34px;
+    }
+    .hero-ask {
+      flex: none;
     }
   }
 </style>

@@ -8,51 +8,66 @@
  * Never a generated photograph.
  */
 import { Image } from 'astro:assets';
-import deskEn from '@/assets/work/pramukh-treatments-en.webp';
-import phoneGu from '@/assets/work/pramukh-emergency-phone-gu.webp';
+import deskEn from '@/assets/work/pramukh-treatments-desk-en.webp';
+import phoneGu from '@/assets/work/pramukh-treatments-long-phone-gu.webp';
+import visitEn from '@/assets/work/pramukh-visit-desk-en.webp';
+import SiteArt from '@/components/SiteArt.astro';
+import ReelTile from '@/components/ReelTile.astro';
+import ListingDrawing from '@/components/ListingDrawing.astro';
 import RebuildArt from '@/components/RebuildArt.astro';
 import ReelCompare from '@/components/ReelCompare.astro';
 import GoogleVisual from '@/components/visuals/GoogleVisual.astro';
 import CareVisual from '@/components/visuals/CareVisual.astro';
 import { OWN_POSTS, REVIEWS_CAROUSEL } from '@/config/content-work';
+import { REELS } from '@/config/reels';
 import { WEBSITE_CLIENT } from '@/config/clients';
 import { href } from '@/lib/url';
 
 interface Props {
+  /** A service, or 'all' for the page that lists them. */
   slug: string;
 }
 const { slug } = Astro.props;
 
 const CAPTIONS: Record<string, string> = {
+  all: 'A dental clinic’s website and a laboratory’s reel, both made here. The Google profile is a drawing.',
   'healthcare-websites': 'A website we built for a dental clinic, live in English and Gujarati.',
   'website-rebuild': 'A drawing: the old site, the new one, and the same address',
-  'healthcare-content': 'From our own Instagram: Gujarati, English and Hindi',
+  'healthcare-content': 'A reel for a laboratory in Mehsana, and two posts from our own Instagram',
   'reel-editing': 'One take on a phone, for a laboratory in Mehsana. Slide across it, or press the speaker to hear it.',
   'google-business-profile': 'A drawing of a complete listing, in Gujarati',
   'local-seo': 'From our own count of clinics on Google, October 2026',
   'website-care': 'A drawing of a month’s changes to a clinic website',
 };
 
-const fan = ['Gujarati', 'English', 'Hindi'].map((l) => OWN_POSTS.find((p) => p.language === l)!);
+const pair = ['Gujarati', 'English'].map((l) => OWN_POSTS.find((p) => p.language === l)!);
 const chart = REVIEWS_CAROUSEL[3]!;
 ---
 
 <figure class="m-0">
-  {slug === 'healthcare-websites' && (
-    <div class="relative pb-[12%] pr-[11%]">
-      <Image src={deskEn} alt="The treatments page of a dental clinic’s website, in English, on a desktop screen." widths={[400, 640, 900]} sizes="(min-width: 1024px) 445px, 82vw" loading="eager" fetchpriority="high" class="block h-auto w-full rounded-lg" />
-      <Image src={phoneGu} alt="The same website’s emergency page on a phone, in Gujarati." widths={[160, 280, 400]} sizes="(min-width: 1024px) 150px, 28vw" loading="eager" class="absolute bottom-0 right-0 h-auto w-[31%] rounded-[18px] border-[5px] border-ink" />
+  {slug === 'all' && (
+    <div class="three">
+      <div class="three-site"><Image src={visitEn} alt="“Your first visit to our dental clinic”: a page of the website we built for a dental clinic in Mehsana." widths={[400, 640, 1000]} sizes="(min-width: 1024px) 500px, 92vw" quality={76} loading="eager" fetchpriority="high" class="block h-auto w-full" /></div>
+      <div class="three-reel"><ReelTile reel={REELS.doctor} sizes="(min-width: 1024px) 200px, 38vw" /></div>
+      <div class="three-google"><ListingDrawing /></div>
     </div>
+  )}
+  {slug === 'healthcare-websites' && (
+    <SiteArt
+      desk={{ src: deskEn, alt: 'The treatments page of a dental clinic’s website, in English, on a computer.' }}
+      phone={{ src: phoneGu, alt: 'The same page on a phone, in Gujarati.' }}
+    />
   )}
   {slug === 'website-rebuild' && <RebuildArt />}
   {slug === 'healthcare-content' && (
-    <ul class="grid grid-cols-3 gap-2.5 sm:gap-3">
-      {fan.map((p, i) => (
-        <li class:list={[i === 1 && 'pt-[14%]', i === 2 && 'pt-[4%]']}>
-          <Image src={p.src} alt={p.alt} widths={[160, 320, 480]} sizes="(min-width: 1024px) 160px, 30vw" loading="eager" fetchpriority={i === 0 ? 'high' : undefined} class="block h-auto w-full rounded-lg" />
-        </li>
-      ))}
-    </ul>
+    <div class="content-art">
+      <ReelTile reel={REELS.doctor} sizes="(min-width: 1024px) 280px, 52vw" class="rounded-xl" />
+      <div class="grid content-between gap-3">
+        {pair.map((p) => (
+          <Image src={p.src} alt={p.alt} widths={[200, 320, 480]} sizes="(min-width: 1024px) 205px, 38vw" loading="eager" class="block h-auto w-full rounded-xl" />
+        ))}
+      </div>
+    </div>
   )}
   {slug === 'reel-editing' && <ReelCompare />}
   {slug === 'google-business-profile' && <GoogleVisual />}
@@ -70,3 +85,32 @@ const chart = REVIEWS_CAROUSEL[3]!;
     )}
   </figcaption>
 </figure>
+
+<style>
+  /* The three kinds of work, in the order the headline names them. */
+  .three {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 12px;
+  }
+  .three > div {
+    min-height: 0;
+    overflow: clip;
+    border-radius: 12px;
+  }
+  .three-site {
+    grid-column: 1 / -1;
+    aspect-ratio: 500 / 262;
+    background: var(--color-surface);
+  }
+  .three-reel,
+  .three-google {
+    height: 246px;
+  }
+  /* One reel, and two posts that together are as tall as it is. */
+  .content-art {
+    display: grid;
+    grid-template-columns: minmax(0, 56fr) minmax(0, 39.4fr);
+    gap: 12px;
+  }
+</style>

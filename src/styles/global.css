@@ -867,6 +867,40 @@
   }
 
   /*
+   * The phone bar waits for the hero's own buttons to scroll away. Both at once
+   * put four buttons on the first screen and covered the picture under them
+   * (2026-12-25). Browsers without view timelines show the bar from the start.
+   */
+  @supports (animation-timeline: view()) and (timeline-scope: --hero-ask) {
+    @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+      body:has(.hero-ask) {
+        timeline-scope: --hero-ask;
+      }
+      .hero-ask {
+        view-timeline: --hero-ask block;
+      }
+      body:has(.hero-ask) .phone-bar {
+        animation: bar-in linear both;
+        animation-timeline: --hero-ask;
+        animation-range: exit 0% exit 90%;
+      }
+    }
+  }
+  @keyframes bar-in {
+    from {
+      visibility: hidden;
+      translate: 0 100%;
+    }
+    1% {
+      visibility: visible;
+    }
+    to {
+      visibility: visible;
+      translate: none;
+    }
+  }
+
+  /*
    * The two header menus open and close, rather than appearing and vanishing.
    * In with the entrance rise (240ms, from 8px below); out faster (160ms, 4px
    * down), because something leaving should get out of the way.

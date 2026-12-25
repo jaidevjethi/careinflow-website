@@ -1,8 +1,9 @@
 ---
 /**
  * What a specialty page opens on. Where we have made something for that kind of
- * practice, that: a post for hospitals, for physiotherapists, for laboratories,
- * and a client's emergency page for dentists.
+ * practice, that: a client's website for dentists, in both its languages, a
+ * prototype for physiotherapists and for skin clinics, a post for hospitals and
+ * for laboratories.
  *
  * Everywhere else, the searches themselves. Press one and it is typed, and under
  * it stands what answers it: a page on the website, or the Google listing when
@@ -10,11 +11,17 @@
  * nothing until 2026-12-24. They go through themselves until somebody chooses.
  */
 import { Image } from 'astro:assets';
-import emergency from '@/assets/work/pramukh-emergency-phone-gu.webp';
+import emergencyEn from '@/assets/work/pramukh-emergency-phone-en.webp';
+import emergencyGu from '@/assets/work/pramukh-emergency-phone-gu.webp';
+import gatiDesk from '@/assets/work/gati-long-desk.webp';
+import gatiPhone from '@/assets/work/gati-top-phone.webp';
+import skinDesk from '@/assets/work/lavanya-long-desk.webp';
+import skinPhone from '@/assets/work/lavanya-top-phone.webp';
 import opd from '@/assets/content/opd-timetable-en.webp';
-import physio from '@/assets/content/physio-questions-hi.webp';
 import lab from '@/assets/content/lab-questions-hi.webp';
 import AutoButton from '@/components/AutoButton.astro';
+import PhoneRow from '@/components/PhoneRow.astro';
+import SiteArt from '@/components/SiteArt.astro';
 
 interface Props {
   id: string;
@@ -35,10 +42,24 @@ const answers = searches.map((search, i) => {
 
 const POSTS: Record<string, { src: ImageMetadata; alt: string; caption: string }> = {
   'multi-specialty-hospitals': { src: opd, alt: 'A post titled “Is the skin specialist in today? Your website should answer first”, with a drawn OPD timetable for four departments.', caption: 'A post we made for hospitals' },
-  'physiotherapy-clinics': { src: physio, alt: 'A post in Hindi: patients have five questions in mind before they book an appointment.', caption: 'A post we made for physiotherapists, in Hindi' },
   'diagnostic-centres': { src: lab, alt: 'A post in Hindi about the four questions a laboratory’s reception answers all day, with a drawn page answering them for a thyroid test.', caption: 'A post we made for laboratories, in Hindi' },
 };
 const post = POSTS[id];
+
+const MADE_WITH_AI = 'The clinic is invented, and most of the photographs were made with AI.';
+const PROTOTYPES: Record<string, { desk: { src: ImageMetadata; alt: string }; phone: { src: ImageMetadata; alt: string }; caption: string }> = {
+  'physiotherapy-clinics': {
+    desk: { src: gatiDesk, alt: 'The home page of our physiotherapy prototype on a computer, white and pale green: “Stop living with pain”.' },
+    phone: { src: gatiPhone, alt: 'The same prototype on a phone.' },
+    caption: `Our physiotherapy prototype. ${MADE_WITH_AI}`,
+  },
+  'dermatology-clinics': {
+    desk: { src: skinDesk, alt: 'The home page of our skin clinic prototype on a computer, dark brown: “Clear answers for your skin”.' },
+    phone: { src: skinPhone, alt: 'The same prototype on a phone.' },
+    caption: `Our skin clinic prototype. ${MADE_WITH_AI}`,
+  },
+};
+const prototype = PROTOTYPES[id];
 ---
 
 {post ? (
@@ -46,12 +67,20 @@ const post = POSTS[id];
     <Image src={post.src} alt={post.alt} widths={[340, 520, 780]} sizes="(min-width: 1024px) 390px, 88vw" loading="eager" fetchpriority="high" class="mx-auto block h-auto w-full max-w-[390px] rounded-xl" />
     <figcaption class="mx-auto mt-3 max-w-[390px] text-[14.5px] leading-[1.5] text-panel-text-dim">{post.caption}</figcaption>
   </figure>
+) : prototype ? (
+  <figure class="m-0">
+    <SiteArt desk={prototype.desk} phone={prototype.phone} />
+    <figcaption class="mt-3.5 text-[14.5px] leading-[1.5] text-panel-text-dim">{prototype.caption}</figcaption>
+  </figure>
 ) : id === 'dental-clinics' ? (
   <figure class="m-0">
-    <div class="mx-auto h-[500px] w-full max-w-[290px] overflow-hidden rounded-t-[30px]">
-      <Image src={emergency} alt="The emergency page of a dental clinic’s website on a phone, in Gujarati, with call and WhatsApp buttons." widths={[290, 440, 580]} sizes="290px" loading="eager" fetchpriority="high" class="block h-auto w-full" />
-    </div>
-    <figcaption class="mx-auto mt-3 max-w-[290px] text-[14.5px] leading-[1.5] text-panel-text-dim">The emergency page of a real clinic’s website, in Gujarati</figcaption>
+    <PhoneRow
+      phones={[
+        { src: emergencyEn, alt: 'The emergency page of a dental clinic’s website on a phone, in English, with call and WhatsApp buttons.' },
+        { src: emergencyGu, alt: 'The same emergency page on a phone, in Gujarati.' },
+      ]}
+    />
+    <figcaption class="mt-3.5 text-[14.5px] leading-[1.5] text-panel-text-dim">The emergency page of a clinic’s live website, in both its languages</figcaption>
   </figure>
 ) : (
   <fieldset class="asks" data-asks>

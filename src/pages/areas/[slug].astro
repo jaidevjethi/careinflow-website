@@ -137,9 +137,9 @@ const schema = graph(
 
 <BaseLayout {title} {description} {path} {schema}>
   <PageHero breadcrumb={{ label: 'All cities', href: href('/areas') }} title={data.title} lede={data.summary}>
-    <div class="mt-8 flex flex-wrap items-center gap-3">
-      <a href={askHere} rel="noopener" class="btn-whatsapp px-6 py-4 text-[17px]">Ask on WhatsApp</a>
-      <a href="#offer" class="btn-on-dark px-6 py-[15px] text-[17px]">From {rupees(PRICE_TOKENS.buildPractice)}</a>
+    <div class="hero-ask mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
+      <a href={askHere} rel="noopener" class="btn-whatsapp px-5 sm:px-6 py-4 text-[17px]">Ask on WhatsApp</a>
+      <a href="#offer" class="btn-on-dark px-5 sm:px-6 py-[15px] text-[17px]">From {rupees(PRICE_TOKENS.buildPractice)}</a>
     </div>
     <p class="mt-4 text-[15px] leading-[1.5] text-panel-text-dim">Opens WhatsApp with a message you can edit. No call needed.</p>
     {count && (

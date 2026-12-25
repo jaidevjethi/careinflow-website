@@ -47,7 +47,9 @@ The old files are still in `src/assets/editorial` and `src/assets/mockups`.
 
 Open the live page in Chrome, accept nothing, wait for the fonts, and capture at 1440 by 900 at
 twice the density for a computer, 390 by 844 at three times for a phone. In both languages where
-the page has two. Look for a patient, a name or an old price before you keep it. Save as WebP at
+the page has two. For a picture that is drawn small, capture at 1200 wide instead of 1440: the words
+stay readable. Show both languages next to each other rather than behind a switch: hardly anybody
+presses one. Look for a patient, a name or an old price before you keep it. Save as WebP at
 quality 80, 1920px wide or 780, in `src/assets/work/<client>-<page>-<phone?>-<lang>.webp`.
 
 ## In a page

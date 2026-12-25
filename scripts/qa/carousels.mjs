@@ -92,7 +92,7 @@ await Promise.all([
     ok('without scripts the slides are there and can be scrolled', await p.eval(`[...document.querySelectorAll('[data-deck]')].every(d=>d.querySelectorAll('li img[alt]').length>=7&&d.querySelector('[data-deck-bar]').hidden&&d.querySelector('[data-deck-track]').scrollWidth>d.querySelector('[data-deck-track]').clientWidth*5)`)); await p.close();
   })(),
   (async () => { // the row on the home page
-    const p = await b.page(); const films = counted(p); await p.size(1440, 900); await p.goto(H + '/', { settle: 600 }); ok('home: no film is fetched before the row is seen', films.length === 0, films);
+    const p = await b.page(); const films = counted(p); await p.size(1440, 900); await p.goto(H + '/', { settle: 600 }); ok('home: no slide’s film is fetched before the row is seen', films.every((f) => f.startsWith('doctor-tile')), films); // the reel in the hero is on the screen from the start
     const now = `(()=>{const l=[...document.querySelectorAll('[data-carousel-row] li')];const v=[...document.querySelectorAll('[data-carousel-row] video')];return{which:l.findIndex(x=>x.querySelector('video'))+1,films:v.length,playing:v.filter(x=>!x.paused).length}})()`;
     await show(p, '[data-carousel]'); ok('home: the first slide of the row moves, alone', await until(p, `(n=>n.which===1&&n.films===1&&n.playing===1)(${now})`), await p.eval(now));
     let two = false; const t0 = Date.now(); let on = false; while (Date.now() - t0 < 9000) { const n = await p.eval(now); if (n.films > 1) two = true; if (n.which === 2 && n.playing) { on = true; break; } await sleep(80); } ok('home: when it is done the next one begins', on); ok('home: never two at once', !two);
