@@ -69,6 +69,14 @@ study of nearby practices and a page plan are paid work.
 Brief, quote, words, approvals: on WhatsApp or email. A call is welcome and never
 required.
 
+### Content, since 2026-12-25
+
+A plan for each month and simple filming guidance are inside every content package:
+topics, the right format for each, what to film and how. The doctor or the team
+records it. Posting is an extra with a separate fee, quoted in writing, once the
+client gives access through Meta's own settings. We do not film in other cities at
+present. Replying to comments and running ads are not offered.
+
 ## 6. Where we work
 
 One studio, in Mehsana. Gujarat first, then the rest of India, then abroad. Rupee

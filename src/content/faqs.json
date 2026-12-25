@@ -52,7 +52,7 @@
   {
     "id": "only-content",
     "question": "Can we get only reels and posts?",
-    "answer": "Yes. A single reel is {{reel}} and monthly packages start at {{contentStarter}}. You record on your phone; we do the editing, captions, cover and text. You do not need a website from us. We do not post on your account or run ads.",
+    "answer": "Yes. A single reel is {{reel}} and monthly packages start at {{contentStarter}}. We plan the month with you and show you what to film. You record on your phone, and we do the editing, captions, cover and text. We can post for you for a separate fee. We do not run ads. You do not need a website from us.",
     "pages": [
       "home",
       "faq",

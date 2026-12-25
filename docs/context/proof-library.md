@@ -35,7 +35,7 @@ for another.
 | Name on the printed flyer | Pramukh Multi-Speciality Dental Clinic | Akshar Wellness | Sadbhav Neurodiagnostic and Physiotherapy Clinic |
 | Testimonial | Public, on Google, from Dr. Chinmay Patel. Quoted on the site on the owner's instruction (2026-12-24) | Public, on Google, from Akshar Laboratory. Quoted on the site on the owner's instruction (2026-12-24) | None. Ask |
 | Screenshots of the work | Website screenshots in the case study. One reel excerpt, listed below: yes (owner, 2026-12-24) | One reel excerpt, listed below: yes (owner, 2026-12-24). Anything else: ask first | None on the site. Ask first |
-| Numbers | Build facts only: 12 treatment pages, English + Gujarati. No speed figure until it is measured again | None recorded yet | None recorded yet |
+| Numbers | Build facts only: 16 treatment pages and 33 pages in each language, English + Gujarati (counted 2026-12-25). No speed figure until it is measured again | None recorded yet | None recorded yet |
 
 Name and link permission for Akshar Wellness and Sadbhav comes from the owner,
 who placed them on the site as real clients for social-media work. Nothing

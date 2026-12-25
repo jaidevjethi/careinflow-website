@@ -179,7 +179,7 @@ ${REVIEW.name}, in ${REVIEW.time}. It covers: ${REVIEW.covers.map((c) => c.charA
 
 ${clientLine}.
 
-- ${WEBSITE_CLIENT.name}, ${WEBSITE_CLIENT.place}: a live website with twelve treatment pages, each in English and Gujarati, and an emergency page. Case study: ${url(`${WEBSITE_CLIENT.caseStudy}/`)}.
+- ${WEBSITE_CLIENT.name}, ${WEBSITE_CLIENT.place}: a live website with sixteen treatment pages, emergencies included, each in English and Gujarati. Case study: ${url(`${WEBSITE_CLIENT.caseStudy}/`)}.
 - ${CONTENT_CLIENTS.map((c) => c.name).join(' and ')} are content clients. Most of their work is on their own Instagram.
 - To see the work: [websites, reels, moving carousels and posts on one page](${url('/work/')}), and [a raw phone clip beside the finished reel](${url('/services/reel-editing/')}).
 

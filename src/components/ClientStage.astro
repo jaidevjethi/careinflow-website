@@ -11,9 +11,10 @@
  * fetched: the first press left the frame empty for 0.2 seconds on wifi and 0.8
  * on a weak signal (measured 2026-12-24).
  *
- * The pages shown are the treatments list and the emergency page. Neither
- * shows the doctor or a patient (docs/context/proof-library.md): the list is
- * cut above its third row, where faces begin.
+ * The pages shown are the treatments list and the emergency page, photographed
+ * again on 2026-12-25 after the clinic's redesign. No patient is shown: the
+ * people in the treatment pictures are illustrations, and the clinic's own
+ * website says so at the foot of every page.
  */
 import ScrollShot from '@/components/ScrollShot.astro';
 import deskEn from '@/assets/work/pramukh-long-desk-en.webp';
@@ -30,7 +31,7 @@ const views = [
   {
     id: 'en',
     label: 'English',
-    desk: { src: deskEn, alt: 'The clinic’s treatments page in English, with photographs and a short description of each treatment.' },
+    desk: { src: deskEn, alt: 'The clinic’s treatments page in English, with a picture and a short description of each treatment.' },
     phone: { src: phoneEn, alt: 'The emergency page on a phone in English, with what to do, a number to call and a WhatsApp button.' },
   },
   {

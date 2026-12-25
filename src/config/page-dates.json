@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "812c650a02c3f2ea",
-    "date": "2026-12-24"
+    "hash": "e8ce4c7e7879491b",
+    "date": "2026-12-25"
   },
   "/about/": {
     "hash": "40f558e3558f9bd7",
@@ -64,28 +64,28 @@
     "date": "2026-12-24"
   },
   "/contact/": {
-    "hash": "46d8b5c9db4b76ee",
-    "date": "2026-12-24"
+    "hash": "27e8118c796d3abd",
+    "date": "2026-12-25"
   },
   "/faq/": {
-    "hash": "14d169ccd3fb027b",
-    "date": "2026-12-24"
+    "hash": "0f5a1025d7a4af16",
+    "date": "2026-12-25"
   },
   "/international/": {
     "hash": "b2e1e1a2d451972a",
     "date": "2026-12-24"
   },
   "/pricing/": {
-    "hash": "49d2a61a49598f89",
-    "date": "2026-12-24"
+    "hash": "3b2c86d8ddfd53ee",
+    "date": "2026-12-25"
   },
   "/privacy/": {
     "hash": "bb77fa2cc3fe5ed8",
     "date": "2026-12-23"
   },
   "/process/": {
-    "hash": "217ee1648887ec90",
-    "date": "2026-12-23"
+    "hash": "d17ce0cb41610cf0",
+    "date": "2026-12-25"
   },
   "/resources/": {
     "hash": "41566c32e761340c",
@@ -136,8 +136,8 @@
     "date": "2026-12-24"
   },
   "/resources/social-media-for-doctors/": {
-    "hash": "2624c4fba2444f78",
-    "date": "2026-12-24"
+    "hash": "a74817758f002eb8",
+    "date": "2026-12-25"
   },
   "/resources/website-speed-and-patient-trust/": {
     "hash": "76bcc8cad48cdce6",
@@ -148,28 +148,28 @@
     "date": "2026-12-24"
   },
   "/services/": {
-    "hash": "284d5153c77a9599",
-    "date": "2026-12-24"
+    "hash": "3d612aa67a71548a",
+    "date": "2026-12-25"
   },
   "/services/google-business-profile/": {
     "hash": "64814f06ca95e26e",
     "date": "2026-12-24"
   },
   "/services/healthcare-content/": {
-    "hash": "b8e38cea078b73bc",
-    "date": "2026-12-24"
+    "hash": "34c249ab086def6b",
+    "date": "2026-12-25"
   },
   "/services/healthcare-websites/": {
-    "hash": "889b1038a2eea434",
-    "date": "2026-12-24"
+    "hash": "d4fe98dceb21ecf0",
+    "date": "2026-12-25"
   },
   "/services/local-seo/": {
     "hash": "3a8e05d24508128d",
     "date": "2026-12-24"
   },
   "/services/reel-editing/": {
-    "hash": "0ef84c65811ebaf6",
-    "date": "2026-12-24"
+    "hash": "6d9c76b3d0438ae4",
+    "date": "2026-12-25"
   },
   "/services/website-care/": {
     "hash": "e7608f305243532b",
@@ -188,8 +188,8 @@
     "date": "2026-12-24"
   },
   "/specialties/dental-clinics/": {
-    "hash": "8d73e65479bdfa75",
-    "date": "2026-12-24"
+    "hash": "3f3e87c9dc49a02d",
+    "date": "2026-12-25"
   },
   "/specialties/dermatology-clinics/": {
     "hash": "14fb2fc28a08c671",
@@ -236,8 +236,8 @@
     "date": "2026-12-24"
   },
   "/work/": {
-    "hash": "274634e2edadbdf4",
-    "date": "2026-12-24"
+    "hash": "f1786086608d65c8",
+    "date": "2026-12-25"
   },
   "/work/divyam-tours/": {
     "hash": "a9126a465f934fd5",
@@ -252,7 +252,7 @@
     "date": "2026-12-24"
   },
   "/work/pramukh-dental/": {
-    "hash": "7e4107e66b403dc5",
-    "date": "2026-12-24"
+    "hash": "8223c05ed3d5e244",
+    "date": "2026-12-25"
   }
 }

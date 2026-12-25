@@ -627,19 +627,20 @@ export const CONTENT_RULES: string[] = [
   'One revision on every reel, post, flyer and carousel. Further changes are quoted before we make them.',
   'Packages are built from standard reels. If a month needs an advanced reel, we quote it before we start.',
   'A carousel is up to 6 slides. A research-heavy one is quoted on its own.',
-  'You send the footage and tell us the topics. We do not film, and we do not post for you.',
+  'Each month starts with a plan we make with you: the topics, the right format for each, and what to film.',
+  'You or your team record it on a phone. We show you how to film it and which shots we need.',
+  'We can post for you as well, for a separate fee quoted in writing, once you give us access to the account.',
 ];
 
 /** Not part of any content package. "Not included", never "never". */
 export const CONTENT_EXCLUDES: string[] = [
-  'Filming or photography at your clinic. An on-site shoot is quoted as a custom project',
-  'Posting, scheduling and day-to-day account management',
-  'Replying to comments and messages',
+  'Filming or photography at your clinic. We plan it with you, and you record it',
+  'Posting and scheduling, unless you add them for a separate fee',
+  'Replying to comments and messages, and day-to-day account management',
   'Paid advertising, and ad spend',
-  'Extensive scriptwriting',
+  'Full scripts, word for word',
   'Unlimited revisions, or unlimited motion graphics',
   'Same-day or emergency turnaround',
-  'A researched content strategy or calendar',
 ];
 
 /* -------------------------------------------------------------------------
@@ -653,7 +654,7 @@ export const CONTENT_EXCLUDES: string[] = [
 export const CUSTOM_PROJECTS: Array<{ item: string; note: string }> = [
   {
     item: 'On-site video or photography',
-    note: 'At your clinic. Quoted on what has to be captured.',
+    note: 'At your clinic in Mehsana. We do not film in other cities at present. Quoted on what has to be captured.',
   },
   {
     item: 'Doctor or clinic video production',

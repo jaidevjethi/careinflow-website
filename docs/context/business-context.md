@@ -73,10 +73,10 @@ rather than "never", because the founder may still take one on selectively —
 but none of them is a service CareInflow offers or markets:
 
 - Meta Ads or any paid-advertising management
-- Full social-media account management, daily posting, DM and community management
+- Full social-media account management, DM and community management. Posting finished pieces is an extra since 2026-12-25: a separate fee, quoted, with access given by the client
 - Influencer marketing
 - Full branding projects
-- Large-scale photography or video production (on-site shoots are custom projects)
+- Large-scale photography or video production. On-site shoots are custom projects in Mehsana only; we do not film in other cities at present (founder, 2026-12-25)
 - Mobile apps, software, IT consultancy
 
 CareInflow is never a generic social-media agency, reel-editing shop,
