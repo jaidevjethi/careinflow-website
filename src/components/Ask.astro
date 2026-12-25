@@ -46,7 +46,8 @@ const number = BUSINESS.phoneDisplay.replace('+91 ', '');
   {Astro.slots.has('default') && <div class="ask-more"><slot /></div>}
   {!bar && (
     <p class:list={['ask-when', light && 'ask-when-light']} data-answering={JSON.stringify(BUSINESS.hours)}>
-      Calls {HOURS_LABEL}. WhatsApp any time
+      {/* One line on a phone, as what replaces it is: two would make the page jump. */}
+      Calls {HOURS_LABEL}
     </p>
   )}
 </div>
