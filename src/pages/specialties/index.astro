@@ -6,6 +6,7 @@ import physio from '@/assets/work/gati-top-phone.webp';
 import skin from '@/assets/work/lavanya-top-phone.webp';
 import PageHero from '@/components/PageHero.astro';
 import PhoneRow from '@/components/PhoneRow.astro';
+import AnswerList from '@/components/AnswerList.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
 import { getFaqsFor } from '@/lib/faqs';
@@ -63,16 +64,18 @@ const schema = graph(
 
   <section class="bg-surface" aria-label="Specialties">
     <div class="section shell">
-      <ul class="border-t border-line-strong">
-        {specialties.map((s) => (
-          <li class="border-b border-line">
-            <a href={href(`/specialties/${s.id}`)} class="group grid gap-x-12 gap-y-1.5 py-6 hover:no-underline lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-baseline">
-              <h2 class="text-[clamp(24px,2.3vw,32px)] font-extrabold leading-[1.12] tracking-[-0.042em] text-ink group-hover:underline group-hover:decoration-2 group-hover:underline-offset-[6px]">{s.data.navLabel}</h2>
-              <p class="text-[clamp(18px,1.5vw,21px)] leading-[1.45] text-body-deep">“{s.data.treatmentPages[0]!.answers}”</p>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <AnswerList
+        note="A drawing. Point at a specialty to see where its website begins."
+        rows={specialties.map((s) => {
+          const [first, ...rest] = s.data.treatmentPages;
+          return {
+            name: s.data.navLabel,
+            beside: `“${first!.answers}”`,
+            to: `/specialties/${s.id}`,
+            page: { asks: first!.answers, topic: first!.treatment, others: rest.slice(0, 4).map((t) => t.treatment) },
+          };
+        })}
+      />
       <p class="mt-7 max-w-[720px] text-[17px] leading-[1.6] text-body">Yours is not here? The way of working is the same. Tell us what your patients ask, and we start there.</p>
     </div>
   </section>

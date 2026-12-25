@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHead from '@/components/SectionHead.astro';
+import Ask from '@/components/Ask.astro';
 import Shelf from '@/components/Shelf.astro';
 import Sites from '@/components/Sites.astro';
 import PatientPhone from '@/components/PatientPhone.astro';
@@ -16,9 +17,9 @@ import CtaPanel from '@/components/CtaPanel.astro';
 import founderPortrait from '@/assets/jaidev-jethi-portrait.webp';
 import { REVIEWS_CAROUSEL } from '@/config/content-work';
 import { CONTENT_CLIENTS, WEBSITE_CLIENT } from '@/config/clients';
-import { COUNTED_ON, TOTAL_CLINICS } from '@/config/city-data';
+import { TOTAL_CLINICS } from '@/config/city-data';
 import { NMC, REACH, REBUILD } from '@/config/policy';
-import { BUSINESS, GBP_URL, HOURS_LABEL, whatsappFor } from '@/config/site';
+import { BUSINESS, GBP_URL } from '@/config/site';
 import { BUILDS, rupees } from '@/config/pricing';
 import { PRICE_TOKENS } from '@/lib/prices';
 import { getFaqsFor } from '@/lib/faqs';
@@ -75,7 +76,7 @@ const schema = graph(
  */
 
 const steps = [
-  { title: 'Send one message', text: 'What you need, in a line or two. No form, no call.' },
+  { title: 'Send one message, or call', text: 'What you need, in a line or two. There is no form.' },
   { title: 'Get it in writing', text: 'What we would make, one price and a timeline. Take your time over it.' },
   { title: 'We make it, you check it', text: 'You approve the words first, then the design. For a reel, the edit.' },
   { title: 'It goes live in your name', text: 'Your domain, your accounts, your files.' },
@@ -98,10 +99,7 @@ const otherTowns = ['Patan', 'Visnagar', 'Unjha', 'Kalol', 'Siddhpur'];
           We make what patients see before they visit you, in English or Gujarati,
           for practices across Gujarat, India and abroad.
         </p>
-        <div class="hero-ask">
-          <a href={href('/contact')} class="btn-accent px-4 py-4 text-[17px] min-[380px]:px-5 sm:px-6">Get a written quote</a>
-          <a href={whatsappFor('quote')} rel="noopener" class="btn-on-dark px-4 py-[15px] text-[17px] min-[380px]:px-5 sm:px-6">WhatsApp<span class="hidden lg:inline">&nbsp;97734 56668</span></a>
-        </div>
+        <Ask class="hero-ask" />
       </div>
       <Shelf />
     </div>
@@ -339,9 +337,8 @@ const otherTowns = ['Patan', 'Visnagar', 'Unjha', 'Kalol', 'Siddhpur'];
         <p class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
           <a href={href('/about')} class="prose-link text-[17px]">About Jaidev <span class="go" aria-hidden="true">→</span></a>
           <a href={GBP_URL} rel="noopener" class="prose-link text-[17px]">Our reviews on Google <span class="go" aria-hidden="true">→</span></a>
-          <a href={whatsappFor('quote')} rel="noopener" class="link-whatsapp py-1 text-[17px]">Message him on WhatsApp</a>
         </p>
-        <p class="mt-2 text-[15px] leading-[1.5] text-muted">Messages are answered {HOURS_LABEL}.</p>
+        <Ask light send="Message him on WhatsApp" class="mt-8" />
       </div>
     </div>
   </section>
@@ -369,14 +366,9 @@ const otherTowns = ['Patan', 'Visnagar', 'Unjha', 'Kalol', 'Siddhpur'];
   .hero-lead p {
     max-width: 600px;
   }
-  .hero-ask {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
   @media (min-width: 64rem) {
     .home-hero {
-      padding-top: clamp(24px, 5svh, 52px);
+      padding-top: clamp(20px, 4svh, 52px);
     }
     .home-hero h1 {
       font-size: clamp(44px, 4.72vw, 68px);
@@ -387,10 +379,12 @@ const otherTowns = ['Patan', 'Visnagar', 'Unjha', 'Kalol', 'Siddhpur'];
       justify-content: flex-end;
       align-items: center;
       gap: 32px;
-      margin: 24px 0 34px;
+      margin: clamp(16px, 2.6svh, 24px) 0 clamp(20px, 3.4svh, 34px);
     }
-    .hero-ask {
+    /* The pair keeps its one row; the sentence beside it gives way. */
+    .hero-lead :global(.hero-ask) {
       flex: none;
+      width: max-content;
     }
   }
 </style>

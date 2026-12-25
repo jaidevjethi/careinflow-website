@@ -112,7 +112,6 @@ const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long'
   imageHeight={shareImage.height}
   progress
   prefill={isContent ? 'content' : isChoosing ? 'website' : 'default'}
-  offer={isContent ? 'content' : 'quote'}
 >
   <article>
     <PageHero
@@ -167,6 +166,7 @@ const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long'
   </section>
 
   <CtaPanel
+    beside="person"
     offer={isContent ? 'content' : isChoosing ? 'website' : 'review'}
     nextStep={isContent
       ? { label: 'Or see what we make', href: '/services/healthcare-content' }

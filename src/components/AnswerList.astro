@@ -1,0 +1,234 @@
+---
+/**
+ * A list on the left, and on the right the page that answers the line you point
+ * at, drawn on a phone. Used twice: twelve specialties, each with its patients'
+ * first question; and on a specialty's own page, its six questions.
+ *
+ * Both were lists of words with nothing to look at. The words on the phone are
+ * the specialty's own (content/specialties). The phone is a drawing and says so.
+ *
+ * On a small screen the list stands alone: there is no pointing there. Without
+ * scripts the first page is shown.
+ */
+import { href } from '@/lib/url';
+
+interface Row {
+  /** The large line, and the smaller one beside it. */
+  name: string;
+  beside: string;
+  /** Where the row goes. A row without it is not a link. */
+  to?: string;
+  page: { asks: string; topic: string; others: string[] };
+}
+interface Props {
+  rows: Row[];
+  note: string;
+  /** What the rows are, when they are headings of their own. */
+  tag?: 'h2' | 'p';
+}
+const { rows, note, tag: Name = 'h2' } = Astro.props;
+---
+
+<div class:list={['spec', Name === 'p' && 'spec-asks']} data-spec>
+  <ul>
+    {rows.map((r, i) => {
+      const words = <Fragment><Name class="spec-name">{r.name}</Name><p class="spec-beside">{r.beside}</p></Fragment>;
+      return (
+        <li class:list={['spec-row', i === 0 && 'is-now']}>
+          {r.to ? <a href={href(r.to)} class="spec-line">{words}</a> : <div class="spec-line">{words}</div>}
+        </li>
+      );
+    })}
+  </ul>
+  <div class="spec-side" aria-hidden="true">
+    <div class="spec-phone">
+      {rows.map((r, i) => (
+        <div class:list={['spec-page', i === 0 && 'is-now']}>
+          <p class="spec-bar">Your clinic<span>EN&nbsp; <b lang="gu">ગુ</b></span></p>
+          <p class="spec-ask">{r.page.asks}</p>
+          <p class="spec-topic">{r.page.topic}</p>
+          <ul>{r.page.others.map((t) => <li>{t}</li>)}</ul>
+          <p class="spec-foot"><span>Call</span><span>WhatsApp</span></p>
+        </div>
+      ))}
+    </div>
+    <p class="spec-note">{note}</p>
+  </div>
+</div>
+
+<style>
+  .spec > ul {
+    border-top: 1px solid var(--color-line-strong);
+  }
+  .spec-row {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .spec-line {
+    display: grid;
+    gap: 6px 40px;
+    padding-block: 22px;
+  }
+  a.spec-line:hover {
+    text-decoration: none;
+  }
+  .spec-name {
+    font-size: clamp(24px, 2.2vw, 31px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.042em;
+    color: var(--color-ink);
+  }
+  .spec-beside {
+    font-size: clamp(18px, 1.4vw, 20px);
+    line-height: 1.4;
+    color: var(--color-body-deep);
+  }
+  .spec-asks .spec-name {
+    font-size: clamp(21px, 1.9vw, 27px);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+  .spec-asks .spec-beside {
+    font-size: 17px;
+    color: var(--color-body);
+  }
+  .spec-side {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .spec {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 72px;
+      align-items: start;
+    }
+    .spec-line {
+      position: relative;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: baseline;
+      padding: 21px 16px;
+      margin-inline: -16px;
+      border-radius: 12px;
+      transition: background-color var(--duration-hover) linear;
+    }
+    .spec-row:hover .spec-line,
+    .spec-row.is-now .spec-line {
+      background: var(--color-powder);
+    }
+    .spec-asks .spec-line {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    }
+    .spec-side {
+      position: sticky;
+      top: 112px;
+      display: block;
+    }
+  }
+  .spec-phone {
+    display: grid;
+    height: 590px;
+    overflow: clip;
+    border: 9px solid var(--color-ink);
+    border-radius: 40px;
+    background: var(--color-surface);
+  }
+  .spec-page {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    opacity: 0;
+    translate: 0 14px;
+    transition: opacity var(--duration-exit) linear, translate var(--duration-enter) var(--ease-instrument);
+  }
+  .spec-page.is-now {
+    opacity: 1;
+    translate: none;
+  }
+  .spec-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+  .spec-bar span {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-body);
+  }
+  .spec-ask {
+    margin-top: 26px;
+    font-size: 29px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+  .spec-topic {
+    margin-top: 18px;
+    padding: 34px 16px 14px;
+    border-radius: 14px;
+    background: var(--color-vivid);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  .spec-page ul {
+    margin-top: 8px;
+  }
+  .spec-page li {
+    padding-block: 10px;
+    border-bottom: 1px solid var(--color-hairline);
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-body-deep);
+  }
+  .spec-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: auto;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .spec-foot span {
+    padding-block: 12px;
+    border-radius: 12px;
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+  .spec-foot span + span {
+    background: var(--color-whatsapp);
+    color: var(--color-ink);
+  }
+  .spec-note {
+    margin-top: 14px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--color-muted);
+  }
+</style>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-spec]')) {
+    const rows = [...box.querySelectorAll('.spec-row')];
+    const pages = [...box.querySelectorAll('.spec-page')];
+    const show = (n: number) => {
+      for (const list of [rows, pages]) list.forEach((e, i) => e.classList.toggle('is-now', i === n));
+    };
+    rows.forEach((row, n) => {
+      row.addEventListener('pointerenter', (e) => {
+        if ((e as PointerEvent).pointerType !== 'touch') show(n);
+      });
+      row.addEventListener('focusin', () => show(n));
+    });
+  }
+</script>

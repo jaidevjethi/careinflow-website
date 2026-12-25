@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Ask from '@/components/Ask.astro';
 import PageHero from '@/components/PageHero.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import ServiceArt from '@/components/ServiceArt.astro';
@@ -16,7 +17,7 @@ import ReelRow from '@/components/ReelRow.astro';
 import CityReviews from '@/components/CityReviews.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
-import { whatsappFor, type PrefillKey } from '@/config/site';
+import type { PrefillKey } from '@/config/site';
 import { CONTENT_CLIENTS, WEBSITE_CLIENT } from '@/config/clients';
 import { REVIEWS_CAROUSEL } from '@/config/content-work';
 import { REELS } from '@/config/reels';
@@ -71,7 +72,7 @@ const description = resolvePrices(d.description);
 type Offer = 'website' | 'rebuild' | 'gbp' | 'seo' | 'care' | 'content';
 /** The ask each page makes, and the WhatsApp opening that goes with it. */
 const ASK: Record<string, { offer: Offer; prefill: PrefillKey; cta: string }> = {
-  'healthcare-websites': { offer: 'website', prefill: 'website', cta: 'Ask on WhatsApp' },
+  'healthcare-websites': { offer: 'website', prefill: 'website', cta: 'WhatsApp' },
   'website-rebuild': { offer: 'rebuild', prefill: 'rebuild', cta: 'Send your website address' },
   'google-business-profile': { offer: 'gbp', prefill: 'gbp', cta: 'Send your clinic’s name' },
   'local-seo': { offer: 'seo', prefill: 'seo', cta: 'Ask about monthly work' },
@@ -105,7 +106,7 @@ const schema = graph(
 );
 ---
 
-<BaseLayout {title} {description} {path} {schema} prefill={ask.prefill} offer={isContent ? 'content' : 'quote'}>
+<BaseLayout {title} {description} {path} {schema} prefill={ask.prefill}>
   <PageHero
     breadcrumb={parent
       ? { label: parent.data.navLabel, href: href(`/services/${parent.id}`) }
@@ -113,12 +114,9 @@ const schema = graph(
     title={d.title}
     lede={d.summary}
   >
-    <div class="hero-ask mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
-      <a href={whatsappFor(ask.prefill)} rel="noopener" class="btn-whatsapp px-5 sm:px-6 py-4 text-[17px]">{ask.cta}</a>
-      <a href="#pricing" class="btn-on-dark px-5 sm:px-6 py-[15px] text-[17px]">
-        {price ? `${priceIsFrom ? 'From ' : ''}${rupees(price.from)}${unitSuffix[price.unit]}` : 'How it is priced'}
-      </a>
-    </div>
+    <Ask prefill={ask.prefill} send={ask.cta} class="hero-ask mt-8">
+      <a href="#pricing" class="link-accent px-1.5 py-2 text-[17px]">{price ? `${priceIsFrom ? 'From ' : ''}${rupees(price.from)}${unitSuffix[price.unit]}` : 'How it is priced'}</a>
+    </Ask>
     <ServiceArt slug={id} slot="aside" />
   </PageHero>
 

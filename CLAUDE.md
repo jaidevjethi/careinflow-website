@@ -79,7 +79,8 @@ The phone and WhatsApp number is **97734 56668** (confirmed by the founder, 2026
 **Offer.** New websites only: no repairs, takeovers, WordPress help or care for a site somebody
 else built. A practice with a website keeps its domain and gets a completely new one. A page
 limit is a limit: "your main treatments", never "every treatment". Domains, hosting and accounts
-are in the client's name. Free hosting is never promised. No call is ever required.
+are in the client's name. Free hosting is never promised. **Call now and WhatsApp stand side by
+side** wherever somebody might be ready (founder, 2026-12-25), and no call is ever required.
 
 **Prices.** Never publish a new or changed figure without the founder's yes. No discounts, except
 the content packages' first three billed months, always beside the regular price. Work with no
@@ -105,7 +106,8 @@ Clarity gets seven event names and nothing else. Change `/privacy` with anything
 this.
 
 **Look.** One typeface. No labels above headings, no small capitals, no cards where a row would
-do. Only `ink` on periwinkle, only `ink` on WhatsApp green. Nothing warm.
+do. Only `ink` on periwinkle, only `ink` on WhatsApp green. Nothing warm but one thing: the yellow
+of the call button (`call`), which means "call us" and is used for nothing else.
 
 **Addresses that must stay:** `/work/` and everything under it, including the two older samples;
 `/services/healthcare-content/`; the redirects in `public/_redirects`; the places listed in

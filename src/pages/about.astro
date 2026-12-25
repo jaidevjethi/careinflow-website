@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Ask from '@/components/Ask.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
 import portrait from '@/assets/jaidev-jethi-portrait.webp';
 import { NMC } from '@/config/policy';
-import { BUSINESS, CANONICAL_HOST, GBP_URL, whatsappFor } from '@/config/site';
+import { BUSINESS, CANONICAL_HOST, GBP_URL } from '@/config/site';
 import { getFaqsFor } from '@/lib/faqs';
 import { href } from '@/lib/url';
 import {
@@ -67,10 +68,9 @@ const means = [
           and hospitals. I write, design and build the work myself, and I answer
           the messages. There is nobody in between.
         </p>
-        <p class="hero-ask mt-8 flex flex-wrap gap-2.5 sm:gap-3">
-          <a href={whatsappFor('quote')} rel="noopener" class="btn-whatsapp px-5 sm:px-6 py-4 text-[17px]">Message me</a>
-          <a href={href('/work')} class="btn-on-dark px-5 sm:px-6 py-[15px] text-[17px]">See the work</a>
-        </p>
+        <Ask send="Message me" class="hero-ask mt-8">
+          <a href={href('/work')} class="link-accent px-1.5 py-2 text-[17px]">See the work <span class="go" aria-hidden="true">→</span></a>
+        </Ask>
       </div>
       {/* The frame meets the shoulders, as on the homepage: no side padding. */}
       <div class="aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-t-3xl bg-vivid pt-[9%] lg:ml-auto">

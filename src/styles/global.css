@@ -144,6 +144,9 @@
    * is the same hue taken down until it clears 4.5:1 on every light ground
    * (6.02 on surface, 4.72 on mist) for links in running text.
    */
+  /* The one warm colour on the website, for one thing: calling us (founder,
+     2026-12-25). It is the yellow of our Instagram posts. Ink on it is 11.5:1. */
+  --color-call: #ffd94b;
   --color-whatsapp: #25d366;
   --color-whatsapp-deep: #137236;
   /* The sender's bubble in a drawn chat. A ground for ink text, nothing else. */
@@ -758,6 +761,83 @@
   }
 
   /*
+   * Call now. Yellow, and nothing else on the site is, so the eye finds it. When
+   * it comes into view a light passes over it twice and the handset rings; then
+   * it is still, because something that never stops moving is what people learn
+   * to look away from (and WCAG 2.2.2 allows five seconds). Pointing at it does
+   * it once more. Ask.astro says when it is in view.
+   */
+  .btn-call {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--color-call);
+    color: var(--color-ink);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    border-radius: 12px;
+    box-shadow: 0 10px 28px -10px rgb(255 217 75 / 0.7);
+    transition:
+      transform var(--duration-hover) var(--ease-instrument),
+      box-shadow var(--duration-hover) linear;
+  }
+  .btn-call:hover {
+    box-shadow: 0 12px 34px -8px rgb(255 217 75 / 0.95);
+    text-decoration: none;
+  }
+  .btn-call::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: -1;
+    width: 42%;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.95), transparent);
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  .btn-call.is-seen::after {
+    animation: call-shine 2300ms 350ms cubic-bezier(0.45, 0, 0.35, 1) 2;
+  }
+  .btn-call.is-seen svg {
+    animation: call-ring 2300ms 350ms ease-in-out 2;
+  }
+  @media (hover: hover) {
+    .btn-call:hover::after {
+      animation: call-shine-again 1500ms cubic-bezier(0.45, 0, 0.35, 1) 1;
+    }
+    .btn-call:hover svg {
+      animation: call-ring-again 1500ms ease-in-out 1;
+    }
+  }
+  @keyframes call-shine {
+    0% { transform: translateX(-160%) skewX(-18deg); }
+    55%, 100% { transform: translateX(340%) skewX(-18deg); }
+  }
+  @keyframes call-shine-again {
+    0% { transform: translateX(-160%) skewX(-18deg); }
+    70%, 100% { transform: translateX(340%) skewX(-18deg); }
+  }
+  @keyframes call-ring {
+    0%, 34%, 100% { rotate: 0deg; }
+    6% { rotate: -16deg; }
+    12% { rotate: 14deg; }
+    18% { rotate: -12deg; }
+    24% { rotate: 9deg; }
+    29% { rotate: -5deg; }
+  }
+  @keyframes call-ring-again {
+    0%, 52%, 100% { rotate: 0deg; }
+    9% { rotate: -16deg; }
+    18% { rotate: 14deg; }
+    27% { rotate: -12deg; }
+    36% { rotate: 9deg; }
+    44% { rotate: -5deg; }
+  }
+
+  /*
    * A WhatsApp mention inside running text. Takes the deepened green on light
    * grounds; on midnight the brand green is legible directly, so
    * `.link-whatsapp-dark` is used there instead.
@@ -832,6 +912,7 @@
     .btn-primary:hover,
     .btn-accent:hover,
     .btn-whatsapp:hover,
+    .btn-call:hover,
     .btn-on-dark:hover,
     .btn-secondary:hover {
       transform: translateY(-2px);
@@ -840,6 +921,7 @@
   .btn-primary:active,
   .btn-accent:active,
   .btn-whatsapp:active,
+  .btn-call:active,
   .btn-on-dark:active,
   .btn-secondary:active {
     transform: scale(0.98);

@@ -1,13 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Ask from '@/components/Ask.astro';
 import PageHero from '@/components/PageHero.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
 import phoneGu from '@/assets/work/pramukh-emergency-phone-gu.webp';
 import phoneEn from '@/assets/work/pramukh-emergency-phone-en.webp';
-import { BUSINESS, whatsappFor } from '@/config/site';
+import { BOOKING_URL, BUSINESS } from '@/config/site';
 import { getFaqsFor } from '@/lib/faqs';
 import { href } from '@/lib/url';
 import {
@@ -96,7 +97,9 @@ const works = [
     title="Website design for clinics outside India. The work is the same."
     lede="We design websites and content only for healthcare. Everything runs in writing, so a different time zone changes very little. If your patients speak Gujarati or Hindi at home, we can write to them in it."
   >
-    <p class="hero-ask mt-8"><a href={whatsappFor('abroad')} rel="noopener" class="btn-whatsapp px-6 py-4 text-[17px]">Ask on WhatsApp</a></p>
+    <Ask prefill="abroad" class="hero-ask mt-8">
+      <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class="link-accent px-1.5 py-2 text-[17px]">Book a time</a>
+    </Ask>
     <figure slot="aside" class="m-0">
       <div class="grid grid-cols-2 gap-3 sm:gap-4">
         <Image src={phoneEn} alt="A dental clinic’s emergency page on a phone, in English." widths={[200, 320, 480]} sizes="(min-width: 1024px) 230px, 44vw" loading="eager" fetchpriority="high" class="block h-auto w-full rounded-[22px]" />

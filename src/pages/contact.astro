@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Ask from '@/components/Ask.astro';
 import EnquiryHelper from '@/components/EnquiryHelper.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import MapPanel from '@/components/MapPanel.astro';
 import ClientWords from '@/components/ClientWords.astro';
-import { BOOKING_URL, BUSINESS, HOURS_LABEL, WHATSAPP_URL, whatsappFor } from '@/config/site';
+import { BOOKING_URL, BUSINESS, HOURS_LABEL, whatsappFor } from '@/config/site';
 import { REACH, REVIEW } from '@/config/policy';
 import { rupees } from '@/config/pricing';
 import { PRICE_TOKENS } from '@/lib/prices';
@@ -22,7 +23,7 @@ import {
 
 const title = 'Contact CareInflow: Written Quotes on WhatsApp';
 const description =
-  'Ask for a written quote, a free review of your clinic’s Google listing and website, or a price for a reel. One WhatsApp message starts it. No call needed.';
+  'Call or WhatsApp +91 97734 56668 for a written quote, a free review of your clinic’s Google listing and website, or the price of a reel. Studio in Mehsana.';
 
 const faqs = await getFaqsFor('contact');
 
@@ -39,7 +40,8 @@ const schema = graph(
 
 /*
  * THE PAGE, 2026-12-23. Its one job is a first message, so the thing that
- * writes it is on the first screen, and no call is ever asked for.
+ * writes it is on the first screen. Since 2026-12-25 the two buttons, call and
+ * WhatsApp, stand above it. A call is offered and never required.
  *
  * /free-review redirects to #review, and old messages link to #content.
  */
@@ -59,21 +61,17 @@ const clip = [
         </h1>
         <p class="mt-6 max-w-[560px] text-[19px] leading-[1.6] text-panel-text">
           You get back what we would do, one price and how long it takes, in
-          writing. You do not have to get on a call.
+          writing. Call or write, whichever is easier for you.
         </p>
-        <dl class="mt-9 grid max-w-[560px] gap-x-10 gap-y-6 text-[17px] sm:grid-cols-2">
+        <Ask class="mt-8">
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class="link-accent px-1.5 py-2 text-[17px]">Book a time</a>
+        </Ask>
+        <dl class="mt-7 grid max-w-[560px] gap-x-10 gap-y-5 text-[17px] sm:grid-cols-2">
           <div>
-            <dt class="text-[15px] text-panel-text-dim">WhatsApp</dt>
-            <dd class="mt-0.5"><a href={WHATSAPP_URL} rel="noopener" class="link-whatsapp-dark inline-flex min-h-[32px] items-center text-[20px]">{BUSINESS.phoneDisplay}</a></dd>
+            <dt class="text-[15px] text-panel-text-dim">Phone and WhatsApp</dt>
+            <dd class="mt-0.5 text-[20px] font-bold tabular-nums text-surface">{BUSINESS.phoneDisplay}</dd>
           </div>
           <div>
-            <dt class="text-[15px] text-panel-text-dim">If you prefer to talk</dt>
-            <dd class="mt-0.5 flex flex-wrap gap-x-5">
-              <a href={`tel:${BUSINESS.phone}`} class="link-accent inline-flex min-h-[32px] items-center">Call us</a>
-              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class="link-accent inline-flex min-h-[32px] items-center">Book a time</a>
-            </dd>
-          </div>
-          <div class="sm:col-span-2">
             <dt class="text-[15px] text-panel-text-dim">When we answer</dt>
             <dd class="mt-0.5 text-panel-text">{HOURS_LABEL}, India time</dd>
           </div>

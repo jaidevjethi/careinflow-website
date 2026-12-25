@@ -1,10 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Ask from '@/components/Ask.astro';
 import PageHero from '@/components/PageHero.astro';
+import { Image } from 'astro:assets';
+import treatmentsGu from '@/assets/work/pramukh-treatments-desk-gu.webp';
+import treatmentsEn from '@/assets/work/pramukh-treatments-long-phone-en.webp';
 import ServiceArt from '@/components/ServiceArt.astro';
+import SiteArt from '@/components/SiteArt.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
+import { CAROUSELS, REVIEWS_CAROUSEL } from '@/config/content-work';
 import { SERVICE_MENU } from '@/config/site';
 import { rupees, unitSuffix } from '@/config/pricing';
 import { PRICE_TOKENS, SERVICE_PRICES } from '@/lib/prices';
@@ -40,17 +46,36 @@ const schema = graph(
     title="Website design, social media and Google, for clinics and hospitals"
     lede="A website that answers patients, a Google listing that is right, and a doctor who explains things well. Start with the one you need. You do not have to buy the others."
   >
-    <div class="hero-ask mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
-      <a href={href('/contact')} class="btn-accent px-5 sm:px-6 py-4 text-[17px]">Get a written quote</a>
-      <a href={href('/pricing')} class="btn-on-dark px-5 sm:px-6 py-[15px] text-[17px]">See prices</a>
-    </div>
+    <Ask class="hero-ask mt-8">
+      <a href={href('/pricing')} class="link-accent px-1.5 py-2 text-[17px]">See prices <span class="go" aria-hidden="true">→</span></a>
+    </Ask>
     <ServiceArt slug="all" slot="aside" />
   </PageHero>
 
   {groups.map((g, i) => (
     <section class={i % 2 ? 'band-powder' : 'bg-surface'} aria-labelledby={`group-${i}`}>
       <div class="section shell grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-        <h2 id={`group-${i}`} class="text-[clamp(34px,4.4vw,60px)] font-extrabold leading-[1.02] tracking-[-0.047em] text-ink">{g.name}</h2>
+        <div>
+          <h2 id={`group-${i}`} class="text-[clamp(34px,4.4vw,60px)] font-extrabold leading-[1.02] tracking-[-0.047em] text-ink">{g.name}</h2>
+          {/* One real piece for each kind of work, beside its prices. */}
+          <div class="mt-6 max-w-[380px] lg:mt-9">
+            {i === 0 && (
+              <SiteArt
+                lazy
+                desk={{ src: treatmentsGu, alt: 'The treatments page of a dental clinic’s website, in Gujarati, on a computer.' }}
+                phone={{ src: treatmentsEn, alt: 'The same page on a phone, in English.' }}
+              />
+            )}
+            {i === 1 && (
+              <ul class="covers">
+                {CAROUSELS.map((c) => <li><Image src={c.slides[0]!.src} alt={c.slides[0]!.alt} widths={[180, 300, 420]} sizes="190px" loading="lazy" /></li>)}
+              </ul>
+            )}
+            {i === 2 && (
+              <Image src={REVIEWS_CAROUSEL[3]!.src} alt={REVIEWS_CAROUSEL[3]!.alt} widths={[320, 480, 700]} sizes="(min-width: 420px) 350px, 88vw" loading="lazy" class="block h-auto w-full max-w-[350px] rounded-xl" />
+            )}
+          </div>
+        </div>
         <ul>
           {g.items.map((s) => {
             const p = s.data.pricing.ref ? SERVICE_PRICES[s.data.pricing.ref] : undefined;
@@ -81,3 +106,31 @@ const schema = graph(
   <FaqSection {faqs} title="Before you choose" />
   <CtaPanel nextStep={{ label: 'Or work out your price', href: '/pricing#estimate' }} />
 </BaseLayout>
+
+<style>
+  /* Three covers, each a step behind the last: they are carousels, not posts. */
+  .covers {
+    display: flex;
+  }
+  .covers li {
+    flex: none;
+    width: 50%;
+    overflow: clip;
+    border-radius: 12px;
+    box-shadow: 0 0 0 4px var(--color-powder);
+  }
+  .covers li + li {
+    margin-left: -25%;
+  }
+  .covers li:nth-child(2) {
+    margin-top: 22px;
+  }
+  .covers li:nth-child(3) {
+    margin-top: 44px;
+  }
+  .covers :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

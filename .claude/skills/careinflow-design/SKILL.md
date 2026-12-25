@@ -14,7 +14,9 @@ ornament.
 
 ## Colour
 
-One cool family. Every neutral measures b\* ≤ 0 in Lab: nothing warm, no cream, ever.
+One cool family. Every neutral measures b\* ≤ 0 in Lab: nothing warm, no cream. **One exception, and
+it has one meaning:** the call button is the yellow of our Instagram posts (`call #FFD94B`, ink on it
+11.5:1). Nothing else on the site may be yellow, or the button stops being the first thing seen.
 
 | Ground | Token | Use |
 |---|---|---|
@@ -89,7 +91,8 @@ of what each one shows, and why the first button stands at the left, is in
 Which component shows what: `Shelf` (the homepage's first picture: website, reel, Google profile),
 `Sites` (one clinic in two languages and two prototypes), `SiteArt` (a page on a computer with a
 phone in front), `PhoneRow` (two or three phones), `ReelTile` (a reel among other pictures),
-`ReelCompare` (what we were sent, what we gave back), `ListingDrawing`, `ServiceArt`, `SpecialtyArt`, `ArticleArt`, `ClientStage` (one site,
+`ReelCompare` (what we were sent, what we gave back), `ListingDrawing`, `AnswerList` (a list, and
+beside it the page that answers the line you point at), `GuideThumb`, `ServiceArt`, `SpecialtyArt`, `ArticleArt`, `ClientStage` (one site,
 two languages), `CarouselReader` (a row: one slide moves at a time), `CarouselDeck` (one post, slide
 by slide, as on Instagram), `ReelPlayer`, `ReelCompare`, `ScrollShot`, `WorkWall`, `OwnPosts`, `CityArt` (a city's
 clinics, one dot each), `OpdBoard` (a timetable that knows the day), `ClientWords`, `ListingGaps`, `PatientPhone`, `CityReviews`, `CitySpecialties`,
@@ -115,7 +118,8 @@ it out. A box that looks like a button has to be one.
 
 ## Motion
 
-One easing (`--ease-instrument`), four durations, `opacity` and `transform`/`translate` only.
+The call button shines and its handset rings twice when it comes into view, then it is still
+(`.btn-call`). One easing (`--ease-instrument`), four durations, `opacity` and `transform`/`translate` only.
 Text never waits to appear. A film plays without sound and only while it is on
 the screen, has a button that stops it, and starts for nobody who asked for less motion or less data. A drawing may put itself together as it scrolls in
 (`.v-assemble`, `.v-part`). The FAQ's height is the one exception.

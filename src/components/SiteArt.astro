@@ -8,16 +8,19 @@ import { Image } from 'astro:assets';
 interface Props {
   desk: { src: ImageMetadata; alt: string };
   phone: { src: ImageMetadata; alt: string };
+  /** Further down a page than the first screen. */
+  lazy?: boolean;
 }
-const { desk, phone } = Astro.props;
+const { desk, phone, lazy = false } = Astro.props;
+const loading = lazy ? 'lazy' : 'eager';
 ---
 
 <div class="art">
   <div class="art-desk">
-    <Image src={desk.src} alt={desk.alt} widths={[400, 640, 900]} sizes="(min-width: 1280px) 430px, (min-width: 1024px) 344px, 80vw" quality={76} loading="eager" fetchpriority="high" />
+    <Image src={desk.src} alt={desk.alt} widths={[400, 640, 900]} sizes="(min-width: 1280px) 430px, (min-width: 1024px) 344px, 80vw" quality={76} {loading} fetchpriority={lazy ? undefined : 'high'} />
   </div>
   <div class="art-phone">
-    <Image src={phone.src} alt={phone.alt} widths={[160, 280, 400]} sizes="(min-width: 1280px) 160px, (min-width: 1024px) 128px, 30vw" quality={76} loading="eager" />
+    <Image src={phone.src} alt={phone.alt} widths={[160, 280, 400]} sizes="(min-width: 1280px) 160px, (min-width: 1024px) 128px, 30vw" quality={76} {loading} />
   </div>
 </div>
 
@@ -33,6 +36,8 @@ const { desk, phone } = Astro.props;
     overflow: clip;
   }
   .art-desk {
+    /* So that a white page has an edge on a white ground. */
+    box-shadow: 0 0 0 1px var(--color-line);
     aspect-ratio: 10 / 8.6;
     border-radius: 12px;
     background: var(--color-surface);

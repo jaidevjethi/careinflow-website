@@ -4,8 +4,9 @@ import SEO from '@/components/SEO.astro';
 import JsonLd from '@/components/JsonLd.astro';
 import Analytics from '@/components/Analytics.astro';
 import Header from '@/components/Header.astro';
+import Ask from '@/components/Ask.astro';
 import Footer from '@/components/Footer.astro';
-import { BUSINESS, whatsappFor, type PrefillKey } from '@/config/site';
+import type { PrefillKey } from '@/config/site';
 import { href } from '@/lib/url';
 // A hashed URL so the font can be preloaded — otherwise the browser only
 // discovers them after the stylesheet has parsed.
@@ -34,8 +35,6 @@ interface Props {
    * asking the visitor to explain themselves from the first word.
    */
   prefill?: PrefillKey;
-  /** Which ask the phone bar's first button makes. */
-  offer?: 'quote' | 'content';
   /** A reading-progress line under the header, for long reads. */
   progress?: boolean;
 }
@@ -54,7 +53,6 @@ const {
   imageHeight,
   noindex,
   prefill = 'quote',
-  offer = 'quote',
   progress = false,
 } = Astro.props;
 ---
@@ -112,23 +110,14 @@ const {
     </main>
     <Footer />
     {/*
-      The phone bar: two ways to act, within reach of a thumb. Phones and small
+      The phone bar: call, or WhatsApp, within reach of a thumb. Phones and small
       tablets only. From lg the header is sticky and carries the same action,
       so a second bar across the bottom of a desktop said the same thing twice.
       Where a hero has its own buttons (.hero-ask) it waits until they have gone:
       see .phone-bar in global.css.
     */}
     <nav aria-label="Quick contact" class="phone-bar fixed inset-x-0 bottom-0 z-40 border-t border-panel-line bg-panel lg:hidden">
-      <div class="shell grid h-[68px] grid-cols-2 items-center gap-2.5">
-        {path === '/contact' ? (
-          <a href={`tel:${BUSINESS.phone}`} class="btn-on-dark h-12 px-3 text-[15px]">Call</a>
-        ) : (
-          <a href={href(offer === 'content' ? '/contact#content' : '/contact')} class="btn-on-dark h-12 px-3 text-[15px]">
-            {offer === 'content' ? 'Send a clip' : 'Get a quote'}
-          </a>
-        )}
-        <a href={whatsappFor(prefill)} rel="noopener" class="btn-whatsapp h-12 px-3 text-[15px]">WhatsApp</a>
-      </div>
+      <div class="shell flex h-[68px] items-center"><Ask {prefill} bar /></div>
     </nav>
   </body>
 </html>

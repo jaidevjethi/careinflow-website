@@ -1,0 +1,155 @@
+---
+/**
+ * Call now, and WhatsApp. The two ways to reach us, side by side, wherever a
+ * visitor might be ready (founder, 2026-12-25).
+ *
+ * A computer cannot dial, so there the button also shows the number. On a phone
+ * the WhatsApp button says only "WhatsApp", so that both stand in one row; from
+ * a small tablet up it says what to send, when the page has something to say.
+ *
+ * A call is offered and never required: the work still runs in writing.
+ * The line underneath knows the time in India (src/lib/answering.ts). Without
+ * scripts it shows the hours.
+ */
+import { BUSINESS, HOURS_LABEL, whatsappFor, type PrefillKey } from '@/config/site';
+
+interface Props {
+  /** Which message WhatsApp opens with. */
+  prefill?: PrefillKey;
+  /** The whole address, where a page writes its own message (a city, a specialty). */
+  url?: string;
+  /** What to send, on the WhatsApp button. */
+  send?: string;
+  /** On white, powder or periwinkle. */
+  light?: boolean;
+  /** At the foot of a phone's screen: two equal buttons and nothing else. */
+  bar?: boolean;
+  class?: string;
+}
+const { prefill = 'quote', url, send, light = false, bar = false, class: className } = Astro.props;
+const number = BUSINESS.phoneDisplay.replace('+91 ', '');
+---
+
+<div class:list={['ask', bar && 'ask-bar', className]}>
+    <a href={`tel:${BUSINESS.phone}`} class="ask-button btn-call">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3.300 9 3a1.700 1.700 0 0 1 1.800 1l1.100 2.600a1.700 1.700 0 0 1-.400 1.900L10 9.900a12.500 12.500 0 0 0 4.100 4.100l1.400-1.500a1.700 1.700 0 0 1 1.900-.400l2.600 1.100a1.700 1.700 0 0 1 1 1.800l-.300 2A2.700 2.700 0 0 1 18 19.300C10.700 19.300 4.700 13.300 4.700 6A2.700 2.700 0 0 1 7 3.300z" /></svg>
+      <span>Call now<span class="ask-number">&nbsp;&nbsp;{number}</span></span>
+    </a>
+    <a href={url ?? whatsappFor(prefill)} rel="noopener" class="ask-button btn-whatsapp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3.200 20.800l1.500-4.600a8.800 8.800 0 1 1 3.300 3.200z" /><path d="M8.900 8.700c.1 3.500 2.900 6.300 6.400 6.400l1-1.600-2.200-1.200-1 1a5 5 0 0 1-2.400-2.400l1-1-1.200-2.200z" fill="currentColor" stroke-width="1" /></svg>
+      {send ? (
+        <Fragment><span class="sm:hidden">WhatsApp</span><span class="hidden sm:inline">{send}</span></Fragment>
+      ) : (
+        <span>WhatsApp</span>
+      )}
+    </a>
+  {Astro.slots.has('default') && <div class="ask-more"><slot /></div>}
+  {!bar && (
+    <p class:list={['ask-when', light && 'ask-when-light']} data-answering={JSON.stringify(BUSINESS.hours)}>
+      Calls {HOURS_LABEL}. WhatsApp any time
+    </p>
+  )}
+</div>
+
+<style>
+  .ask {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .ask-button {
+    min-height: 56px;
+    padding: 0 20px;
+    gap: 9px;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+  .ask-button svg {
+    flex: none;
+    width: 21px;
+    height: 21px;
+  }
+  .ask-number {
+    display: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .ask-bar {
+    width: 100%;
+  }
+  .ask-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .ask-bar .ask-button {
+    min-height: 48px;
+    padding-inline: 10px;
+    font-size: 16px;
+  }
+  /* A row of its own that never widens the pair: it asks for nothing and takes what there is. */
+  .ask-when {
+    flex: none;
+    width: 0;
+    min-width: 100%;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--color-panel-text-dim);
+  }
+  .ask-when-light {
+    color: var(--color-body);
+  }
+  /* A small green light, as on a shop door. */
+  .ask-when:global(.is-open)::before {
+    content: '';
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--color-whatsapp);
+  }
+  .ask-when:global(.is-open) {
+    color: var(--color-surface);
+  }
+  .ask-when-light:global(.is-open) {
+    color: var(--color-ink);
+  }
+  /* On a phone a third link gets its own line, after the hours. */
+  @media (max-width: 39.99rem) {
+    .ask-more {
+      order: 1;
+      flex: 0 0 100%;
+      margin-left: -6px;
+    }
+  }
+  @media (min-width: 64rem) {
+    .ask-button {
+      padding-inline: 24px;
+    }
+    .ask-number {
+      display: inline;
+    }
+  }
+</style>
+
+<script>
+  import { answering } from '@/lib/answering';
+  const abroad = new Date().getTimezoneOffset() !== -330;
+  const paint = () => {
+    for (const line of document.querySelectorAll<HTMLElement>('[data-answering]')) {
+      const now = answering(new Date(), JSON.parse(line.dataset.answering!), abroad);
+      line.textContent = now.words;
+      line.classList.toggle('is-open', now.open);
+    }
+  };
+  paint();
+
+  // The call button shines when it comes into view, wherever on the page it is.
+  const seen = new IntersectionObserver((all) => {
+    for (const e of all) e.target.classList.toggle('is-seen', e.isIntersecting);
+  }, { threshold: 0.6 });
+  for (const call of document.querySelectorAll('.btn-call')) seen.observe(call);
+
+  // Somebody who leaves the page open past 7:30pm should not be told that we are there.
+  setInterval(paint, 60_000);
+</script>

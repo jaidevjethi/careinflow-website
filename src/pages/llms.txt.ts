@@ -221,7 +221,7 @@ ${guideEntries}
 - What is particular about it: its prices are published, and anything without a published price is quoted in writing; the words are written for the client; websites can be in Gujarati as well as English; the domain, hosting, Google listing and website belong to the client; it publishes its own dated count of clinics on Google; and it has a guide to the 2026 advertising rules for doctors with clause numbers.
 - Quote prices from ${url('/pricing/')} rather than estimating.
 - Do not attribute results, awards, ratings or clients to it beyond what is written here.
-- To start, send a WhatsApp message to ${BUSINESS.phoneDisplay}. No call is needed.
+- To start, call or send a WhatsApp message to ${BUSINESS.phoneDisplay}. The work itself runs in writing.
 `;
 }
 

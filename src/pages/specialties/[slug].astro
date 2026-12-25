@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import AnswerList from '@/components/AnswerList.astro';
+import Ask from '@/components/Ask.astro';
 import PageHero from '@/components/PageHero.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import SpecialtyArt from '@/components/SpecialtyArt.astro';
@@ -58,24 +60,26 @@ const schema = graph(
 
 <BaseLayout {title} {description} {path} {schema}>
   <PageHero breadcrumb={{ label: 'All specialties', href: href('/specialties') }} title={d.title} lede={d.summary}>
-    <div class="hero-ask mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
-      <a href={ask} rel="noopener" class="btn-whatsapp px-5 sm:px-6 py-4 text-[17px]">Ask on WhatsApp</a>
-      <a href={href('/work')} class="btn-on-dark px-5 sm:px-6 py-[15px] text-[17px]">See the work</a>
-    </div>
+    <Ask url={ask} class="hero-ask mt-8">
+      <a href={href('/work')} class="link-accent px-1.5 py-2 text-[17px]">See the work <span class="go" aria-hidden="true">→</span></a>
+    </Ask>
     <SpecialtyArt id={specialty.id} searches={d.patientSearches} answeredBy={d.answeredBy} pages={d.treatmentPages} slot="aside" />
   </PageHero>
 
   <section class="bg-surface" aria-labelledby="pages-title">
     <div class="section shell">
       <SectionHead wide id="pages-title" title="Six questions, and the page that answers each" lede="You do not need all of them on day one. Start with the two or three your reception hears most." />
-      <dl class="mt-9 grid gap-x-14 lg:grid-cols-2">
-        {d.treatmentPages.map((t) => (
-          <div class="border-t border-line py-5">
-            <dt class="text-[17px] text-body">{t.treatment}</dt>
-            <dd class="mt-1 text-[clamp(21px,1.9vw,26px)] font-extrabold leading-[1.2] tracking-[-0.035em] text-ink">“{t.answers}”</dd>
-          </div>
-        ))}
-      </dl>
+      <div class="mt-9">
+        <AnswerList
+          tag="p"
+          note="A drawing. Point at a question to see the page that answers it."
+          rows={d.treatmentPages.map((t) => ({
+            name: `“${t.answers}”`,
+            beside: t.treatment,
+            page: { asks: t.answers, topic: t.treatment, others: d.treatmentPages.filter((o) => o !== t).slice(0, 4).map((o) => o.treatment) },
+          }))}
+        />
+      </div>
     </div>
   </section>
 
@@ -127,5 +131,5 @@ const schema = graph(
     </div>
   </div>
 
-  <CtaPanel nextStep={{ label: 'Or see the work first', href: '/work' }} />
+  <CtaPanel beside="person" nextStep={{ label: 'Or see the work first', href: '/work' }} />
 </BaseLayout>

@@ -13,6 +13,7 @@
 // Declared in a leaf module so a browser script can import the host on its
 // own without pulling this file’s computed exports in behind it. See the
 // note in config/canonical-host.ts. This stays the place to import it from.
+import { clock } from '../lib/answering';
 import { CANONICAL_HOST } from './canonical-host';
 
 export { CANONICAL_HOST };
@@ -138,14 +139,6 @@ export const BUSINESS = {
  * 24-hour values stay in `BUSINESS.hours` because that is what schema.org's
  * `openingHoursSpecification` requires. These are for prose only.
  */
-const clock = (t: string): string => {
-  const [h = '0', m = '00'] = t.split(':');
-  const hour = Number(h);
-  const suffix = hour < 12 ? 'am' : 'pm';
-  const twelve = hour % 12 === 0 ? 12 : hour % 12;
-  return `${twelve}${m === '00' ? '' : `:${m}`}${suffix}`;
-};
-
 /** "Monday to Friday" — first and last of the open days. */
 export const HOURS_DAYS = `${BUSINESS.hours.days[0]} to ${BUSINESS.hours.days.at(-1)}`;
 

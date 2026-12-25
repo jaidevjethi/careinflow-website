@@ -30,7 +30,7 @@ import {
   packageLabel,
   rupees,
 } from '@/config/pricing';
-import { WHATSAPP_URL } from '@/config/site';
+import { BUSINESS, WHATSAPP_URL } from '@/config/site';
 import { ALLOWED, MAX_EXTRA_PAGES, estimate, estimateMessage } from '@/lib/estimate';
 import { ESTIMATE_RATES } from '@/lib/estimate-rates';
 
@@ -204,6 +204,7 @@ const data = { rates: ESTIMATE_RATES, whatsapp: WHATSAPP_URL, months: CONTENT_IN
         <div class="est-group" data-others-block><h4>You pay other companies for</h4><ul data-others>{first.paidToOthers.map((t) => <li>{t}</li>)}</ul></div>
         <div class="est-group" data-included-block><h4>Already in the price</h4><ul data-included>{first.included.map((t) => <li>{t}</li>)}</ul></div>
         <a href={`${WHATSAPP_URL}?text=${encodeURIComponent(estimateMessage(first, rupees))}`} rel="noopener" class="btn-whatsapp mt-7 w-full justify-center px-6 py-4 text-[17px]" data-send>Send this on WhatsApp</a>
+        <a href={`tel:${BUSINESS.phone}`} class="btn-call mt-2.5 w-full justify-center px-6 py-4 text-[17px]">Call now<span class="tabular-nums">{BUSINESS.phoneDisplay.replace('+91 ', '')}</span></a>
         <p class="mt-3.5 text-[14px] leading-[1.55] text-panel-text-dim">
           Opens WhatsApp with these choices written out. You can change the message before you send it. Prices exclude GST.
         </p>

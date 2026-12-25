@@ -92,7 +92,7 @@ const things = [
 <style>
   .shelf {
     /* What is above the pictures: the header, the headline, the buttons, the names. */
-    --above: 486px;
+    --above: 516px;
     --tall: clamp(236px, calc(100svh - var(--above)), 330px);
     display: flex;
     gap: 14px;
@@ -202,7 +202,7 @@ const things = [
   }
   @media (min-width: 1024px) {
     .shelf {
-      --above: 420px;
+      --above: calc(338px + min(10svh, 110px));
       --tall: clamp(250px, calc(100svh - var(--above)), 468px);
       display: grid;
       grid-template-columns: minmax(0, 1fr) 236px 264px;

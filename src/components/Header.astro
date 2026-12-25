@@ -1,5 +1,5 @@
 ---
-import { NAV_ITEMS, SERVICE_MENU } from '@/config/site';
+import { BUSINESS, NAV_ITEMS, SERVICE_MENU } from '@/config/site';
 import { href } from '@/lib/url';
 
 interface Props {
@@ -116,7 +116,12 @@ const serviceLinks: ServiceLink[] = SERVICE_MENU.flatMap((g): ServiceLink[] => [
           </a>
         ),
       )}
-      <a href={href('/contact')} class="btn-accent ml-2.5 px-5 py-[11px] text-sm">
+      {/* The number itself: somebody at a desk dials it on the phone beside them. */}
+      <a href={`tel:${BUSINESS.phone}`} class="ml-1.5 hidden items-center gap-2 rounded-[10px] px-3 py-2 text-[15px] font-bold tabular-nums text-surface hover:bg-panel-card hover:no-underline xl:inline-flex">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" class="text-call" aria-hidden="true"><path d="M7 3.300 9 3a1.700 1.700 0 0 1 1.800 1l1.100 2.600a1.700 1.700 0 0 1-.400 1.900L10 9.900a12.500 12.500 0 0 0 4.100 4.100l1.400-1.500a1.700 1.700 0 0 1 1.900-.400l2.600 1.100a1.700 1.700 0 0 1 1 1.800l-.300 2A2.700 2.700 0 0 1 18 19.300C10.700 19.300 4.700 13.300 4.700 6A2.700 2.700 0 0 1 7 3.300z" /></svg>
+        <span class="sr-only">Call</span> {BUSINESS.phoneDisplay.replace('+91 ', '')}
+      </a>
+      <a href={href('/contact')} class="btn-on-dark ml-1 px-5 py-[11px] text-sm">
         Get a written quote
       </a>
     </nav>

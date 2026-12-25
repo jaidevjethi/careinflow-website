@@ -1,6 +1,11 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import visit from '@/assets/work/pramukh-visit-desk-en.webp';
+import ListingDrawing from '@/components/ListingDrawing.astro';
+import { REELS } from '@/config/reels';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Ask from '@/components/Ask.astro';
 import PageHero from '@/components/PageHero.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import CityArt from '@/components/CityArt.astro';
@@ -137,11 +142,9 @@ const schema = graph(
 
 <BaseLayout {title} {description} {path} {schema}>
   <PageHero breadcrumb={{ label: 'All cities', href: href('/areas') }} title={data.title} lede={data.summary}>
-    <div class="hero-ask mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
-      <a href={askHere} rel="noopener" class="btn-whatsapp px-5 sm:px-6 py-4 text-[17px]">Ask on WhatsApp</a>
-      <a href="#offer" class="btn-on-dark px-5 sm:px-6 py-[15px] text-[17px]">From {rupees(PRICE_TOKENS.buildPractice)}</a>
-    </div>
-    <p class="mt-4 text-[15px] leading-[1.5] text-panel-text-dim">Opens WhatsApp with a message you can edit. No call needed.</p>
+    <Ask url={askHere} class="hero-ask mt-8">
+      <a href="#offer" class="link-accent px-1.5 py-2 text-[17px]">From {rupees(PRICE_TOKENS.buildPractice)}</a>
+    </Ask>
     {count && (
       <p class="mt-6 text-[17px] leading-[1.5] text-panel-text">
         See one first: <a href={WEBSITE_CLIENT.url} rel="noopener" class="link-accent">a clinic’s website we built <span class="go" aria-hidden="true">→</span></a>
@@ -154,8 +157,14 @@ const schema = graph(
     <div class="section shell">
       <SectionHead wide id="offer-title" title={`What we do for clinics and hospitals in ${city}`} lede="Take one, or all three. Our prices are published, and yours is fixed in writing before work starts." />
       <ul class="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-3">
-        {offers.map((o) => (
-          <li class="flex flex-col border-t-2 border-ink pt-5">
+        {offers.map((o, i) => (
+          <li class="flex flex-col">
+            {/* The same three as on the homepage's first screen, so that a glance is enough. */}
+            <div class="offer-picture">
+              {i === 0 && <Image src={visit} alt="A page of the website we built for a dental clinic, with a photograph and buttons to book or write." widths={[380, 560, 800]} sizes="(min-width: 1024px) 400px, 92vw" loading="lazy" />}
+              {i === 1 && <ListingDrawing />}
+              {i === 2 && <Image src={REELS.doctor.poster} alt="A doctor speaking in a reel we edited, with captions under him." widths={[380, 540]} sizes="(min-width: 1024px) 400px, 92vw" loading="lazy" class="offer-reel" />}
+            </div>
             <h3 class="text-[24px] font-extrabold leading-[1.2] tracking-[-0.035em] text-ink">{o.title}</h3>
             <p class="mt-2.5 text-[17px] leading-[1.55] text-body-deep">{o.text}</p>
             <p class="mt-auto pt-5">
@@ -256,5 +265,27 @@ const schema = graph(
     </div>
   </section>
 
-  <CtaPanel nextStep={{ label: 'Not sure what you need? Ask for a free review', href: '/contact#review' }} />
+  <CtaPanel beside="person" nextStep={{ label: 'Not sure what you need? Ask for a free review', href: '/contact#review' }} />
 </BaseLayout>
+
+<style>
+  /* Three windows of one shape, on what a patient would see. */
+  .offer-picture {
+    height: 230px;
+    margin-bottom: 20px;
+    overflow: clip;
+    border-radius: 12px;
+    background: var(--color-powder);
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+  .offer-picture :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .offer-picture :global(img.offer-reel) {
+    object-position: 50% 34%;
+  }
+</style>

@@ -141,7 +141,10 @@ The more visitors understand these concepts, the easier it becomes to understand
 
 Calls to action should feel natural. Never interrupt the visitor. Only introduce a CTA after providing enough information.
 
-**Use:** Get a written quote · Send your clinic's name · Send a sample clip · Ask for the free review · Work out your price
+**Use:** Call now · WhatsApp · Get a written quote · Send your clinic's name · Send a sample clip · Ask for the free review · Work out your price
+
+Call now and WhatsApp stand together at the top and at the end of the pages, and at the foot of a
+phone's screen (founder, 2026-12-25). The call button is the one yellow thing on the site.
 
 **Avoid:** Buy Now · Limited Time · Only Today · Last Chance
 

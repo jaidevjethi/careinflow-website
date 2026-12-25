@@ -1,0 +1,116 @@
+---
+/**
+ * The small picture beside a guide in the list: the thing the guide is about.
+ * A slide of ours, a clinic's page, or, where the point of the guide is a
+ * number, that number. Every number here is in the guide it stands beside.
+ */
+import { Image } from 'astro:assets';
+import phone from '@/assets/work/pramukh-treatments-phone-en.webp';
+import { CITY_COUNTS, TOTAL_CLINICS } from '@/config/city-data';
+import { CAROUSELS, OWN_POSTS, REVIEWS_CAROUSEL } from '@/config/content-work';
+import { rupees } from '@/config/pricing';
+import { MARKET } from '@/config/market-prices';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+
+const post = (language: string) => OWN_POSTS.find((p) => p.language === language)!.src;
+const PICTURES: Record<string, ImageMetadata> = {
+  'google-reviews-of-clinics-in-gujarat': REVIEWS_CAROUSEL[2]!.src,
+  'local-seo-for-doctors': REVIEWS_CAROUSEL[3]!.src,
+  'online-reputation-for-doctors': CAROUSELS[2]!.slides[0]!.src,
+  'how-patients-choose-a-clinic-online': REVIEWS_CAROUSEL[0]!.src,
+  'website-speed-and-patient-trust': post('Gujarati'),
+  'social-media-for-doctors': post('English'),
+  'what-a-clinic-website-actually-needs': phone,
+  'local-seo-for-clinics-north-gujarat': REVIEWS_CAROUSEL[1]!.src,
+};
+const NUMBERS: Record<string, { big: string; small: string; dark?: boolean }> = {
+  'clinic-website-cost-india': { big: rupees(MARKET.small.from), small: 'and up, for one doctor', dark: true },
+  'how-to-choose-a-clinic-website-designer': { big: '12', small: 'questions to ask' },
+  'google-listing-check': { big: `${CITY_COUNTS.reduce((n, c) => n + c.withoutPhone, 0)}`, small: `of ${TOTAL_CLINICS} show no phone number` },
+  'google-business-profile-for-clinics': { big: '10', small: 'steps, in order', dark: true },
+  'digital-marketing-for-doctors': { big: '4', small: 'things, one after another' },
+};
+const picture = PICTURES[id];
+const number = NUMBERS[id];
+---
+
+{picture ? (
+  <div class="thumb"><Image src={picture} alt="" widths={[130, 260, 340]} sizes="(min-width: 1024px) 132px, 88px" loading="lazy" /></div>
+) : number ? (
+  <div class:list={['thumb', 'thumb-number', number.dark && 'thumb-dark']} aria-hidden="true"><b class:list={[number.big.length > 4 && 'long']}>{number.big}</b><span>{number.small}</span></div>
+) : null}
+
+<style>
+  .thumb {
+    width: 88px;
+    aspect-ratio: 4 / 5;
+    overflow: clip;
+    border-radius: 10px;
+    background: var(--color-powder);
+    box-shadow: 0 0 0 1px var(--color-hairline);
+  }
+  .thumb :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .thumb-number {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 9px;
+    background: var(--color-vivid);
+    color: var(--color-ink);
+  }
+  .thumb-dark {
+    background: var(--color-panel);
+    color: var(--color-surface);
+  }
+  b {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+  }
+  b.long {
+    font-size: 23px;
+  }
+  span {
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+  }
+  @media (max-width: 1023px) {
+    .thumb-number span {
+      display: none;
+    }
+    b {
+      font-size: 36px;
+    }
+    b.long {
+      font-size: 20px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .thumb {
+      width: 132px;
+    }
+    .thumb-number {
+      padding: 13px;
+    }
+    b {
+      font-size: 60px;
+    }
+    b.long {
+      font-size: 33px;
+    }
+  }
+</style>
