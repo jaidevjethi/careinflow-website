@@ -130,7 +130,7 @@ export function founderSchema(imageUrl?: string) {
     worksFor: { '@id': ORG_ID },
     ...(imageUrl ? { image: imageUrl } : {}),
     description:
-      'Technologist and founder of CareInflow. Studied IT and web development in Gujarat, cybersecurity in Canada, and supported Microsoft Azure customers at Sherweb, a Microsoft partner, before returning to India to build CareInflow.',
+      'Technologist and founder of CareInflow. Studied IT and web development in Gujarat and cybersecurity in Canada, and worked in Microsoft’s Azure team there, before returning to India to build CareInflow.',
     knowsAbout: ['Website design for doctors, clinics and hospitals', 'Web development', 'Local SEO', 'Cybersecurity', 'NMC guidelines on advertising by doctors, 2026'],
   };
 }

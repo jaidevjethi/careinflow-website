@@ -166,7 +166,7 @@ The website becomes the portfolio.
 
 **Founder: Jaidev Jethi**
 
-Jaidev studied Information Technology and Web Development in Gujarat before continuing his education in Canada with a focus on cybersecurity. He later spent 15 months (Mar 2024 to May 2025) as a Technical Advisor at Sherweb, a Canadian Microsoft partner, supporting Microsoft Azure customers with identity and sign-in issues.
+Jaidev studied Information Technology and Web Development in Gujarat before continuing his education in Canada with a focus on cybersecurity. There he also worked in Microsoft's Azure team as a technical advisor. Wherever we mention it, it stays one short sentence: no other company's name, no dates, no logo, no link (founder, 2026-12-26).
 
 Despite having opportunities abroad, he chose to return to India to build something of his own.
 
